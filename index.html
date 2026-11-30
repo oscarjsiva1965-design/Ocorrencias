@@ -98,6 +98,19 @@ button.btn:disabled{opacity:.5;cursor:not-allowed}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
 .count{color:var(--muted);font-size:14px;margin:0 0 10px}
 .rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.q-tit{font-size:17px;margin:18px 0 8px;display:flex;gap:8px;align-items:center}.q-tit span{background:var(--navy);color:#fff;border-radius:20px;padding:1px 9px;font-size:13px}
+.q-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+table.q{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+table.q th{text-align:left;background:var(--surface-2);font-weight:700;padding:8px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.q td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+table.q td.mot{white-space:normal;min-width:180px}
+table.q tr:last-child td{border-bottom:none}table.q tr.pend td{background:rgba(255,194,26,.16)}
+table.q button.edit{font-size:13px;padding:4px 8px}
+.q-tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.q-tipo{font:600 14px/1 "Barlow",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:9px 14px;cursor:pointer;min-height:38px}
+.q-tipo span{display:inline-block;margin-left:4px;background:var(--surface-2);border-radius:10px;padding:2px 7px;font-size:12px}
+.q-tipo[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.q-tipo[aria-pressed="true"] span{background:rgba(255,255,255,.2)}
+@media (max-width:520px){table.q{font-size:13px}table.q th,table.q td{padding:7px 6px;white-space:normal}table.q td.mot{min-width:96px}table.q th{line-height:1.2}}
 .rec-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .tag{font:700 13px/1 "Barlow Condensed",sans-serif;background:var(--sign);color:var(--sign-ink);padding:5px 8px;border-radius:5px;letter-spacing:.03em}
 .rec-h strong{font-size:16px}
@@ -238,6 +251,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="filters">
         <label class="f">Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
         <label class="f">Terminal<select id="f-terminal"><option value="">Todos</option></select></label>
+        <label class="f">Linha<select id="f-lin"><option value="">Todas</option></select></label>
         <label class="f">De<input type="date" id="f-de"></label>
         <label class="f">Até<input type="date" id="f-ate"></label>
       </div>
@@ -650,11 +664,15 @@ $("#form").addEventListener("submit",async e=>{
 /* ---------- Lista de registros ---------- */
 $("#f-tipo").innerHTML+=ORDEM.map(k=>`<option value="${k}">${esc(TIPOS[k].nome)}</option>`).join("");
 $("#f-terminal").innerHTML+=TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("");
-["#f-tipo","#f-terminal","#f-de","#f-ate"].forEach(s=>$(s).addEventListener("input",renderLista));
+["#f-tipo","#f-terminal","#f-lin","#f-de","#f-ate"].forEach(s=>$(s).addEventListener("input",renderLista));
 
 function filtrados(){
-  const t=$("#f-tipo").value,te=$("#f-terminal").value,de=$("#f-de").value,ate=$("#f-ate").value;
-  return registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)&&(!de||r.data>=de)&&(!ate||r.data<=ate));
+  const t=$("#f-tipo").value,te=$("#f-terminal").value,de=$("#f-de").value,ate=$("#f-ate").value,li=$("#f-lin").value;
+  /* lista de linhas: só as que aparecem nos registros do tipo e terminal escolhidos */
+  const sel=$("#f-lin"),lins=[...new Set(registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)).map(r=>(r.dados||{}).linha).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true}));
+  const chave=lins.join("|");if(sel.dataset.k!==chave){sel.dataset.k=chave;sel.innerHTML='<option value="">Todas</option>'+lins.map(l=>`<option>${esc(l)}</option>`).join("");sel.value=lins.includes(li)?li:""}
+  const l=sel.value;
+  return registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)&&(!l||(r.dados||{}).linha===l)&&(!de||r.data>=de)&&(!ate||r.data<=ate));
 }
 function renderLista(){
   const L=$("#lista");
@@ -662,16 +680,47 @@ function renderLista(){
   const rs=filtrados();
   $("#count").textContent=rs.length===1?"1 registro":rs.length+" registros";
   if(!rs.length){L.innerHTML=`<p class="empty">${registros.length?"Nenhum registro com esses filtros.":"Nenhuma ocorrência registrada ainda. Use a aba Registrar para criar a primeira."}</p>`;return}
-  L.innerHTML=rs.map(r=>{
+  const cardHTML=r=>{
     const T=TIPOS[r.tipo]||{nome:r.tipo,tag:"?",campos:[]};
     const quando=new Date(r.criadoEm).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
     const linhas=[["Matrícula",r.matricula],["Tempo",r.tempo],...T.campos.filter(f=>f.k!=="data").map(f=>[f.l,r.dados&&r.dados[f.k]])].filter(([,x])=>x!==undefined&&x!=="");
     return`<article class="rec"><div class="rec-h"><span class="tag">${esc(T.tag)}</span><strong>${esc(r.terminal)} · ${esc(fmtData(r.data))}</strong>${r.pendente?'<span class="pend-tag">aguardando envio</span>':""}<span class="when">registrado ${esc(quando)}${r.editadoEm?" (editado)":""}</span></div>
     <dl>${linhas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
     ${podeEditar&&!r.pendente?`<div class="acoes"><button class="edit" data-id="${esc(r.id)}">Editar registro</button><button class="del" data-id="${esc(r.id)}">Apagar registro</button></div>`:""}</article>`;
-  }).join("");
+  };
+  const lin=$("#f-lin").value,ter=$("#f-terminal").value;
+  if(!lin&&!ter){L.innerHTML=rs.map(cardHTML).join("");return}
+  /* Linha escolhida: quadro resumido por tipo de ocorrência */
+  const D=(r,k)=>(r.dados||{})[k]||"";
+  const aitp=r=>D(r,"aitp")==="Sim"?"Sim"+(D(r,"aitpNumero")?" "+D(r,"aitpNumero"):""):(D(r,"aitp")||"–");
+  const dt=r=>fmtData(r.data).slice(0,5);
+  const QUADROS={
+    alteracao:[["Data",dt],["Horário",r=>D(r,"horario")],["Motivo",r=>D(r,"motivo")],["Terminal",r=>r.terminal],["AITP",aitp]],
+    irregular:[["Data",dt],["Horário prog.",r=>D(r,"programado")],["Horário real",r=>D(r,"realizado")],["Motivo",r=>D(r,"motivo")+(D(r,"justificativa")?" — "+D(r,"justificativa"):"")],["Terminal",r=>r.terminal],["AITP",aitp]],
+    extra:[["Data",dt],["Horário",r=>D(r,"horario")],["Autorizada",r=>D(r,"tipoViagem")==="Extra autorizada"?"Sim":D(r,"tipoViagem")==="Extra não autorizada"?"Não":"–"],["Motivo",r=>D(r,"motivo")],["Terminal",r=>r.terminal]]
+  };
+  const estreito=window.matchMedia("(max-width:520px)").matches;
+  const curto=t=>estreito?String(t).replace(/^(T\d\d) - .*/,"$1"):String(t).replace(/^T(\d\d) - Terminal /,"T$1 ");
+  /* Só o terminal escolhido: a coluna Terminal vira Linha */
+  if(!lin)for(const k in QUADROS)QUADROS[k]=QUADROS[k].map(c=>c[0]==="Terminal"?["Linha",r=>D(r,"linha")]:c);
+  const CURTO={"Horário":"Hora","Horário prog.":"Prog.","Horário real":"Real","Terminal":"Term.","Autorizada":"Aut."};
+  let h="";
+  for(const k of ORDEM){
+    const g=rs.filter(r=>r.tipo===k);if(!g.length)continue;
+    const Q=QUADROS[k];
+    if(!Q){h+=`<h3 class="q-tit">${esc(TIPOS[k].nome)} <span>${g.length}</span></h3>`+g.map(cardHTML).join("");continue}
+    h+=`<h3 class="q-tit">${esc(TIPOS[k].nome)} <span>${g.length}</span></h3><div class="q-wrap"><table class="q"><thead><tr>${Q.map(([c])=>`<th>${esc(estreito&&CURTO[c]||c)}</th>`).join("")}${podeEditar?"<th></th>":""}</tr></thead><tbody>`+
+      g.map(r=>`<tr${r.pendente?' class="pend"':""}>${Q.map(([c,f])=>`<td${c==="Motivo"?' class="mot"':""}>${esc(c==="Terminal"?curto(f(r)):f(r))}</td>`).join("")}${podeEditar?`<td>${r.pendente?"":`<button class="edit" data-id="${esc(r.id)}">Editar</button>`}</td>`:""}</tr>`).join("")+`</tbody></table></div>`;
+  }
+  /* Botões de tipo: contam todas as ocorrências da linha/terminal no período, de qualquer tipo */
+  const t0=$("#f-tipo").value,de0=$("#f-de").value,ate0=$("#f-ate").value;
+  const base=registros.filter(r=>(!ter||r.terminal===ter)&&(!lin||(r.dados||{}).linha===lin)&&(!de0||r.data>=de0)&&(!ate0||r.data<=ate0));
+  const chips=[["","Todos",base.length],...ORDEM.map(k=>[k,TIPOS[k].nome,base.filter(r=>r.tipo===k).length]).filter(x=>x[2])];
+  const barra=`<div class="q-tipos" role="group" aria-label="Tipo de ocorrência">${chips.map(([k,n,c])=>`<button type="button" class="q-tipo" data-tipo="${k}" aria-pressed="${k===t0}">${esc(n)} <span>${c}</span></button>`).join("")}</div>`;
+  L.innerHTML=`<p class="hint" style="margin:0 0 10px">${lin?`Linha <b>${esc(lin)}</b>`:""}${lin&&ter?" · ":""}${ter?`<b>${esc(ter)}</b>`:""}</p>`+barra+h;
 }
 $("#lista").addEventListener("click",async e=>{
+  const qt=e.target.closest(".q-tipo");if(qt){$("#f-tipo").value=qt.dataset.tipo;renderLista();return}
   const ed=e.target.closest(".edit");if(ed&&podeEditar){abrirEditor(ed.dataset.id);return}
   const b=e.target.closest(".del");if(!b||!podeEditar)return;
   if(!confirm("Apagar este registro? Não é possível desfazer."))return;
