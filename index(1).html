@@ -587,7 +587,7 @@ function atualizarStatus(){
   if(sessao&&!sessao.token){b.textContent=n?"Entre de novo com internet · "+pend:"Entre de novo com internet";b.classList.add("off");return}
   if(sincronizando){b.textContent="Enviando…";b.classList.add("run");return}
   if(!navigator.onLine){b.textContent=n?"Sem internet · "+pend:"Sem internet";b.classList.add(n?"pend":"off");return}
-  if(erroSync){b.textContent=n?"Falha no envio · "+pend:"Falha ao atualizar";b.classList.add("off");b.title=erroSync+" (toque para tentar de novo)";return}
+  if(erroSync){b.textContent=(n?"Falha no envio · "+pend:"Falha ao atualizar")+" · toque";b.classList.add("off");b.title=erroSync+" (toque para tentar de novo)";return}
   if(n){b.textContent=pend;b.classList.add("pend");return}
   b.textContent="Tudo enviado";b.classList.add("ok");
   b.title=ultimaSync?"Atualizado às "+new Date(ultimaSync).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"";
@@ -1001,7 +1001,7 @@ window.addEventListener("online",sincronizar);
 window.addEventListener("offline",atualizarStatus);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincronizar()});
 setInterval(sincronizar,60000);
-$("#sync").addEventListener("click",()=>{erroSync="";sincronizar()});
+$("#sync").addEventListener("click",()=>{if(erroSync)alert("Não foi possível falar com a planilha.\n\nMotivo: "+erroSync+"\n\nVou tentar de novo agora.");erroSync="";sincronizar()});
 
 /* Instalação e funcionamento sem internet */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
