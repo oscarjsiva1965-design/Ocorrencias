@@ -405,7 +405,7 @@ const TIPOS={
   {k:"realizado",l:"Horário realizado",t:"time",r:1},
   {k:"diferenca",l:"Diferença em minutos",t:"num"},
   {k:"aitp",l:"AITP",t:"radio",o:["Sim","Não"],r:1},
-  {k:"aitpNumero",l:"Número do AITP",t:"aitp",r:1,quando:v=>v.aitp==="Sim"},
+  {k:"aitpNumero",l:"Número do AITP (opcional)",t:"aitp",quando:v=>v.aitp==="Sim"},
   {k:"motivo",l:"Motivo",t:"checks",o:["Demanda de passageiros","Trânsito CxB (justificar)","Trânsito BxC (justificar)","Rendição","Veículo sem rendimento","Motorista novo na linha","Quebra no viário","Embarque de cadeirante","Sem justificativa","Pane elétrica (justificar)","Outra"],r:1},
   {k:"justificativa",l:"Justificativa",t:"text",full:1,quando:v=>(v.motivo||[]).some(m=>m.includes("justificar"))}
  ]},
@@ -416,7 +416,7 @@ const TIPOS={
   {k:"horario",l:"Horário",t:"time",r:1},
   {k:"prefixo",l:"Prefixo",t:"num"},
   {k:"aitp",l:"AITP",t:"radio",o:["Sim","Não"],r:1},
-  {k:"aitpNumero",l:"Número do AITP",t:"aitp",r:1,quando:v=>v.aitp==="Sim"},
+  {k:"aitpNumero",l:"Número do AITP (opcional)",t:"aitp",quando:v=>v.aitp==="Sim"},
   {k:"motivo",l:"Motivo",t:"area"}
  ]},
  extra:{nome:"Viagens extras",tag:"EXTRA",dica:"Viagem feita além da programação. As linhas mostradas são as do terminal do plantão.",campos:[
@@ -427,7 +427,7 @@ const TIPOS={
   {k:"prefixo",l:"Prefixo",t:"num"},
   {k:"tipoViagem",l:"Autorização",t:"radio",o:["Extra autorizada","Extra não autorizada"],r:1},
   {k:"aitp",l:"AITP",t:"radio",o:["Sim","Não"],r:1},
-  {k:"aitpNumero",l:"Número do AITP",t:"aitp",r:1,quando:v=>v.aitp==="Sim"},
+  {k:"aitpNumero",l:"Número do AITP (opcional)",t:"aitp",quando:v=>v.aitp==="Sim"},
   {k:"motivo",l:"Motivo",t:"area"}
  ]},
  outra:{nome:"Outras ocorrências",tag:"OUTRA",dica:"Qualquer ocorrência que não se encaixe nas outras folhas.",campos:[
