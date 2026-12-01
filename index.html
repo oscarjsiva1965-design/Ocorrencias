@@ -537,6 +537,22 @@ function lerValores(){
   }
   return v;
 }
+/* Devolve ao formulário tudo o que o agente já tinha preenchido (linha, opções marcadas, textos) */
+function preencherValores(v,digitadas){
+  const form=$("#form");
+  for(const f of TIPOS[tipoAtual].campos){
+    const x=v[f.k];
+    if(f.t==="checks"){(x||[]).forEach(val=>{const i=[...form.querySelectorAll(`input[name="${f.k}"]`)].find(i=>i.value===val);if(i)i.checked=true});const o=form.querySelector(`[name="${f.k}__outro"]`);if(o&&v[f.k+"Outro"])o.value=v[f.k+"Outro"];continue}
+    if(!x)continue;
+    if(f.t==="radio"){const i=[...form.querySelectorAll(`input[name="${f.k}"]`)].find(i=>i.value===x);if(i)i.checked=true;continue}
+    const el=form.querySelector(`[name="${f.k}"]`);if(!el)continue;
+    if((f.t==="linha"||f.t==="linhaSel")&&el.tagName==="SELECT"){
+      if([...el.options].some(o=>o.value===x))el.value=x;
+      else if(digitadas&&digitadas.has(f.k)&&[...el.options].some(o=>o.value==="__outra")){el.value="__outra";const t=form.querySelector(`[name="${f.k}__txt"]`);if(t)t.value=x}
+      continue}
+    el.value=x;
+  }
+}
 function atualizarCondicionais(){
   const T=TIPOS[tipoAtual], v=lerValores();
   for(const f of T.campos){
@@ -555,10 +571,11 @@ function calcDiferenca(e){
 function renderForm(manter){
   const T=TIPOS[tipoAtual];
   const antes=manter?lerValores():null;
+  const digitadas=new Set([...document.querySelectorAll("#campos select")].filter(x=>x.value==="__outra").map(x=>x.name));
   document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));
   $("#h-form").textContent=T.nome; $("#form-hint").textContent=T.dica;
   $("#campos").innerHTML=T.campos.map(campoHTML).join("");
-  if(antes){for(const f of T.campos){if(f.t==="linhaSel"||f.t==="linha"||f.t==="checks"||f.t==="radio")continue;const el=$("#form").querySelector(`[name="${f.k}"]`);if(el&&antes[f.k])el.value=antes[f.k]}}
+  if(antes)preencherValores(antes,digitadas);
   atualizarCondicionais(); $("#status").textContent="";
 }
 $("#form").addEventListener("input",e=>{if(e.target.name==="aitpNumero"){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.target.value)e.target.value=v}calcDiferenca(e);atualizarCondicionais()});
@@ -779,8 +796,11 @@ function preencherTerminais(){
 }
 /* Terminais sempre em ordem pelo número (T01, T02 … T15), mesmo que tenham sido cadastrados fora de ordem */
 const ordTerm=(a,b)=>String(a.nome).localeCompare(String(b.nome),"pt-BR",{numeric:true,sensitivity:"base"});
+let cadAplicado="";
 function aplicarCadastros(c){
   if(!c||!Array.isArray(c.terminais)||!c.terminais.length)return;
+  /* A sincronização roda a cada minuto: só redesenha as telas se os cadastros mudaram de verdade */
+  const assinatura=JSON.stringify(c);if(assinatura===cadAplicado)return;cadAplicado=assinatura;
   c={...c,terminais:c.terminais.map(t=>({...t,nome:corrigeTerm(t.nome)})).sort(ordTerm)};
   TERMINAIS.splice(0,TERMINAIS.length,...c.terminais.map(t=>t.nome));
   for(const k of Object.keys(LINHAS))delete LINHAS[k];
