@@ -773,8 +773,11 @@ function preencherTerminais(){
   c.innerHTML='<option value="">Selecione…</option>'+lista.map(t=>`<option>${esc(t)}</option>`).join("");c.value=atual;
   for(const s of ["#f-terminal","#e-terminal"]){const el=$(s),v=el.value;el.innerHTML='<option value="">Todos</option>'+TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("");el.value=TERMINAIS.includes(v)?v:""}
 }
+/* Terminais sempre em ordem pelo número (T01, T02 … T15), mesmo que tenham sido cadastrados fora de ordem */
+const ordTerm=(a,b)=>String(a.nome).localeCompare(String(b.nome),"pt-BR",{numeric:true,sensitivity:"base"});
 function aplicarCadastros(c){
   if(!c||!Array.isArray(c.terminais)||!c.terminais.length)return;
+  c={...c,terminais:[...c.terminais].sort(ordTerm)};
   TERMINAIS.splice(0,TERMINAIS.length,...c.terminais.map(t=>t.nome));
   for(const k of Object.keys(LINHAS))delete LINHAS[k];
   for(const t of c.terminais){const gs=(t.grupos||[]).filter(g=>g.linhas&&g.linhas.length);if(gs.length)LINHAS[t.nome]=gs.map(g=>[g.nome||"",[...g.linhas]])}
@@ -800,6 +803,9 @@ function renderCadastros(){
   $("#cad-empresas").value=c.empresas.join("\n");$("#cad-status").textContent="";
 }
 function lerCadastros(){
+  const c=lerCadastrosTela();c.terminais.sort(ordTerm);return c;
+}
+function lerCadastrosTela(){
   return{terminais:[...document.querySelectorAll("#cad-terminais .cad-t")].map(el=>({nome:el.querySelector(".t-nome").value.trim(),grupos:[...el.querySelectorAll(".cad-g")].map(g=>({nome:g.querySelector(".g-nome").value.trim(),linhas:[...new Set(g.querySelector(".g-linhas").value.split("\n").map(x=>x.trim()).filter(Boolean))]})).filter(g=>g.linhas.length||g.nome)})),
     empresas:[...new Set($("#cad-empresas").value.split("\n").map(x=>x.trim()).filter(Boolean))]};
 }
