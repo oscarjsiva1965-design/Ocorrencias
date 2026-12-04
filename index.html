@@ -162,6 +162,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .cad-g input,.cad-g textarea,.cad-body>label input{background:var(--surface)}
 .opc{font-weight:400;color:var(--muted)}
 .lnk-del{font:600 13px "Barlow",sans-serif;background:none;border:0;color:var(--err);cursor:pointer;padding:6px 0;justify-self:start}
+/* Fechar plantão */
+.mat{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin-bottom:10px}
+.mat legend{font:700 17px/1.2 "Barlow Condensed",sans-serif;padding:0 4px}
+.mat-l{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:flex-end}
+.mat-l+.mat-l{margin-top:10px}
+.mt{display:block;white-space:nowrap}.mt.ruim{color:var(--err);font-weight:700;white-space:normal}
 /* Vistoria */
 .letreiro .let-vist{grid-column:1/-1}
 .vist-let{margin:8px 0 14px}
@@ -222,6 +228,7 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
         <label class="f"><span class="req">Login</span><input id="l-login" inputmode="numeric" autocomplete="username" placeholder="00 + matrícula"></label>
         <label class="f"><span class="req">Senha</span><input id="l-senha" type="password" autocomplete="current-password"></label>
       </div>
+      <div class="notice" id="l-trava" hidden style="margin-top:14px"></div>
       <div class="actions"><button type="button" class="btn" id="l-entrar">Entrar</button><span class="status" id="l-status" role="status" aria-live="polite"></span></div>
     </section>
     <section class="panel" aria-labelledby="h-troca" id="troca-form" hidden>
@@ -238,11 +245,13 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 
   <!-- ===== REGISTRAR ===== -->
   <div id="view-registrar">
+
     <section class="panel" aria-labelledby="h-plantao">
       <h2 id="h-plantao">Dados do plantão</h2>
       <div id="plantao-resumo" class="resumo" hidden>
         <div class="resumo-dados" id="resumo-dados"></div>
         <button type="button" class="btn sec" id="btn-alterar-plantao">Alterar</button>
+        <button type="button" class="btn" id="btn-fechar-plantao">Fechar plantão</button>
       </div>
       <div id="plantao-edit">
       <p class="hint">A matrícula vem do seu login. Ao apertar Sair, o plantão é encerrado e quem render entra com o próprio login e senha.</p>
@@ -253,6 +262,25 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
         <fieldset class="full"><legend class="req">Condições do tempo</legend><div class="chips" id="c-tempo"></div></fieldset>
       </div>
       <div class="actions"><button type="button" class="btn" id="btn-confirmar-plantao">Abrir plantão</button><button type="button" class="btn sec" id="btn-trocar-senha">Trocar minha senha</button><span class="status" id="plantao-status" role="status" aria-live="polite"></span></div>
+      </div>
+      <div id="fechar" hidden style="margin-top:18px;border-top:2px solid var(--line);padding-top:14px">
+        <h3 class="sub" id="h-fechar" style="margin-top:0">Fechar plantão</h3>
+        <p class="hint">Confira os materiais antes de sair. O fechamento fica registrado para a coordenação.</p>
+        <div class="resumo-dados" id="fp-dados" style="margin-bottom:16px"></div>
+        <form id="fp-form" novalidate>
+          <div class="grid">
+            <fieldset class="full"><legend class="req">Rendição</legend><div class="chips"><label class="chip"><input type="radio" name="rendicao" value="Não"><span>Não</span></label><label class="chip"><input type="radio" name="rendicao" value="Sim"><span>Sim</span></label></div></fieldset>
+            <div class="full grid" id="fp-rende" hidden>
+              <label class="f"><span class="req">Nome de quem está rendendo</span><input name="rendeNome" autocomplete="off"></label>
+              <label class="f"><span class="req">Prefixo de quem está rendendo</span><input name="rendePrefixo" autocomplete="off"></label>
+            </div>
+          </div>
+          <h3 class="sub">Materiais</h3>
+          <p class="hint">Informe a quantidade de cada item (0 se não houver) e se está OK. Se marcar Não OK, abre um espaço para dizer quantos e qual a situação do equipamento.</p>
+          <div id="fp-mats"></div>
+          <label class="f full" style="margin-top:12px">Observação<textarea name="observacao"></textarea></label>
+          <div class="actions"><button type="submit" class="btn" id="fp-enviar">Enviar fechamento e sair</button><button type="button" class="btn sec" id="fp-cancelar">Voltar</button><span class="status" id="fp-status" role="status" aria-live="polite"></span></div>
+        </form>
       </div>
     </section>
 
@@ -339,6 +367,12 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
         <div class="actions" style="margin:0 0 6px"><button type="button" class="btn sec" id="adm-sair">Sair do modo administrador</button></div>
         <div id="cad-aviso" class="notice" hidden></div>
         <div id="cad-conteudo">
+          <h3 class="sub">Plantões · em tempo real</h3>
+          <p class="hint">Quem abriu e ainda não fechou o plantão, e os fechamentos do dia com rendição e materiais. Atualiza sozinho a cada minuto (o que está no celular sem internet aparece quando ele enviar).</p>
+          <div class="filters"><label class="f">Dia<input type="date" id="pl-data"></label><label class="f">Terminal<select id="pl-term"><option value="">Todos</option></select></label></div>
+          <div id="pl-out" style="margin-bottom:10px"></div>
+          <div class="grid" style="margin-bottom:6px"><label class="f">Nome deste aparelho <span class="opc">(dado automaticamente; pode trocar, ex.: Tablet T01-A)</span><input id="ap-nome" autocomplete="off"></label></div>
+          <div class="actions" style="margin:0 0 10px"><button type="button" class="btn sec" id="ap-salvar">Salvar nome do aparelho</button><span class="status" id="ap-status" role="status" aria-live="polite"></span></div>
           <h3 class="sub">Vistoria · estatísticas</h3>
           <p class="hint">Todos os problemas registrados, inclusive as pendências já encerradas (que os agentes não veem mais). Os itens, graus e enquadramentos ficam na aba <b>Vistoria itens</b> da planilha, e os feriados na aba <b>Feriados</b>: altere, inclua ou exclua linhas lá.</p>
           <div class="actions" style="margin:0 0 12px"><button type="button" class="btn sec" id="va-carregar">Carregar dados da vistoria</button><button type="button" class="btn sec" id="va-csv" hidden>Baixar planilha (CSV)</button><span class="status" id="va-status" role="status" aria-live="polite"></span></div>
@@ -356,6 +390,8 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
           <div class="actions"><button type="button" class="btn sec" id="ag-reset">Voltar senha para a inicial</button><span class="status" id="ag-reset-status" role="status" aria-live="polite"></span></div>
           <h3 class="sub">Empresas</h3>
           <label class="f">Uma empresa por linha<textarea id="cad-empresas" rows="8"></textarea></label>
+          <h3 class="sub">Materiais do fechamento de plantão</h3>
+          <label class="f">Um material por linha (ex.: HTs, Tablets, Carregadores)<textarea id="cad-materiais" rows="8"></textarea></label>
           <div class="actions">
             <button type="button" class="btn" id="cad-salvar">Salvar cadastros</button>
             <button type="button" class="btn sec" id="cad-descartar">Descartar alterações</button>
@@ -397,6 +433,8 @@ TERMINAIS.sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true}));
 const NOME_ANTIGO={"Central":"T01 - Terminal Central","Ouro Verde":"T02 - Terminal Ouro Verde","Campo Grande":"T03 - Terminal BRT Campo Grande","Mercado":"T04 - Terminal Mercado","Padre Anchieta":"T05 - Terminal Padre Anchieta","Vida Nova":"T06 - Terminal Vida Nova","Barão Geraldo":"T07 - Terminal Barão Geraldo","Metropolitano":"T08 - Terminal Metropolitano","Itajaí":"T09 - Terminal Itajaí","Vila União":"T10 - Terminal Vila União","Shopping Iguatemi":"T12 - Terminal Shopping Iguatemi","Shopping Dom Pedro":"T11 - Terminal Shopping Dom Pedro","Campos Elíseos":"T13 - Terminal Campos Elíseos","Santa Lúcia":"T14 - Terminal Santa Lúcia","Satélite Íris":"T15 - Terminal Satélite Íris","BRT Mercado":"T04 - Terminal Mercado"};
 const EMPRESAS=["VB1","VB3","CAMPIBUS","PADOVA","ITAJAI","ONICAMP","COOPERATAS","COTALCAMP","ALTERCAMP","COOPCAMP"];
 const TEMPO=["Ensolarado","Nublado","Chuvoso","Tempo bom"];
+/* Materiais conferidos no fechamento do plantão (editável em Admin → Cadastros) */
+const MATERIAIS=["HTs","Tablets","Capas de tablet","Capas de HT","Talonários","Impressora","Carregadores"];
 
 const LINHAS={
 "T01 - Terminal Central":[["",["115 - Adhemar de Barros","120 - Terminal Ouro Verde","136 - Terminal Central","163 - Jardim Campos Elíseos","164 - Parque Tropical","186 - Jardim Santa Maria / Semi Expressa","189 - Jardim Columbia","191 - Jardim Fernanda","194 - Jardim Itaguaçu","195 - Vila Palmeiras","214 - Terminal Itajaí / Semi Expressa","231 - Satélite Íris I","380 - Cambuí / Norte Sul","401 - Chácaras São Martinho","402 - Parque da Figueira / Swiss Park","404 - Jardim Maria Rosa","405 - Jardim Petrópolis","411 - Jardim do Lago II","412 - Parque Eldorado","414 - Parque Oziel","415 - Gleba B","422 - Jardim Nova América","429 - Swiss Park","430 - Swiss Park","431 - Reforma Agrária","432 - Saltinho","433 - Mora das Bandeiras","434 - Nossa Senhora de Lourdes","BRT10 - Terminal Ouro Verde","BRT11 - Terminal Vida Nova","BRT12 - Terminal Campos Elíseos"]]],
@@ -481,7 +519,19 @@ const TIPOS={
   {k:"descricao",l:"Descrição da ocorrência",t:"area",r:1}
  ]}
 };
+TIPOS.fechamento={nome:"Fechamento de plantão",tag:"FECHAMENTO",dica:"",campos:[
+  {k:"agente",l:"Agente",t:"text"},
+  {k:"aparelho",l:"Aparelho",t:"text"},
+  {k:"rendicao",l:"Rendição",t:"radio",o:["Sim","Não"]},
+  {k:"rendeNome",l:"Rendido por (nome)",t:"text"},
+  {k:"rendePrefixo",l:"Rendido por (prefixo)",t:"text"},
+  {k:"materiais",l:"Materiais",t:"area"},
+  {k:"materiaisNaoOk",l:"Materiais com problema",t:"area"},
+  {k:"observacao",l:"Observação",t:"area"}]};
+TIPOS.abertura={nome:"Abertura de plantão",tag:"ABERTURA",dica:"",campos:[{k:"agente",l:"Agente",t:"text"},{k:"aparelho",l:"Aparelho",t:"text"}]};
 const ORDEM=["alteracao","irregular","troca","reserva","extra","outra"];
+/* Tipos que aparecem em Registros e Estatísticas (o fechamento não fica no letreiro; a abertura só aparece em Admin → Plantões) */
+const ORDEM_REG=[...ORDEM,"fechamento"];
 /* Registros antigos de "Viagens não realizadas" marcados como extra passam para o formulário Viagens extras. */
 function separarExtra(r){if(r&&NOME_CORRIGIDO[r.terminal])r={...r,terminal:NOME_CORRIGIDO[r.terminal]};if(r&&r.tipo==="alteracao"&&/^Extra/.test((r.dados||{}).tipoViagem||""))return{...r,tipo:"extra",tipoNome:"Viagens extras"};if(r&&r.tipo==="alteracao"&&r.tipoNome!=="Viagens não realizadas")return{...r,tipoNome:"Viagens não realizadas"};return r}
 
@@ -525,18 +575,18 @@ function mostrarResumo(sim){
 $("#btn-confirmar-plantao").addEventListener("click",()=>{
   const p=lerPlantao(),st=$("#plantao-status");st.className="status";
   if(!plantaoCompleto(p)){st.textContent=p.matricula&&!/^\d+$/.test(p.matricula)?"A matrícula deve ter só números.":"Preencha matrícula, terminal e condições do tempo.";st.classList.add("err");return}
-  if(!plantaoAbertoEm)plantaoAbertoEm=Date.now();
+  const novo=!plantaoAbertoEm;
+  if(novo)plantaoAbertoEm=Date.now();
   st.textContent="";salvarPlantao();mostrarResumo(true);
+  if(novo)registrarAbertura();
+  gravarTrava();
 });
 $("#btn-alterar-plantao").addEventListener("click",()=>{mostrarResumo(false);$("#c-terminal").focus()});
+/* Sair: com plantão aberto, primeiro o agente preenche o fechamento (rendição e materiais) */
 $("#btn-sair").addEventListener("click",()=>{
-  if(!confirm("Sair e encerrar o plantão? Quem for render entra com o próprio login e senha."))return;
-  $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
-  plantaoAbertoEm=null;sessao=null;try{localStorage.removeItem("sessao")}catch(e){}
-  mostrarResumo(false);renderForm();
-  if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
-  window.scrollTo(0,0);rota();
-  const st=$("#l-status");st.className="status ok";st.textContent="Plantão encerrado. Pronto para a próxima rendição.";
+  if(plantaoAberto&&plantaoAbertoEm){abrirFechamento();return}
+  if(!confirm("Sair? Quem for render entra com o próprio login e senha."))return;
+  encerrarSessao("Sessão encerrada. Pronto para a próxima rendição.");
 });
 
 /* ---------- Letreiro ---------- */
@@ -651,13 +701,16 @@ const banco=(()=>{let p;
   }})();
 const novoId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
 let chaveAdmin=store.get("chaveAdmin")||"", podeEditar=!!chaveAdmin;
+let plantaoRegs=[];
 let servidor=[], fila=[], registros=[], carregou=false, sincronizando=false, erroSync="", ultimaSync=0;
 
 function atualizarRegistros(){
   const m=new Map(servidor.map(r=>[r.id,r]));
   for(const r of fila)m.set(r.id,{...r,pendente:true});
-  registros=[...m.values()].map(separarExtra).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
-  renderLista();renderEstat();atualizarStatus();
+  const todos=[...m.values()].map(separarExtra).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
+  plantaoRegs=todos.filter(r=>r.tipo==="abertura"||r.tipo==="fechamento");
+  registros=todos.filter(r=>r.tipo!=="abertura");
+  renderLista();renderEstat();atualizarStatus();renderPlantoes();
 }
 function atualizarStatus(){
   const b=$("#sync");if(!b)return;b.className="sync";
@@ -727,14 +780,15 @@ $("#form").addEventListener("submit",async e=>{
 });
 
 /* ---------- Lista de registros ---------- */
-$("#f-tipo").innerHTML+=ORDEM.map(k=>`<option value="${k}">${esc(TIPOS[k].nome)}</option>`).join("");
+$("#f-tipo").innerHTML+=ORDEM_REG.map(k=>`<option value="${k}">${esc(TIPOS[k].nome)}</option>`).join("")+'<option value="vistoria">Vistorias</option>';
 $("#f-terminal").innerHTML+=TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("");
 ["#f-tipo","#f-terminal","#f-lin","#f-de","#f-ate"].forEach(s=>$(s).addEventListener("input",renderLista));
 
 function filtrados(){
   const t=$("#f-tipo").value,te=$("#f-terminal").value,de=$("#f-de").value,ate=$("#f-ate").value,li=$("#f-lin").value;
   /* lista de linhas: só as que aparecem nos registros do tipo e terminal escolhidos */
-  const sel=$("#f-lin"),lins=[...new Set(registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)).map(r=>(r.dados||{}).linha).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true}));
+  const linV=!t||t==="vistoria"?vistFonte().filter(c=>!te||c.terminal===te).map(c=>c.linha):[];
+  const sel=$("#f-lin"),lins=[...new Set([...registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)).map(r=>(r.dados||{}).linha),...linV].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true}));
   const chave=lins.join("|");if(sel.dataset.k!==chave){sel.dataset.k=chave;sel.innerHTML='<option value="">Todas</option>'+lins.map(l=>`<option>${esc(l)}</option>`).join("");sel.value=lins.includes(li)?li:""}
   const l=sel.value;
   return registros.filter(r=>(!t||r.tipo===t)&&(!te||r.terminal===te)&&(!l||(r.dados||{}).linha===l)&&(!de||r.data>=de)&&(!ate||r.data<=ate));
@@ -742,8 +796,12 @@ function filtrados(){
 function renderLista(){
   const L=$("#lista");
   if(!carregou){L.innerHTML=`<p class="empty">Carregando registros…</p>`;return}
-  const rs=filtrados();
-  $("#count").textContent=rs.length===1?"1 registro":rs.length+" registros";
+  const rs=filtrados(),tSel=$("#f-tipo").value,vs=!tSel||tSel==="vistoria"?vistFiltrados():[];
+  if(tSel==="vistoria"){
+    $("#count").textContent=vs.length===1?"1 problema de vistoria":vs.length+" problemas de vistoria";
+    L.innerHTML=barraTipos()+(vs.length?vistSecao(vs):`<p class="empty">${vistCarregandoReg?"Carregando vistorias…":"Nenhuma vistoria com esses filtros."}</p>`);return}
+  $("#count").textContent=(rs.length===1?"1 registro":rs.length+" registros")+(vs.length?` · ${vs.length} ${vs.length===1?"problema":"problemas"} de vistoria`:"");
+  if(!rs.length&&vs.length){L.innerHTML=barraTipos()+vistSecao(vs);return}
   if(!rs.length){L.innerHTML=`<p class="empty">${registros.length?"Nenhum registro com esses filtros.":"Nenhuma ocorrência registrada ainda. Use a aba Registrar para criar a primeira."}</p>`;return}
   const cardHTML=r=>{
     const T=TIPOS[r.tipo]||{nome:r.tipo,tag:"?",campos:[]};
@@ -754,7 +812,7 @@ function renderLista(){
     ${podeEditar&&!r.pendente?`<div class="acoes"><button class="edit" data-id="${esc(r.id)}">Editar registro</button><button class="del" data-id="${esc(r.id)}">Apagar registro</button></div>`:""}</article>`;
   };
   const lin=$("#f-lin").value,ter=$("#f-terminal").value;
-  if(!lin&&!ter){L.innerHTML=rs.map(cardHTML).join("");return}
+  if(!lin&&!ter){L.innerHTML=barraTipos()+rs.map(cardHTML).join("")+(vs.length?vistSecao(vs):"");return}
   /* Linha escolhida: quadro resumido por tipo de ocorrência */
   const D=(r,k)=>(r.dados||{})[k]||"";
   const aitp=r=>D(r,"aitp")==="Sim"?"Sim"+(D(r,"aitpNumero")?" "+D(r,"aitpNumero"):""):(D(r,"aitp")||"–");
@@ -770,19 +828,43 @@ function renderLista(){
   if(!lin)for(const k in QUADROS)QUADROS[k]=QUADROS[k].map(c=>c[0]==="Terminal"?["Linha",r=>D(r,"linha")]:c);
   const CURTO={"Horário":"Hora","Horário prog.":"Prog.","Horário real":"Real","Terminal":"Term.","Autorizada":"Aut."};
   let h="";
-  for(const k of ORDEM){
+  for(const k of ORDEM_REG){
     const g=rs.filter(r=>r.tipo===k);if(!g.length)continue;
     const Q=QUADROS[k];
     if(!Q){h+=`<h3 class="q-tit">${esc(TIPOS[k].nome)} <span>${g.length}</span></h3>`+g.map(cardHTML).join("");continue}
     h+=`<h3 class="q-tit">${esc(TIPOS[k].nome)} <span>${g.length}</span></h3><div class="q-wrap"><table class="q"><thead><tr>${Q.map(([c])=>`<th>${esc(estreito&&CURTO[c]||c)}</th>`).join("")}${podeEditar?"<th></th>":""}</tr></thead><tbody>`+
       g.map(r=>`<tr${r.pendente?' class="pend"':""}>${Q.map(([c,f])=>`<td${c==="Motivo"?' class="mot"':""}>${esc(c==="Terminal"?curto(f(r)):f(r))}</td>`).join("")}${podeEditar?`<td>${r.pendente?"":`<button class="edit" data-id="${esc(r.id)}">Editar</button>`}</td>`:""}</tr>`).join("")+`</tbody></table></div>`;
   }
-  /* Botões de tipo: contam todas as ocorrências da linha/terminal no período, de qualquer tipo */
-  const t0=$("#f-tipo").value,de0=$("#f-de").value,ate0=$("#f-ate").value;
+  L.innerHTML=`<p class="hint" style="margin:0 0 10px">${lin?`Linha <b>${esc(lin)}</b>`:""}${lin&&ter?" · ":""}${ter?`<b>${esc(ter)}</b>`:""}</p>`+barraTipos()+h+(vs.length?vistSecao(vs):"");
+}
+/* Botões de tipo: contam todas as ocorrências da linha/terminal no período, de qualquer tipo (inclusive vistorias) */
+function barraTipos(){
+  const t0=$("#f-tipo").value,de0=$("#f-de").value,ate0=$("#f-ate").value,lin=$("#f-lin").value,ter=$("#f-terminal").value;
   const base=registros.filter(r=>(!ter||r.terminal===ter)&&(!lin||(r.dados||{}).linha===lin)&&(!de0||r.data>=de0)&&(!ate0||r.data<=ate0));
-  const chips=[["","Todos",base.length],...ORDEM.map(k=>[k,TIPOS[k].nome,base.filter(r=>r.tipo===k).length]).filter(x=>x[2])];
-  const barra=`<div class="q-tipos" role="group" aria-label="Tipo de ocorrência">${chips.map(([k,n,c])=>`<button type="button" class="q-tipo" data-tipo="${k}" aria-pressed="${k===t0}">${esc(n)} <span>${c}</span></button>`).join("")}</div>`;
-  L.innerHTML=`<p class="hint" style="margin:0 0 10px">${lin?`Linha <b>${esc(lin)}</b>`:""}${lin&&ter?" · ":""}${ter?`<b>${esc(ter)}</b>`:""}</p>`+barra+h;
+  const nv=vistFonte().filter(c=>(!ter||c.terminal===ter)&&(!lin||c.linha===lin)&&(!de0||c.data>=de0)&&(!ate0||c.data<=ate0)).length;
+  const chips=[["","Todos",base.length+nv],...ORDEM_REG.map(k=>[k,TIPOS[k].nome,base.filter(r=>r.tipo===k).length]),["vistoria","Vistorias",nv]].filter(x=>x[2]||x[0]===t0);
+  return`<div class="q-tipos" role="group" aria-label="Tipo de ocorrência">${chips.map(([k,n,c])=>`<button type="button" class="q-tipo" data-tipo="${k}" aria-pressed="${k===t0}">${esc(n)} <span>${c}</span></button>`).join("")}</div>`;
+}
+/* Vistorias na consulta: o agente vê só as pendentes; o administrador vê todas, inclusive as encerradas */
+let vistCarregandoReg=false,vadmAt=0;
+function vistFonte(){return podeEditar&&vadm?vadm.casos:(vist?vist.pendentes:[])}
+function vistFiltrados(){
+  const te=$("#f-terminal").value,de=$("#f-de").value,ate=$("#f-ate").value,l=$("#f-lin").value;
+  return vistFonte().filter(c=>(!te||c.terminal===te)&&(!l||c.linha===l)&&(!de||c.data>=de)&&(!ate||c.data<=ate)).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
+}
+function vistSecao(vs){
+  const adm=podeEditar&&vadm,est=window.matchMedia("(max-width:520px)").matches;
+  const sit=c=>c.estado==="encerrado"?"Encerrado"+(c.resultado?" · "+c.resultado:""):situ(c)[0];
+  return`<h3 class="q-tit">Vistorias <span>${vs.length}</span></h3><p class="hint" style="margin:-4px 0 8px">${adm?"Modo administrador: aparecem também as pendências encerradas.":"Só aparecem as pendências em aberto. Para registrar apresentação, use Registrar → Vistoria → Veículos pendentes."}</p>
+  <div class="q-wrap"><table class="q"><thead><tr><th>Data</th><th>Prefixo</th><th>Problema</th><th>Grau</th><th>Situação</th><th>${est?"Term.":"Terminal"}</th><th>Linha</th><th>AITP</th></tr></thead><tbody>${vs.map(c=>`<tr><td>${brD(c.data).slice(0,5)}</td><td><b>${esc(c.prefixo)}</b></td><td class="mot">${esc(c.problema)}${c.posicao?" · "+esc(c.posicao):""}</td><td><span class="g g${+c.grau}">${+c.grau}</span> ${esc(c.enq)}</td><td class="mot">${esc(sit(c))}</td><td>${esc(String(c.terminal).replace(/^(T\d\d) - .*/,"$1"))}</td><td>${esc(c.linha)}</td><td>${esc(c.aitp||"–")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function carregarVistReg(){
+  if(!sessao)return;
+  const precisaAgente=!vist||Date.now()-vistAt>30000,precisaAdm=podeEditar&&(!vadm||Date.now()-vadmAt>30000);
+  if(!precisaAgente&&!precisaAdm)return;
+  vistCarregandoReg=true;renderLista();
+  try{if(precisaAgente)await carregarVist();if(precisaAdm){try{vadm=await api("vistoriaAdmin",{chave:chaveAdmin});vadmAt=Date.now()}catch(e){}}}
+  finally{vistCarregandoReg=false;renderLista()}
 }
 $("#lista").addEventListener("click",async e=>{
   const qt=e.target.closest(".q-tipo");if(qt){$("#f-tipo").value=qt.dataset.tipo;renderLista();return}
@@ -821,7 +903,7 @@ $("#dlg-form").addEventListener("submit",async e=>{
   e.preventDefault();if(!editando||!podeEditar)return;
   const F=$("#dlg-form"),g=n=>{const el=F.querySelector(`[name="${n}"]`);return el?el.value.trim():""},st=$("#dlg-status");st.className="status";
   const mat=g("_matricula");if(mat&&!/^\d+$/.test(mat)){st.textContent="A matrícula deve ter só números.";st.classList.add("err");return}
-  const T=TIPOS[editando.tipo],dados={};
+  const T=TIPOS[editando.tipo],dados={...(editando.dados||{})};
   for(const f of T.campos){const n="e_"+f.k;if(f.t==="checks"){const o=g(n+"__outro");dados[f.k]=[...F.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value==="Outra"&&o?"Outra: "+o:i.value).join("; ")}else dados[f.k]=g(n)}
   if(editando.tipo==="alteracao")dados.tipoViagem="Não realizada";
   const {pendente,...resto}=editando,data=dados.data||resto.data;
@@ -836,7 +918,7 @@ let cadSujo=false;
 function preencherTerminais(){
   const c=$("#c-terminal"),atual=c.value,lista=TERMINAIS.includes(atual)||!atual?TERMINAIS:[...TERMINAIS,atual];
   c.innerHTML='<option value="">Selecione…</option>'+lista.map(t=>`<option>${esc(t)}</option>`).join("");c.value=atual;
-  for(const s of ["#f-terminal","#e-terminal"]){const el=$(s),v=el.value;el.innerHTML='<option value="">Todos</option>'+TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("");el.value=TERMINAIS.includes(v)?v:""}
+  for(const s of ["#f-terminal","#e-terminal","#pl-term"]){const el=$(s),v=el.value;el.innerHTML='<option value="">Todos</option>'+TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("");el.value=TERMINAIS.includes(v)?v:""}
 }
 /* Terminais sempre em ordem pelo número (T01, T02 … T15), mesmo que tenham sido cadastrados fora de ordem */
 const ordTerm=(a,b)=>String(a.nome).localeCompare(String(b.nome),"pt-BR",{numeric:true,sensitivity:"base"});
@@ -850,11 +932,12 @@ function aplicarCadastros(c){
   for(const k of Object.keys(LINHAS))delete LINHAS[k];
   for(const t of c.terminais){const gs=(t.grupos||[]).filter(g=>g.linhas&&g.linhas.length);if(gs.length)LINHAS[t.nome]=gs.map(g=>[g.nome||"",[...g.linhas]])}
   if(Array.isArray(c.empresas)&&c.empresas.length)EMPRESAS.splice(0,EMPRESAS.length,...c.empresas);
+  if(Array.isArray(c.materiais)&&c.materiais.length)MATERIAIS.splice(0,MATERIAIS.length,...c.materiais);
   preencherTerminais();renderForm(true);renderLista();renderEstat();
   if(!$("#view-admin").hidden&&!cadSujo)renderCadastros();
 }
 function estadoCadastros(){
-  return{terminais:TERMINAIS.map(n=>({nome:n,grupos:(LINHAS[n]||[]).map(([g,ls])=>({nome:g,linhas:[...ls]}))})),empresas:[...EMPRESAS]};
+  return{terminais:TERMINAIS.map(n=>({nome:n,grupos:(LINHAS[n]||[]).map(([g,ls])=>({nome:g,linhas:[...ls]}))})),empresas:[...EMPRESAS],materiais:[...MATERIAIS]};
 }
 const grupoHTML=g=>`<div class="cad-g"><label class="f">Nome do grupo <span class="opc">(opcional, ex.: Corujão)</span><input class="g-nome" value="${esc(g.nome)}" autocomplete="off"></label><label class="f">Linhas <span class="opc">(uma por linha, ex.: 136 - Terminal Central)</span><textarea class="g-linhas" rows="7">${esc(g.linhas.join("\n"))}</textarea></label><button type="button" class="lnk-del g-remover">Remover grupo</button></div>`;
 function termHTML(t,aberto){
@@ -865,17 +948,19 @@ function renderCadastros(){
   const av=$("#cad-aviso"),ct=$("#cad-conteudo");
   $("#adm-login").hidden=podeEditar;$("#adm-area").hidden=!podeEditar;
   if(!podeEditar)return;
+  renderPlantoes();
   av.hidden=true;ct.hidden=false;if(cadSujo)return;
   const c=estadoCadastros();
   $("#cad-terminais").innerHTML=c.terminais.map(t=>termHTML(t,false)).join("");
-  $("#cad-empresas").value=c.empresas.join("\n");$("#cad-status").textContent="";
+  $("#cad-empresas").value=c.empresas.join("\n");$("#cad-materiais").value=c.materiais.join("\n");$("#cad-status").textContent="";
 }
 function lerCadastros(){
   const c=lerCadastrosTela();c.terminais.sort(ordTerm);return c;
 }
 function lerCadastrosTela(){
   return{terminais:[...document.querySelectorAll("#cad-terminais .cad-t")].map(el=>({nome:el.querySelector(".t-nome").value.trim(),grupos:[...el.querySelectorAll(".cad-g")].map(g=>({nome:g.querySelector(".g-nome").value.trim(),linhas:[...new Set(g.querySelector(".g-linhas").value.split("\n").map(x=>x.trim()).filter(Boolean))]})).filter(g=>g.linhas.length||g.nome)})),
-    empresas:[...new Set($("#cad-empresas").value.split("\n").map(x=>x.trim()).filter(Boolean))]};
+    empresas:[...new Set($("#cad-empresas").value.split("\n").map(x=>x.trim()).filter(Boolean))],
+    materiais:[...new Set($("#cad-materiais").value.split("\n").map(x=>x.trim()).filter(Boolean))]};
 }
 $("#cad-conteudo").addEventListener("input",e=>{cadSujo=true;$("#cad-status").textContent="";if(e.target.classList.contains("t-nome"))e.target.closest(".cad-t").querySelector(".cad-nome").textContent=e.target.value||"Novo terminal"});
 $("#cad-terminais").addEventListener("click",e=>{
@@ -897,6 +982,7 @@ $("#cad-salvar").addEventListener("click",async()=>{
   if(nomes.some(n=>!n)){st.textContent="Todo terminal precisa de um nome.";st.classList.add("err");return}
   const dup=nomes.find((n,i)=>nomes.indexOf(n)!==i);if(dup){st.textContent=`O terminal “${dup}” aparece duas vezes.`;st.classList.add("err");return}
   if(!c.empresas.length){st.textContent="Deixe pelo menos uma empresa.";st.classList.add("err");return}
+  if(!c.materiais.length){st.textContent="Deixe pelo menos um material do fechamento.";st.classList.add("err");return}
   const btn=$("#cad-salvar");btn.disabled=true;st.textContent="Salvando…";
   try{await api("salvarCadastros",{chave:chaveAdmin,cadastros:c});await banco.set("cadastros",c);cadSujo=false;aplicarCadastros(c);renderCadastros();st.textContent="Cadastros salvos. Os outros aparelhos recebem as novas listas na próxima vez que estiverem com internet.";st.classList.add("ok")}
   catch(err){st.textContent="Não foi possível salvar. "+msgErro(err);st.classList.add("err")}
@@ -920,7 +1006,7 @@ $("#btn-csv").addEventListener("click",async()=>{
   if(!rs.length){st.textContent="Não há registros para baixar.";st.classList.add("err");return}
   const cols=[["tipo","Tipo"],["data","Data"],["diaSemana","Dia da semana"],["terminal","Terminal"],["matricula","Matrícula"],["tempo","Condições do tempo"]];
   const vistos=new Set();
-  for(const k of ORDEM)if(rs.some(r=>r.tipo===k))for(const f of TIPOS[k].campos)if(f.k!=="data"&&!vistos.has(f.l)){vistos.add(f.l);cols.push(["d:"+f.k+":"+f.l,f.l])}
+  for(const k of ORDEM_REG)if(rs.some(r=>r.tipo===k))for(const f of TIPOS[k].campos)if(f.k!=="data"&&!vistos.has(f.l)){vistos.add(f.l);cols.push(["d:"+f.k+":"+f.l,f.l])}
   const cel=x=>{x=String(x??"");return/[;"\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
   const linhas=[cols.map(c=>cel(c[1])).join(";"),...rs.map(r=>cols.map(([k])=>{
     if(k==="tipo")return cel((TIPOS[r.tipo]||{}).nome||r.tipo);
@@ -950,7 +1036,7 @@ function iniciarSessao(login,d){
   sessao={login,matricula:d.matricula,nome:d.nome||"",token:d.token||null};store.set("sessao",sessao);
   document.querySelectorAll(".olho.on").forEach(b=>{const i=b.previousElementSibling;i.type="password";b.classList.remove("on");b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Mostrar senha")});
   trocaLogin="";trocaAtual="";$("#l-senha").value="";$("#l-status").textContent="";
-  $("#c-matricula").value=sessao.matricula;mostrarResumo(false);
+  $("#c-matricula").value=sessao.matricula;mostrarResumo(false);restaurarPlantao();
   if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
   rota();renderLista();renderEstat();sincronizar();$("#c-terminal").focus();
 }
@@ -966,6 +1052,8 @@ $("#l-entrar").addEventListener("click",async()=>{
   const st=$("#l-status"),login=$("#l-login").value.trim(),senha=$("#l-senha").value;st.className="status";
   if(!/^00\d+$/.test(login)){st.textContent="O login é 00 seguido da sua matrícula, só números.";st.classList.add("err");return}
   if(!senha){st.textContent="Digite a senha.";st.classList.add("err");return}
+  const tr=store.get("plantaoAparelho");
+  if(tr&&tr.matricula!==login.slice(2).replace(/^0+(?=\d)/,"")){st.textContent=`Este aparelho está com o plantão de ${tr.matricula}${tr.nome?" · "+tr.nome:""} aberto. Ele precisa entrar e fechar o plantão, ou a coordenação libera o aparelho.`;st.classList.add("err");mostrarTrava();return}
   if(!API_OK){
     if(senha!==login){st.textContent="Enquanto a planilha não estiver conectada, a senha é 00 + matrícula.";st.classList.add("err");return}
     iniciarSessao(login,{matricula:login.slice(2)});return;
@@ -1308,20 +1396,165 @@ $("#va-csv").addEventListener("click",()=>{
   w.appendChild(b);
 });
 
+/* ---------- Fechar plantão ---------- */
+/* Ao abrir o plantão o app grava uma "abertura"; ao sair, o agente preenche o fechamento (rendição e materiais).
+   O administrador acompanha em Admin → Plantões quem ainda está com plantão aberto e como ficaram os materiais. */
+function abrirFechamento(){
+  for(const v of ["registros","estatisticas","admin"])$("#view-"+v).hidden=true;
+  $("#view-registrar").hidden=false;$("#btn-fechar-plantao").hidden=true;$("#btn-alterar-plantao").hidden=true;
+  if(location.hash&&location.hash!=="#registrar")history.replaceState(null,"","#registrar");
+  const F=$("#fp-form"),p=lerPlantao(),d=new Date();
+  $("#fp-dados").innerHTML=blocoDados([["Abriu às",plantaoAbertoEm?new Date(plantaoAbertoEm).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"–"],["Fecha às",d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})]]);
+  $("#fp-mats").innerHTML=MATERIAIS.map((m,i)=>`<fieldset class="mat" data-i="${i}"><legend>${esc(m)}</legend>
+    <div class="mat-l"><label class="f">Quantidade<input name="q${i}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="max-width:110px"></label>
+    <div class="f" data-st><span class="req">Está OK?</span><div class="chips"><label class="chip"><input type="radio" name="s${i}" value="OK"><span>OK</span></label><label class="chip"><input type="radio" name="s${i}" value="Não OK"><span>Não OK</span></label></div></div></div>
+    <div class="mat-l" data-prob hidden><label class="f">Quantos com problema<input name="n${i}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="max-width:110px"></label><label class="f" style="flex:1 1 100%"><span class="req">Qual a situação do equipamento?</span><textarea name="c${i}" rows="2" style="min-height:64px" placeholder="Ex.: tela trincada, não carrega, antena quebrada"></textarea></label></div></fieldset>`).join("");
+  F.querySelectorAll('input[name="rendicao"]').forEach(r=>r.checked=false);F.rendeNome.value="";F.rendePrefixo.value="";F.observacao.value="";
+  atualizarFech();$("#fp-status").textContent="";
+  $("#fechar").hidden=false;
+  $("#h-plantao").scrollIntoView({block:"start"});
+}
+function fecharPainelFech(){$("#fechar").hidden=true;$("#btn-fechar-plantao").hidden=false;$("#btn-alterar-plantao").hidden=false}
+function atualizarFech(){
+  const F=$("#fp-form"),ren=(F.querySelector('input[name="rendicao"]:checked')||{}).value;
+  $("#fp-rende").hidden=ren!=="Sim";
+  F.querySelectorAll(".mat").forEach(fs=>{const i=fs.dataset.i,q=F[`q${i}`].value,s=(F.querySelector(`input[name="s${i}"]:checked`)||{}).value;
+    fs.querySelector("[data-st]").hidden=q==="0";fs.querySelector("[data-prob]").hidden=!(s==="Não OK"&&q!=="0")});
+}
+$("#fp-form").addEventListener("input",e=>{if(/^[qn]\d+$/.test(e.target.name)){const v=e.target.value.replace(/\D/g,"");if(v!==e.target.value)e.target.value=v}atualizarFech()});
+$("#fp-form").addEventListener("change",atualizarFech);
+$("#fp-cancelar").addEventListener("click",fecharPainelFech);
+$("#btn-fechar-plantao").addEventListener("click",abrirFechamento);
+function encerrarSessao(msg){
+  fecharPainelFech();
+  $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
+  plantaoAbertoEm=null;sessao=null;try{localStorage.removeItem("sessao")}catch(e){}
+  mostrarResumo(false);renderForm();
+  if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
+  window.scrollTo(0,0);rota();
+  const st=$("#l-status");st.className="status ok";st.textContent=msg;
+}
+$("#fp-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const F=$("#fp-form"),st=$("#fp-status");st.className="status";const err=m=>{st.textContent=m;st.classList.add("err")};
+  const ren=(F.querySelector('input[name="rendicao"]:checked')||{}).value||"";
+  if(!ren)return err("Informe se houve rendição.");
+  if(ren==="Sim"&&(!F.rendeNome.value.trim()||!F.rendePrefixo.value.trim()))return err("Informe o nome e o prefixo do agente que está rendendo.");
+  const mats=[];
+  for(const [i,m] of MATERIAIS.entries()){
+    const q=F[`q${i}`].value.trim(),s=(F.querySelector(`input[name="s${i}"]:checked`)||{}).value||"",n=F[`n${i}`].value.trim(),c=F[`c${i}`].value.trim();
+    if(q==="")return err(`Informe a quantidade de ${m} (0 se não houver).`);
+    if(q!=="0"&&!s)return err(`Marque OK ou Não OK em ${m}.`);
+    if(s==="Não OK"&&q!=="0"){if(!c)return err(`Descreva a situação do equipamento em ${m}.`);if(n&&+n>+q)return err(`Em ${m}, a quantidade com problema é maior que o total.`)}
+    mats.push({item:m,qtd:+q,sit:q==="0"?"":s,prob:s==="Não OK"&&q!=="0"?(+n||+q):0,causa:s==="Não OK"?c:""});
+  }
+  const txt=x=>x.qtd===0?`${x.item}: 0`:x.sit==="OK"?`${x.item}: ${x.qtd} OK`:`${x.item}: ${x.qtd} · ${x.prob} Não OK (${x.causa})`;
+  const ruins=mats.filter(x=>x.sit==="Não OK");
+  const p=lerPlantao(),agora=new Date(),data=hoje();
+  const dados={agente:sessao&&sessao.nome||"",aparelho:garantirNomeAparelho(p.terminal),rendicao:ren,rendeNome:ren==="Sim"?F.rendeNome.value.trim():"",rendePrefixo:ren==="Sim"?F.rendePrefixo.value.trim():"",
+    materiais:mats.map(txt).join("; "),materiaisNaoOk:ruins.length?ruins.map(txt).join("; "):"Nenhum",materiaisJson:JSON.stringify(mats),observacao:F.observacao.value.trim()};
+  const doc={id:novoId(),tipo:"fechamento",tipoNome:TIPOS.fechamento.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:p.matricula,terminal:p.terminal,tempo:p.tempo,data,diaSemana:DIAS[agora.getDay()],plantaoAbertoEm,dados};
+  fila.push(doc);await banco.set("fila",fila);try{localStorage.removeItem("plantaoAparelho")}catch(x){}atualizarRegistros();
+  st.textContent="Enviando fechamento…";$("#fp-enviar").disabled=true;
+  await sincronizar();
+  $("#fp-enviar").disabled=false;
+  const enviado=!fila.some(x=>x.id===doc.id);
+  encerrarSessao(enviado?"Plantão fechado e enviado. Pronto para a próxima rendição.":"Plantão fechado. O fechamento está guardado no aparelho e será enviado quando houver internet.");
+});
+/* Abertura do plantão: grava quando o agente abre o plantão (uma vez por plantão) */
+async function registrarAbertura(){
+  const p=lerPlantao(),agora=new Date();
+  const doc={id:novoId(),tipo:"abertura",tipoNome:TIPOS.abertura.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:p.matricula,terminal:p.terminal,tempo:p.tempo,data:hoje(),diaSemana:DIAS[agora.getDay()],plantaoAbertoEm,dados:{agente:sessao&&sessao.nome||"",aparelho:garantirNomeAparelho(p.terminal)}};
+  fila.push(doc);await banco.set("fila",fila);atualizarRegistros();sincronizar();
+}
+
+/* ---------- Trava do aparelho coletivo ---------- */
+/* Com plantão aberto, o aparelho fica preso a esse agente (mesmo fechando o app) até o fechamento.
+   Outro agente só entra depois que ele fechar o plantão, ou se a coordenação liberar o aparelho. */
+function garantirNomeAparelho(term){
+  let n=store.get("aparelhoNome");
+  if(!n){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];n=(String(term||"").match(/^T\d\d/)||["AP"])[0]+" · "+c;store.set("aparelhoNome",n)}
+  return n;
+}
+function gravarTrava(){const p=lerPlantao();if(!sessao||!plantaoAbertoEm)return;store.set("plantaoAparelho",{matricula:sessao.matricula,nome:sessao.nome||"",terminal:p.terminal,tempo:p.tempo,abertoEm:plantaoAbertoEm})}
+function restaurarPlantao(){
+  const tr=store.get("plantaoAparelho");if(!tr||!sessao||tr.matricula!==sessao.matricula)return;
+  const c=$("#c-terminal");if(tr.terminal&&![...c.options].some(o=>o.value===tr.terminal))c.insertAdjacentHTML("beforeend",`<option>${esc(tr.terminal)}</option>`);c.value=tr.terminal;
+  const t=[...document.querySelectorAll('input[name="c-tempo"]')].find(i=>i.value===tr.tempo);if(t)t.checked=true;
+  plantaoAbertoEm=tr.abertoEm;mostrarResumo(true);
+}
+function mostrarTrava(){
+  const B=$("#l-trava"),tr=store.get("plantaoAparelho");if(!B)return;
+  if(!tr){B.hidden=true;B.innerHTML="";return}
+  const quando=new Date(tr.abertoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  B.hidden=false;B.innerHTML=`<b>Plantão aberto neste aparelho:</b> ${esc(tr.matricula)}${tr.nome?" · "+esc(tr.nome):""}, ${esc(String(tr.terminal).replace(/^(T\d\d) - Terminal /,"$1 "))}, desde ${esc(quando)}.<br>Só esse agente consegue entrar, para fechar o plantão. Se ele saiu sem fechar, a coordenação pode liberar o aparelho.
+   <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Liberar aparelho (coordenação)</summary>
+   <label class="f" style="margin-top:10px;max-width:280px">Chave de administrador<input type="password" id="lt-chave" autocomplete="off"></label>
+   <div class="actions" style="margin-top:10px"><button type="button" class="btn sec" id="lt-liberar">Liberar e registrar fechamento</button><span class="status" id="lt-status" role="status" aria-live="polite"></span></div></details>`;
+}
+$("#l-trava").addEventListener("click",async e=>{
+  if(e.target.id!=="lt-liberar")return;
+  const st=$("#lt-status"),ch=$("#lt-chave").value.trim(),tr=store.get("plantaoAparelho");st.className="status";
+  if(!tr)return mostrarTrava();
+  if(!ch){st.textContent="Digite a chave.";st.classList.add("err");return}
+  if(!navigator.onLine){st.textContent="Precisa de internet para conferir a chave.";st.classList.add("err");return}
+  st.textContent="Verificando…";
+  try{await api("verificarChave",{chave:ch})}catch(x){st.textContent=msgErro(x);st.classList.add("err");return}
+  const agora=new Date();
+  const doc={id:novoId(),tipo:"fechamento",tipoNome:TIPOS.fechamento.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:tr.matricula,terminal:tr.terminal,tempo:tr.tempo,data:hoje(),diaSemana:DIAS[agora.getDay()],plantaoAbertoEm:tr.abertoEm,
+    dados:{agente:tr.nome||"",aparelho:garantirNomeAparelho(tr.terminal),rendicao:"",materiais:"Não conferidos",materiaisNaoOk:"Não conferidos",materiaisJson:"[]",observacao:"Fechado pela coordenação: o agente saiu sem fechar o plantão."}};
+  try{await api("registrar",{chave:ch,registros:[doc]})}catch(x){fila.push(doc);await banco.set("fila",fila)}
+  try{localStorage.removeItem("plantaoAparelho")}catch(x){}
+  mostrarTrava();const ls=$("#l-status");ls.className="status ok";ls.textContent="Aparelho liberado. O fechamento foi registrado como feito pela coordenação.";
+});
+$("#ap-nome").value=store.get("aparelhoNome")||"";
+$("#ap-salvar").addEventListener("click",()=>{const v=$("#ap-nome").value.trim(),st=$("#ap-status");st.className="status";if(!v){st.textContent="Digite um nome.";st.classList.add("err");return}store.set("aparelhoNome",v);st.textContent="Nome salvo neste aparelho. Vale para as próximas aberturas e fechamentos.";st.classList.add("ok")});
+
+/* ---------- Plantões em tempo real (administrador) ---------- */
+$("#pl-data").value=hoje();
+["#pl-data","#pl-term"].forEach(s=>$(s).addEventListener("input",renderPlantoes));
+function renderPlantoes(){
+  const O=$("#pl-out");if(!O||$("#view-admin").hidden||!podeEditar)return;
+  const te=$("#pl-term").value,dia=$("#pl-data").value;
+  const chave=r=>r.matricula+"|"+(r.plantaoAbertoEm||r.criadoEm);
+  const fech=new Map(),abert=new Map();
+  for(const r of plantaoRegs){if(r.tipo==="fechamento")fech.set(chave(r),r);else abert.set(chave(r),r)}
+  const hhmm=ms=>ms?new Date(+ms).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"–";
+  const dataDe=ms=>{const d=new Date(+ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+  const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4));return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+  const nome=r=>esc(r.matricula)+((r.dados||{}).agente?" · "+esc(r.dados.agente):"");
+  const term=t=>esc(String(t||"").replace(/^(T\d\d) - Terminal /,"$1 "));
+  const abertos=[...abert.entries()].filter(([k,r])=>!fech.has(k)&&(!te||r.terminal===te)).map(([,r])=>r).sort((a,b)=>(a.plantaoAbertoEm||0)-(b.plantaoAbertoEm||0));
+  const fechados=[...fech.values()].filter(r=>(!te||r.terminal===te)&&(!dia||dataDe(r.criadoEm)===dia||dataDe(r.plantaoAbertoEm||r.criadoEm)===dia)).sort((a,b)=>b.criadoEm-a.criadoEm);
+  const agora=Date.now();
+  let h=`<div class="kpis">${kpi("Plantões abertos agora",abertos.length)}${kpi("Fechados no dia",fechados.length)}${kpi("Com material Não OK",fechados.filter(r=>{const x=(r.dados||{}).materiaisNaoOk;return x&&x!=="Nenhum"&&x!=="Não conferidos"}).length)}${kpi("Com rendição",fechados.filter(r=>(r.dados||{}).rendicao==="Sim").length)}${kpi("Fechados pela coordenação",fechados.filter(r=>(r.dados||{}).materiaisNaoOk==="Não conferidos").length)}</div>`;
+  h+=`<h3 class="q-tit">Ainda não fecharam <span>${abertos.length}</span></h3>`+(abertos.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Terminal</th><th>Aparelho</th><th>Abriu</th><th>Aberto há</th></tr></thead><tbody>${abertos.map(r=>`<tr${agora-(r.plantaoAbertoEm||r.criadoEm)>13*36e5?' class="pend"':""}><td>${nome(r)}</td><td>${term(r.terminal)}</td><td>${esc((r.dados||{}).aparelho||"–")}</td><td>${dataDe(r.plantaoAbertoEm||r.criadoEm)===hoje()?"":fmtData(dataDe(r.plantaoAbertoEm||r.criadoEm)).slice(0,5)+" "}${hhmm(r.plantaoAbertoEm||r.criadoEm)}</td><td>${dur(agora-(r.plantaoAbertoEm||r.criadoEm))}</td></tr>`).join("")}</tbody></table></div><p class="mais">Em amarelo: aberto há mais de 13 horas (provavelmente saiu sem fechar).</p>`:`<p class="hint">Nenhum plantão aberto${te?" neste terminal":""}.</p>`);
+  const matCel=r=>{let ms=[];try{ms=JSON.parse((r.dados||{}).materiaisJson||"[]")}catch(e){}
+    return ms.length?ms.map(x=>x.qtd===0?`<span class="mt">${esc(x.item)}: 0</span>`:x.sit==="OK"?`<span class="mt">${esc(x.item)}: ${x.qtd} OK</span>`:`<span class="mt ruim">${esc(x.item)}: ${x.prob}/${x.qtd} Não OK · ${esc(x.causa)}</span>`).join(""):esc((r.dados||{}).materiais||"")};
+  h+=`<h3 class="q-tit">Fecharam ${dia===hoje()?"hoje":"em "+fmtData(dia)} <span>${fechados.length}</span></h3>`+(fechados.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Terminal</th><th>Aparelho</th><th>Abriu</th><th>Fechou</th><th>Duração</th><th>Rendição</th><th>Materiais</th></tr></thead><tbody>${fechados.map(r=>{const d=r.dados||{},ab=r.plantaoAbertoEm;return`<tr><td>${nome(r)}${r.pendente?' <span class="pend-tag">no aparelho</span>':""}</td><td>${term(r.terminal)}</td><td>${esc(d.aparelho||"–")}</td><td>${hhmm(ab)}</td><td>${hhmm(r.criadoEm)}</td><td>${ab?dur(r.criadoEm-ab):"–"}</td><td class="mot">${d.rendicao==="Sim"?"Sim · "+esc(d.rendeNome)+" ("+esc(d.rendePrefixo)+")":esc(d.rendicao||"–")}</td><td class="mot">${matCel(r)}${d.observacao?`<span class="mt">Obs.: ${esc(d.observacao)}</span>`:""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">Nenhum fechamento nesse dia${te?" e terminal":""}.</p>`);
+  /* resumo dos materiais com problema no dia */
+  const prob=new Map();for(const r of fechados){let ms=[];try{ms=JSON.parse((r.dados||{}).materiaisJson||"[]")}catch(e){}for(const x of ms)if(x.sit==="Não OK")prob.set(x.item,(prob.get(x.item)||0)+x.prob)}
+  if(prob.size)h+=`<div class="barras" style="margin-top:12px">${barras("Materiais com problema no dia (unidades)",[...prob].sort((a,b)=>b[1]-a[1]))}</div>`;
+  O.innerHTML=h;
+}
+
 /* ---------- Navegação ---------- */
 function rota(){
   const fora=!sessao;
   $("#view-login").hidden=!fora;document.querySelector(".tabs").hidden=fora;$("#sync").hidden=fora;$("#btn-sair").hidden=fora;
-  if(fora){for(const v of ["registrar","registros","estatisticas","admin"])$("#view-"+v).hidden=true;mostrarLogin();return}
+  if(fora){for(const v of ["registrar","registros","estatisticas","admin"])$("#view-"+v).hidden=true;mostrarLogin();mostrarTrava();return}
   $("#view-login").hidden=true;
   const h=location.hash.slice(1), r=["registros","estatisticas","admin"].includes(h)?h:"registrar";
   for(const v of ["registrar","registros","estatisticas","admin"]){
     $("#view-"+v).hidden=r!==v;
     if(r===v)$("#nav-"+v).setAttribute("aria-current","page");else $("#nav-"+v).removeAttribute("aria-current");
   }
-  if(r==="registros")renderLista();
+  if(r==="registros"){renderLista();carregarVistReg()}
   if(r==="estatisticas")renderEstat();
-  if(r==="admin")renderCadastros();
+  if(r==="admin"){renderCadastros();renderPlantoes()}
 }
 
 /* ---------- Estatísticas ---------- */
@@ -1355,7 +1588,7 @@ function renderEstat(){
   const rs=registros.filter(r=>(!te||r.terminal===te)&&(!de||r.data>=de)&&(!ate||r.data<=ate));
   if(!rs.length){E.innerHTML=`<p class="empty">${registros.length?"Nenhum registro nesse período e terminal.":"Ainda não há registros para somar."}</p>`;return}
   const por=k=>rs.filter(r=>r.tipo===k);
-  let h=`<div class="tot"><div class="geral"><b>${rs.length}</b><span>Total de registros</span></div>${ORDEM.map(k=>`<div><b>${por(k).length}</b><span>${esc(TIPOS[k].nome)}</span></div>`).join("")}</div>`;
+  let h=`<div class="tot"><div class="geral"><b>${rs.length}</b><span>Total de registros</span></div>${ORDEM_REG.map(k=>`<div><b>${por(k).length}</b><span>${esc(TIPOS[k].nome)}</span></div>`).join("")}</div>`;
   const geral=[];
   if(!te)geral.push(barras("Registros por terminal",cont(rs,r=>r.terminal),16));
   geral.push(barras("Registros por dia",cont(rs,r=>r.data).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,c])=>[fmtData(d),c]),10));
@@ -1383,6 +1616,10 @@ function renderEstat(){
   {const a=por("reserva");const perm=a.map(r=>{const c=emMin(D(r,"chegada")),s=emMin(D(r,"saida"));if(c===null||s===null)return null;let d=s-c;if(d<0)d+=1440;return d}).filter(x=>x!==null);
    h+=bloco("reserva",[kpi("Com equipe",a.filter(r=>D(r,"equipe")==="Sim").length),kpi("Sem equipe",a.filter(r=>D(r,"equipe")==="Não").length),kpi("Ainda sem saída",a.filter(r=>D(r,"chegada")&&!D(r,"saida")).length),kpi("Tempo médio no terminal",fmtMin(media(perm)))],
      [barras("Por empresa",cont(a,r=>D(r,"empresa"))),barras("Por prefixo",cont(a,r=>D(r,"prefixo")),6)]);}
+  // Fechamentos de plantão
+  {const a=por("fechamento");const ms=a.flatMap(r=>{try{return JSON.parse(D(r,"materiaisJson")||"[]")}catch(e){return[]}});
+   h+=bloco("fechamento",[kpi("Fechamentos",a.length),kpi("Com rendição",a.filter(r=>D(r,"rendicao")==="Sim").length),kpi("Com material Não OK",a.filter(r=>D(r,"materiaisNaoOk")&&!["Nenhum","Não conferidos"].includes(D(r,"materiaisNaoOk"))).length),kpi("Fechados pela coordenação",a.filter(r=>D(r,"materiaisNaoOk")==="Não conferidos").length)],
+     [barras("Materiais com problema (vezes)",cont(ms.filter(x=>x.sit==="Não OK"),x=>x.item)),barras("Causas informadas",cont(ms.filter(x=>x.sit==="Não OK"),x=>x.item+": "+x.causa)),barras("Fechamentos por matrícula",cont(a,r=>r.matricula))]);}
   // Outras ocorrências
   {const a=por("outra");
    h+=bloco("outra",[kpi("Dias com ocorrência",new Set(a.map(r=>r.data)).size)],[te?"":barras("Por terminal",cont(a,r=>r.terminal))]);}
@@ -1391,7 +1628,7 @@ function renderEstat(){
 window.addEventListener("hashchange",rota);
 
 /* ---------- Início ---------- */
-if(sessao)$("#c-matricula").value=sessao.matricula;
+if(sessao){$("#c-matricula").value=sessao.matricula;restaurarPlantao()}
 renderForm(); rota(); renderLista();
 (async()=>{
   const [srv,fl,cad]=await Promise.all([banco.get("servidor"),banco.get("fila"),banco.get("cadastros")]);
