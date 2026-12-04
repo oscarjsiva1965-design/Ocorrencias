@@ -162,6 +162,35 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .cad-g input,.cad-g textarea,.cad-body>label input{background:var(--surface)}
 .opc{font-weight:400;color:var(--muted)}
 .lnk-del{font:600 13px "Barlow",sans-serif;background:none;border:0;color:var(--err);cursor:pointer;padding:6px 0;justify-self:start}
+/* Vistoria */
+.letreiro .let-vist{grid-column:1/-1}
+.vist-let{margin:8px 0 14px}
+.vist-let button{flex-direction:column;font-size:20px}
+.vist-let small{display:block;font:600 13px/1.2 "Barlow",sans-serif;margin-top:3px;text-shadow:none}
+.g{display:inline-block;font:700 12px/1 "Barlow",sans-serif;border-radius:5px;padding:4px 7px;white-space:nowrap}
+.g1{background:#FBE3E1;color:#8E1D17}.g2{background:#FFE4CC;color:#8A3E00}.g3{background:#FFF1CC;color:#6B4E00}
+.vbox{display:grid;gap:4px;border:1px solid;border-radius:10px;padding:12px 14px;font-size:14px}
+.vbox .cap{font:700 12px/1.2 "Barlow",sans-serif;letter-spacing:.06em}
+.vbox .tt{font:700 21px/1.15 "Barlow Condensed",sans-serif}
+.vbox ol{margin:4px 0 0;padding-left:22px;font-size:15px;font-weight:600;display:grid;gap:3px}
+.vb1{background:rgba(180,35,24,.10);border-color:rgba(180,35,24,.45)}
+.vb2{background:rgba(200,101,14,.12);border-color:rgba(200,101,14,.5)}
+.vb3{background:rgba(242,183,5,.16);border-color:rgba(200,150,5,.6)}
+.vbok{background:rgba(30,122,70,.12);border-color:rgba(30,122,70,.5)}
+.vbn{background:var(--surface-2);border-color:var(--line)}
+.vcard{all:unset;box-sizing:border-box;display:grid;gap:5px;width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface);cursor:pointer}
+.vcard:hover{border-color:var(--navy)}.vcard:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vtop{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.vcard .pf{font:700 26px/1 "Barlow Condensed",sans-serif}
+.vprob{font-weight:600}
+.vmeta{color:var(--muted);font-size:13px}
+.vsit{font-weight:700;font-size:14px}.vsit.err{color:var(--err)}.vsit.warn{color:#A15C00}
+button.btn.perigo{background:var(--err);border-color:var(--err)}
+.lnk{font:600 14px "Barlow",sans-serif;background:none;border:0;color:var(--focus);text-decoration:underline;cursor:pointer;padding:0}
+.senha{position:relative;display:block}
+.senha input{padding-right:52px}
+.olho{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.olho.on{color:var(--navy)}.olho.on svg{opacity:1}.olho.on::after{content:"";position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-40deg)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
@@ -229,7 +258,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
     <div class="letreiro" role="group" aria-label="Tipo de ocorrência" id="letreiro"></div>
 
-    <section class="panel" aria-labelledby="h-form">
+    <section class="panel" aria-labelledby="h-vist" id="vist" hidden>
+      <h2 id="h-vist">Vistoria</h2>
+      <p class="hint" id="vist-hint"></p>
+      <div class="letreiro vist-let" role="group" aria-label="Tipo de problema" id="vist-tipos"></div>
+      <div id="vist-corpo"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-form" id="painel-form">
       <h2 id="h-form"></h2>
       <p class="hint" id="form-hint"></p>
       <form id="form" novalidate>
@@ -303,6 +339,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <div class="actions" style="margin:0 0 6px"><button type="button" class="btn sec" id="adm-sair">Sair do modo administrador</button></div>
         <div id="cad-aviso" class="notice" hidden></div>
         <div id="cad-conteudo">
+          <h3 class="sub">Vistoria · estatísticas</h3>
+          <p class="hint">Todos os problemas registrados, inclusive as pendências já encerradas (que os agentes não veem mais). Os itens, graus e enquadramentos ficam na aba <b>Vistoria itens</b> da planilha, e os feriados na aba <b>Feriados</b>: altere, inclua ou exclua linhas lá.</p>
+          <div class="actions" style="margin:0 0 12px"><button type="button" class="btn sec" id="va-carregar">Carregar dados da vistoria</button><button type="button" class="btn sec" id="va-csv" hidden>Baixar planilha (CSV)</button><span class="status" id="va-status" role="status" aria-live="polite"></span></div>
+          <div class="filters" id="va-filtros"></div>
+          <div id="va-out" style="margin-bottom:10px"></div>
           <h3 class="sub">Terminais e linhas</h3>
           <div id="cad-terminais"></div>
           <button type="button" class="btn sec" id="cad-add-term">Adicionar terminal</button>
@@ -499,8 +540,8 @@ $("#btn-sair").addEventListener("click",()=>{
 });
 
 /* ---------- Letreiro ---------- */
-let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual])tipoAtual="troca";
-$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("");
+let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual]&&tipoAtual!=="vistoria")tipoAtual="troca";
+$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button>';
 $("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);renderForm()});
 
 /* ---------- Formulário ---------- */
@@ -569,6 +610,8 @@ function calcDiferenca(e){
   $("#f-diferenca").value=d;
 }
 function renderForm(manter){
+  const ehV=tipoAtual==="vistoria";$("#painel-form").hidden=ehV;$("#vist").hidden=!ehV;
+  if(ehV){document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));renderVist(!manter);if(!manter&&(!vist||Date.now()-vistAt>20000))carregarVist();return}
   const T=TIPOS[tipoAtual];
   const antes=manter?lerValores():null;
   const digitadas=new Set([...document.querySelectorAll("#campos select")].filter(x=>x.value==="__outra").map(x=>x.name));
@@ -657,6 +700,7 @@ async function sincronizar(){
     servidor=d.registros||[];await banco.set("servidor",servidor);
     if(d.cadastros){await banco.set("cadastros",d.cadastros);aplicarCadastros(d.cadastros)}
     ultimaSync=Date.now();erroSync="";
+    if(tipoAtual==="vistoria"&&!$("#view-registrar").hidden)carregarVist();
   }catch(e){erroSync=msgErro(e)}
   sincronizando=false;atualizarRegistros();
 }
@@ -904,6 +948,7 @@ let trocaLogin="",trocaAtual="",trocaObrigatoria=false;
 function mostrarLogin(){$("#login-form").hidden=!!trocaLogin&&trocaObrigatoria;$("#troca-form").hidden=!trocaLogin}
 function iniciarSessao(login,d){
   sessao={login,matricula:d.matricula,nome:d.nome||"",token:d.token||null};store.set("sessao",sessao);
+  document.querySelectorAll(".olho.on").forEach(b=>{const i=b.previousElementSibling;i.type="password";b.classList.remove("on");b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Mostrar senha")});
   trocaLogin="";trocaAtual="";$("#l-senha").value="";$("#l-status").textContent="";
   $("#c-matricula").value=sessao.matricula;mostrarResumo(false);
   if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
@@ -982,6 +1027,285 @@ $("#ag-reset").addEventListener("click",async()=>{
   if(!confirm(`Voltar a senha da matrícula ${m} para a inicial (00${m})?`))return;
   try{await api("redefinirSenha",{chave:chaveAdmin,matricula:m});st.textContent=`Pronto: a matrícula ${m} entra de novo com 00${m} e cria uma senha nova.`;st.classList.add("ok");$("#ag-reset-mat").value=""}
   catch(e){st.textContent=msgErro(e);st.classList.add("err")}
+});
+
+/* ---------- Vistoria do ônibus ---------- */
+/* Cada problema vira uma pendência. Os agentes só veem as pendentes; as encerradas só o administrador vê. */
+const VCATS=["Segurança","Estrutural","Elétrica","Mecânica","Documentos"];
+let vist=null,vistAt=0,vistCarregando=false,vistErro="",vistCat=store.get("vistCat")||"",vistCasoId="",vistBusca="",vistFoto="",vistMsg="";
+banco.get("vist").then(v=>{if(v&&!vist){vist=v;if(tipoAtual==="vistoria")renderVist(true)}});
+const OLHO_ABERTO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const brD=iso=>iso?iso.split("-").reverse().join("/"):"";
+const diaSem=iso=>DIAS[new Date(iso+"T12:00:00").getDay()];
+const diasEntre=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+/* Mesmo cálculo da planilha: soma dias úteis pulando sábado, domingo e feriados */
+function somarUteis(iso,n,fer){const f=new Set(fer||[]),p=iso.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2],12));let c=0;while(c<n){d.setUTCDate(d.getUTCDate()+1);const k=d.toISOString().slice(0,10),w=d.getUTCDay();if(w&&w!==6&&!f.has(k))c++}return d.toISOString().slice(0,10)}
+/* Regras do fluxograma (iguais às da planilha) */
+function regraV(c,tipo,ok){
+  const g=+c.grau,e=c.estado,orig="Autuar a infração original ("+c.enq+")";
+  if(tipo==="apresentacao"){
+    if(ok)return{passos:["Liberar o veículo","Fim: a pendência é encerrada"],encerra:1,cor:"ok"};
+    if(e==="notificado")return{passos:["Nova notificação: retorno em 3 dias úteis","Afastar o veículo"],novaData:1,cor:"2"};
+    if(e==="afastado"&&g===3)return{passos:[orig,"Remover o DOT_V","O veículo continua afastado"],pede:{aitpOriginal:1,dotv:1},cor:"1"};
+    return{passos:["Manter o veículo afastado","A pendência continua aberta"],cor:"2"};
+  }
+  const enq=e==="notificado"?"II-5":"IV-26",extra=e==="notificado"?"Autuar II-5 (prazo vencido sem apresentar)":"Autuar IV-26 (operar veículo afastado)";
+  if(ok)return{passos:[extra,"Fim: a pendência é encerrada"],encerra:1,enqExtra:enq,pede:{aitpExtra:1},cor:"1"};
+  return{passos:[orig,extra,"Efetuar o TRAV","Remover o DOT_V","O veículo continua afastado"],enqExtra:enq,pede:{aitpOriginal:1,aitpExtra:1,trav:1,dotv:1},cor:"1"};
+}
+function perguntaDe(txt){const m=/^(.*?)\s*(?:\[se ([^\]]+)\])?\s*:\s*(.+)$/.exec(txt||"");return m?{rot:m[1].trim(),se:(m[2]||"").trim(),op:m[3].split(",").map(x=>x.trim()).filter(Boolean)}:null}
+/* Só reescreve um trecho da tela se ele mudou: reescrever no meio de um toque faz a página pular e o toque se perder */
+const setHTML=(el,h)=>{if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+const GTXT={1:["Afastar e autuar","O veículo entra em Veículos pendentes e fica afastado até ser apresentado consertado."],2:["Afastar","Sem AITP agora. O veículo entra em Veículos pendentes e fica afastado até ser apresentado consertado."],3:["Notificar · retorno em 3 dias úteis","O veículo continua operando e fica em Veículos pendentes até a data de retorno."]};
+function situ(c){
+  const h=hoje();
+  if(c.estado==="notificado"){if(h>c.dataRetorno)return["Prazo vencido em "+brD(c.dataRetorno),"err",0];if(h===c.dataRetorno)return["Retorno até hoje ("+brD(c.dataRetorno)+")","warn",1];return["Retorno até "+brD(c.dataRetorno)+" · operando","",2]}
+  const d=diasEntre(c.data,h);return[(c.estado==="removido"?"Afastado · DOT_V removido":"Afastado")+(d>0?" há "+d+(d===1?" dia":" dias"):" hoje"),"err",0];
+}
+async function carregarVist(){
+  if(vistCarregando)return;
+  if(!API_OK||!sessao||!sessao.token){vistErro="A vistoria precisa da planilha conectada e de login com internet.";renderVist(false);return}
+  if(!navigator.onLine){vistErro=vist?"":"Sem internet. A vistoria precisa de internet.";renderVist(false);return}
+  vistCarregando=true;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API_URL+"?acao=vistoria&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();if(!d.ok)throw new Error(d.erro||"Erro na planilha.");
+    vist={itens:d.itens||[],feriados:d.feriados||[],pendentes:d.pendentes||[]};vistAt=Date.now();vistErro="";await banco.set("vist",vist)}
+  catch(e){vistErro=msgErro(e)}
+  finally{clearTimeout(t);vistCarregando=false}
+  renderVist(false);
+}
+function renderVist(forcar){
+  const L=$("#vist-tipos");if(!L)return;
+  const np=vist?vist.pendentes.length:0;
+  L.innerHTML=VCATS.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${vistCat===c}">${esc(c)}</button>`).join("")+`<button type="button" data-c="pend" aria-pressed="${vistCat==="pend"}">Veículos pendentes<small>${vist?np+" em aberto":"…"}</small></button>`;
+  $("#vist-hint").textContent=vistCat==="pend"?"Só aparecem as pendências em aberto. Quando a pendência é finalizada, ela sai daqui.":VCATS.includes(vistCat)?"":"Escolha o tipo do problema encontrado, ou consulte os veículos pendentes.";
+  const C=$("#vist-corpo");
+  if(!vistCat){C.innerHTML=vistErro?`<p class="notice">${esc(vistErro)}</p>`:"";return}
+  if(vistCat==="pend"){if(vistCasoId){if(forcar||!C.querySelector("#vc"))renderCaso()}else renderPend();return}
+  if(forcar||!C.querySelector("#vf"))renderVForm();
+}
+$("#vist-tipos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vistCat=b.dataset.c;store.set("vistCat",vistCat);vistCasoId="";vistMsg="";vistFoto="";renderVist(true);if(!vist||Date.now()-vistAt>20000)carregarVist()});
+
+/* --- Formulário do problema --- */
+function itensDaCat(tipoV){return(vist?vist.itens:[]).filter(i=>i.categoria===vistCat&&(i.valePara==="Todos"||!tipoV||i.valePara===tipoV))}
+function renderVForm(){
+  const C=$("#vist-corpo"),term=$("#c-terminal").value;
+  if(!vist){C.innerHTML=`<p class="empty">${vistErro?esc(vistErro):"Carregando a lista de problemas…"}</p>`;return}
+  C.innerHTML=`<h2 style="margin-top:6px">${esc(vistCat)}</h2>${vistMsg?`<p class="status ok" style="margin:6px 0 10px">${esc(vistMsg)}</p>`:""}
+  <form id="vf" novalidate><div class="grid">
+   <label class="f full"><span class="req">Linha</span><select name="linha"><option value="">${term?"Selecione a linha…":"Selecione a linha (todos os terminais)…"}</option>${opcoesLinha(term)}<option value="__outra">Outra linha (digitar)</option></select></label>
+   <label class="f full" id="vf-ltxt" hidden>Digite a linha<input name="linhaTxt" autocomplete="off"></label>
+   <label class="f"><span class="req">Operadora</span><select name="operadora"><option value="">Selecione…</option>${EMPRESAS.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>
+   <label class="f"><span class="req">Prefixo</span><input name="prefixo" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+   <fieldset class="full"><legend class="req">Tipo do veículo</legend><div class="chips">${["Convencional","Alternativo"].map(o=>`<label class="chip"><input type="radio" name="tipoVeiculo" value="${o}"><span>${o}</span></label>`).join("")}</div></fieldset>
+   <div class="full" id="vf-pref" hidden></div>
+   <label class="f full"><span class="req">Problema</span><select name="problema"></select></label>
+   <div class="full grid" id="vf-perg" style="gap:14px"></div>
+   <div class="full" id="vf-grau"></div>
+   <label class="f" id="vf-aitp" hidden><span class="req">Número do AITP</span><input name="aitp" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex.: A123456789"><span style="font-weight:400;font-size:12px;color:var(--muted)">1 letra e 9 números</span></label>
+   <div class="full" id="vf-ret" hidden></div>
+   <label class="f full"><span>Foto <span class="opc">(opcional)</span></span><input type="file" name="foto" accept="image/*" capture="environment"></label>
+   <div class="full" id="vf-fotoprev" hidden></div>
+   <label class="f full">Observação<textarea name="obs"></textarea></label>
+  </div>
+  <div class="actions"><button type="submit" class="btn" id="vf-salvar">Registrar</button><button type="button" class="btn sec" id="vf-limpar">Limpar campos</button><span class="status" id="vf-status" role="status" aria-live="polite"></span></div></form>`;
+  vistMsg="";atualizarVForm(true);
+}
+function vfVal(n){const F=$("#vf");const r=F.querySelector(`input[name="${n}"]:checked`);if(r)return r.value;const el=F.querySelector(`[name="${n}"]:not([type=radio])`);return el?el.value.trim():""}
+function itemSel(){return itensDaCat(vfVal("tipoVeiculo")).find(i=>i.problema===vfVal("problema"))}
+function atualizarVForm(lista){
+  const F=$("#vf");if(!F)return;
+  $("#vf-ltxt").hidden=F.linha.value!=="__outra";
+  if(lista){const atual=F.problema.value,its=itensDaCat(vfVal("tipoVeiculo"));
+    F.problema.innerHTML='<option value="">Selecione o problema…</option>'+its.map(i=>`<option value="${esc(i.problema)}">${esc(i.problema)}</option>`).join("");
+    F.problema.value=its.some(i=>i.problema===atual)?atual:"";}
+  const it=itemSel(),P=$("#vf-perg");
+  const chave=it?it.problema:"";
+  if(P.dataset.k!==chave){P.dataset.k=chave;P.innerHTML=(it?it.perguntas:[]).map((q,i)=>{const p=perguntaDe(q);if(!p)return"";return`<fieldset data-i="${i}" data-se="${esc(p.se)}"><legend class="req">${esc(p.rot)}</legend><div class="chips">${p.op.map(o=>`<label class="chip"><input type="radio" name="p${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`}).join("")}
+  const resp=[...P.querySelectorAll("fieldset")].map(fs=>{const r=fs.querySelector("input:checked");return r?r.value:""});
+  P.querySelectorAll("fieldset").forEach(fs=>{const se=fs.dataset.se;fs.hidden=!!se&&!resp.includes(se)});
+  P.hidden=!P.children.length;
+  const g=it?+it.grau:0;
+  setHTML($("#vf-grau"),it?`<div class="vbox vb${g}"><span class="cap">GRAU ${g}${it.enq?" · "+esc(it.enq):""}</span><span class="tt">${GTXT[g][0]}</span><span>${GTXT[g][1]}</span></div>`:"");
+  $("#vf-aitp").hidden=g!==1;
+  const ret=$("#vf-ret");ret.hidden=g!==3;
+  if(g===3){const d=somarUteis(hoje(),3,vist.feriados);setHTML(ret,`<div class="f"><span class="req">Data de retorno</span><input value="${brD(d)} · ${diaSem(d)}" readonly aria-readonly="true"><span style="font-weight:400;font-size:12px;color:var(--muted)">Calculada sozinha: 3 dias úteis a partir de hoje, sem sábado, domingo e feriados.</span></div>`)}
+  /* só troca o texto do botão se mudou: trocar no meio de um toque faz o toque se perder */
+  const bt=$("#vf-salvar"),txt=g===3?"Registrar notificação":g?"Registrar e afastar":"Registrar";if(bt.textContent!==txt)bt.textContent=txt;
+  $("#vf-salvar").classList.toggle("perigo",g===1||g===2);
+  const pf=vfVal("prefixo"),pend=pf?vist.pendentes.filter(c=>c.prefixo===pf):[],av=$("#vf-pref");
+  av.hidden=!pend.length;setHTML(av,pend.length?`<p class="notice" style="margin:0">O prefixo ${esc(pf)} já tem ${pend.length} ${pend.length===1?"pendência":"pendências"}: ${pend.map(c=>esc(c.problema)).join("; ")}. <button type="button" class="lnk" data-verpend="${esc(pf)}">Ver pendências</button></p>`:"");
+}
+$("#vist-corpo").addEventListener("input",e=>{if(!e.target.closest("#vf"))return;const n=e.target.name;if(n==="aitp"){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.target.value)e.target.value=v}if(n==="prefixo"){const v=e.target.value.replace(/\D/g,"");if(v!==e.target.value)e.target.value=v}atualizarVForm(n==="tipoVeiculo")});
+$("#vist-corpo").addEventListener("change",async e=>{
+  if(e.target.closest("#vf")&&e.target.name==="foto"){const f=e.target.files&&e.target.files[0],pv=$("#vf-fotoprev");vistFoto="";pv.hidden=true;if(!f)return;
+    try{vistFoto=await comprimirFoto(f);pv.innerHTML=`<img src="${vistFoto}" alt="Foto anexada" style="max-width:220px;border-radius:8px;border:1px solid var(--line)">`;pv.hidden=false}catch(x){$("#vf-status").textContent="Não foi possível ler a foto."}}
+  if(e.target.closest("#vf"))atualizarVForm(e.target.name==="tipoVeiculo");
+  if(e.target.closest("#vc"))atualizarCaso();
+});
+async function comprimirFoto(file){
+  const img=await createImageBitmap(file);const k=Math.min(1,1280/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.72);
+}
+$("#vist-corpo").addEventListener("click",e=>{
+  const vp=e.target.closest("[data-verpend]");if(vp){vistBusca=vp.dataset.verpend;vistCat="pend";store.set("vistCat",vistCat);vistCasoId="";renderVist(true);return}
+  if(e.target.id==="vf-limpar"){vistFoto="";renderVForm();return}
+  const card=e.target.closest("[data-caso]");if(card){vistCasoId=card.dataset.caso;vistMsg="";renderVist(true);window.scrollTo(0,$("#vist").offsetTop-70);return}
+  if(e.target.id==="vc-voltar"){vistCasoId="";renderVist(true);return}
+});
+$("#vist-corpo").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(e.target.id==="vf")return enviarProblema();
+  if(e.target.id==="vc")return salvarCaso();
+});
+async function enviarProblema(){
+  const st=$("#vf-status"),F=$("#vf");st.className="status";
+  const err=m=>{st.textContent=m;st.classList.add("err")};
+  if(!plantaoAberto)return err("Abra o plantão antes de registrar.");
+  const it=itemSel(),falta=[];
+  let linha=F.linha.value;if(linha==="__outra")linha=F.linhaTxt.value.trim();
+  if(!linha)falta.push("Linha");if(!F.operadora.value)falta.push("Operadora");if(!vfVal("prefixo"))falta.push("Prefixo");if(!vfVal("tipoVeiculo"))falta.push("Tipo do veículo");if(!it)falta.push("Problema");
+  const fs=[...$("#vf-perg").querySelectorAll("fieldset")].filter(f=>!f.hidden);
+  fs.forEach(f=>{if(!f.querySelector("input:checked"))falta.push(f.querySelector("legend").textContent)});
+  if(it&&+it.grau===1&&!vfVal("aitp"))falta.push("Número do AITP");
+  if(falta.length)return err("Preencha: "+falta.join(", ")+".");
+  if(!/^\d+$/.test(vfVal("prefixo")))return err("O prefixo deve ter só números.");
+  const aitp=vfVal("aitp");
+  if(+it.grau===1&&!/^[A-Z]\d{9}$/.test(aitp))return err("O número do AITP deve ter 1 letra seguida de 9 números (ex.: A123456789).");
+  if(!navigator.onLine)return err("Sem internet. A vistoria precisa de internet para registrar.");
+  const caso={id:novoId(),categoria:vistCat,problema:it.problema,posicao:fs.map(f=>f.querySelector("input:checked").value).join(" · "),tipoVeiculo:vfVal("tipoVeiculo"),
+    operadora:F.operadora.value,linha,prefixo:vfVal("prefixo"),aitp:+it.grau===1?aitp:"",obs:F.obs.value.trim(),foto:vistFoto,terminal:$("#c-terminal").value};
+  const btn=$("#vf-salvar");btn.disabled=true;st.textContent=vistFoto?"Enviando (com foto)…":"Enviando…";
+  try{const d=await api("vistoriaRegistrar",{tk:sessao.token,caso});
+    vist.pendentes=[...vist.pendentes.filter(c=>c.id!==d.caso.id),d.caso];await banco.set("vist",vist);
+    vistFoto="";vistMsg=`Registrado: prefixo ${d.caso.prefixo}, ${d.caso.problema} (Grau ${d.caso.grau}). ${+d.caso.grau===3?"Retorno até "+brD(d.caso.dataRetorno)+".":"Veículo afastado."} Ele está em Veículos pendentes.`;
+    renderVist(true);window.scrollTo(0,$("#vist").offsetTop-70);
+  }catch(x){btn.disabled=false;err("Não foi possível registrar. "+msgErro(x))}
+}
+
+/* --- Veículos pendentes --- */
+function renderPend(){
+  const C=$("#vist-corpo");
+  if(!vist){C.innerHTML=`<p class="empty">${vistErro?esc(vistErro):"Carregando pendências…"}</p>`;return}
+  const foco=document.activeElement&&document.activeElement.id==="vp-busca";
+  const b=vistBusca.trim(),ord=c=>{const s=situ(c);return s[2]*1e6+(s[2]===2?diasEntre(hoje(),c.dataRetorno):-diasEntre(c.data,hoje()))};
+  const ls=vist.pendentes.filter(c=>!b||String(c.prefixo).includes(b)).sort((a,z)=>ord(a)-ord(z));
+  C.innerHTML=`${vistMsg?`<p class="status ok" style="margin:6px 0 10px">${esc(vistMsg)}</p>`:""}${vistErro?`<p class="notice">${esc(vistErro)}</p>`:""}
+   <div class="filters" style="margin-top:6px"><label class="f">Buscar prefixo<input id="vp-busca" inputmode="numeric" autocomplete="off" value="${esc(vistBusca)}"></label></div>
+   <p class="count">${ls.length} ${ls.length===1?"pendência":"pendências"}${b?" para o prefixo "+esc(b):""}</p>
+   ${ls.length?ls.map(c=>{const s=situ(c);return`<button type="button" class="vcard" data-caso="${esc(c.id)}"><span class="vtop"><span class="pf">${esc(c.prefixo)}</span><span class="vmeta">${esc(c.operadora)} · ${esc(c.linha)}</span></span><span class="vprob">${esc(c.problema)}${c.posicao?" · "+esc(c.posicao):""}</span><span class="vtop" style="justify-content:flex-start"><span class="g g${+c.grau}">Grau ${+c.grau}</span><span class="vmeta">${esc(c.enq)} · ${esc(c.terminal.split(" - ")[0])} · ${brD(c.data)}</span><span class="vsit ${s[1]}">${esc(s[0])}</span></span></button>`}).join(""):`<p class="empty">Nenhuma pendência${b?" para esse prefixo":""}.</p>`}`;
+  vistMsg="";
+  if(foco){const i=$("#vp-busca");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+}
+$("#vist-corpo").addEventListener("input",e=>{if(e.target.id==="vp-busca"){vistBusca=e.target.value.replace(/\D/g,"");renderPend()}});
+
+/* --- Registrar apresentação ou não apresentação --- */
+function renderCaso(){
+  const C=$("#vist-corpo"),c=vist&&vist.pendentes.find(x=>x.id===vistCasoId);
+  if(!c){vistCasoId="";renderPend();return}
+  const s=situ(c),bloqNao=c.estado==="notificado"&&hoje()<=c.dataRetorno;
+  C.innerHTML=`<form id="vc" novalidate>
+   <div class="vbox vbn" style="margin:6px 0 16px"><span class="pf" style="font:700 26px/1 'Barlow Condensed',sans-serif">${esc(c.prefixo)} <span class="vmeta" style="font:500 15px Barlow,sans-serif">${esc(c.operadora)} · ${esc(c.linha)} · ${esc(c.tipoVeiculo)}</span></span>
+    <strong>${esc(c.problema)}${c.posicao?" · "+esc(c.posicao):""}</strong>
+    <span class="vtop" style="justify-content:flex-start"><span class="g g${+c.grau}">Grau ${+c.grau}</span><span class="vmeta">${esc(c.enq)}${c.aitp?" · AITP "+esc(c.aitp):""} · aberto em ${brD(c.data)} · ${esc(c.terminal.split(" - ")[0])} · mat. ${esc(c.matricula)}</span></span>
+    <span class="vsit ${s[1]}">${esc(s[0])}</span>${c.resultado?`<span class="vmeta">Último registro: ${esc(c.resultado)}</span>`:""}${c.obs?`<span class="vmeta">Obs.: ${esc(c.obs)}</span>`:""}</div>
+   <div class="grid">
+    <fieldset class="full"><legend class="req">O que aconteceu</legend><div class="chips"><label class="chip"><input type="radio" name="tipo" value="apresentacao"><span>Apresentação</span></label><label class="chip"><input type="radio" name="tipo" value="nao" ${bloqNao?"disabled":""}><span${bloqNao?' style="opacity:.45"':""}>Não apresentação</span></label></div>
+     ${bloqNao?`<p class="hint" style="margin:6px 0 0">Não apresentação só depois do prazo (${brD(c.dataRetorno)}). Até lá o veículo pode operar.</p>`:`<p class="hint" style="margin:6px 0 0">Não apresentação = veículo flagrado operando sem ter sido apresentado.</p>`}</fieldset>
+    <fieldset class="full"><legend class="req">Veículo</legend><div class="chips"><label class="chip"><input type="radio" name="ok" value="1"><span>OK</span></label><label class="chip"><input type="radio" name="ok" value="0"><span>Não OK</span></label></div></fieldset>
+    <div class="full" id="vc-passos"></div>
+    <label class="f" id="vc-ao" hidden><span class="req">AITP da infração original (${esc(c.enq)})</span><input name="aitpOriginal" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex.: A123456789"></label>
+    <label class="f" id="vc-ae" hidden><span class="req" id="vc-ae-l">AITP</span><input name="aitpExtra" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex.: A123456789"></label>
+    <fieldset class="full" id="vc-conf" hidden><legend class="req">Confirme</legend><div class="chips"><label class="chip" id="vc-trav"><input type="checkbox" name="trav"><span>TRAV efetuado</span></label><label class="chip" id="vc-dotv"><input type="checkbox" name="dotv"><span>DOT_V removido</span></label></div></fieldset>
+    <label class="f full">Observação<textarea name="obs"></textarea></label>
+   </div>
+   <div class="actions"><button type="submit" class="btn" id="vc-salvar">Salvar</button><button type="button" class="btn sec" id="vc-voltar">Voltar aos pendentes</button><span class="status" id="vc-status" role="status" aria-live="polite"></span></div></form>`;
+  atualizarCaso();
+}
+function regraTela(){const F=$("#vc"),c=vist.pendentes.find(x=>x.id===vistCasoId),t=(F.querySelector('input[name="tipo"]:checked')||{}).value,o=(F.querySelector('input[name="ok"]:checked')||{}).value;return c&&t&&o?{c,t,ok:o==="1",r:regraV(c,t,o==="1")}:{c}}
+function atualizarCaso(){
+  const F=$("#vc");if(!F)return;const{c,r,ok}=regraTela(),P=$("#vc-passos"),pede=r&&r.pede||{};
+  if(!r){setHTML(P,"");}else{
+    const nd=r.novaData?somarUteis(hoje(),3,vist.feriados):"";
+    setHTML(P,`<div class="vbox vb${r.cor}"><span class="cap">${r.encerra?"PRÓXIMO PASSO":"PRÓXIMOS PASSOS"}</span><ol>${r.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>${nd?`<span>Nova data de retorno: <b>${brD(nd)} · ${diaSem(nd)}</b></span>`:""}</div>`)}
+  $("#vc-ao").hidden=!pede.aitpOriginal;$("#vc-ae").hidden=!pede.aitpExtra;if(r&&r.enqExtra)$("#vc-ae-l").textContent="AITP do "+r.enqExtra;
+  $("#vc-conf").hidden=!(pede.trav||pede.dotv);$("#vc-trav").hidden=!pede.trav;$("#vc-dotv").hidden=!pede.dotv;
+  const b=$("#vc-salvar");b.classList.toggle("perigo",!!(r&&!r.encerra&&!ok)||!!(r&&r.pede));
+}
+$("#vist-corpo").addEventListener("input",e=>{if(e.target.closest("#vc")&&/^aitp/.test(e.target.name)){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.target.value)e.target.value=v}});
+async function salvarCaso(){
+  const F=$("#vc"),st=$("#vc-status");st.className="status";const err=m=>{st.textContent=m;st.classList.add("err")};
+  if(!plantaoAberto)return err("Abra o plantão antes de registrar.");
+  const{c,t,ok,r}=regraTela();if(!r)return err("Escolha o que aconteceu e se o veículo está OK.");
+  const pede=r.pede||{},ao=F.aitpOriginal.value.trim(),ae=F.aitpExtra.value.trim(),A=/^[A-Z]\d{9}$/;
+  if(pede.aitpOriginal&&!A.test(ao))return err("Informe o AITP da infração original (1 letra e 9 números).");
+  if(pede.aitpExtra&&!A.test(ae))return err("Informe o AITP do "+r.enqExtra+" (1 letra e 9 números).");
+  if(pede.trav&&!F.trav.checked)return err("Confirme que o TRAV foi efetuado.");
+  if(pede.dotv&&!F.dotv.checked)return err("Confirme que o DOT_V foi removido.");
+  if(!navigator.onLine)return err("Sem internet. Tente quando o sinal voltar.");
+  const btn=$("#vc-salvar");btn.disabled=true;st.textContent="Salvando…";
+  try{const d=await api("vistoriaResolver",{tk:sessao.token,id:c.id,tipo:t,ok,aitpOriginal:ao,aitpExtra:ae,trav:F.trav.checked,dotv:F.dotv.checked,obs:F.obs.value.trim(),terminal:$("#c-terminal").value});
+    const n=d.caso;vist.pendentes=n.estado==="encerrado"?vist.pendentes.filter(x=>x.id!==n.id):vist.pendentes.map(x=>x.id===n.id?n:x);await banco.set("vist",vist);
+    vistMsg=n.estado==="encerrado"?`Prefixo ${n.prefixo}: pendência encerrada (${n.resultado}).`:`Prefixo ${n.prefixo}: ${n.resultado}. Continua pendente (${n.situacao}).`;
+    vistCasoId="";renderVist(true);window.scrollTo(0,$("#vist").offsetTop-70);
+  }catch(x){btn.disabled=false;err("Não foi possível salvar. "+msgErro(x));if(/encerrada/.test(x.message||""))carregarVist()}
+}
+
+/* --- Estatísticas da vistoria (só administrador) --- */
+let vadm=null;
+const VA_FILTROS=[["de","De","date"],["ate","Até","date"],["prob","Problema","sel"],["pref","Prefixo","txt"],["term","Terminal","sel"],["mat","Matrícula do agente","txt"],["op","Operadora","sel"],["lin","Linha","sel"],["tipo","Tipo","sel"],["cat","Categoria","sel"],["grau","Grau","sel"],["sit","Situação","sel"]];
+$("#va-filtros").innerHTML=VA_FILTROS.map(([k,l,t])=>`<label class="f">${l}${t==="sel"?`<select id="va-${k}"><option value="">Todos</option></select>`:`<input id="va-${k}" ${t==="date"?'type="date"':'autocomplete="off" inputmode="numeric"'}>`}</label>`).join("");
+$("#va-carregar").addEventListener("click",async()=>{
+  const st=$("#va-status");st.className="status";st.textContent="Carregando…";
+  try{vadm=await api("vistoriaAdmin",{chave:chaveAdmin});st.textContent=`${vadm.casos.length} problemas registrados · ${vadm.acoes.length} apresentações/flagrantes`;st.classList.add("ok");
+    const opts=(id,vals)=>{const el=$("#va-"+id),v=el.value;el.innerHTML='<option value="">Todos</option>'+vals.map(x=>`<option>${esc(x)}</option>`).join("");el.value=vals.includes(v)?v:""};
+    const uni=f=>[...new Set(vadm.casos.map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR",{numeric:true}));
+    opts("prob",uni(c=>c.problema));opts("term",uni(c=>c.terminal));opts("op",uni(c=>c.operadora));opts("lin",uni(c=>c.linha));opts("tipo",["Convencional","Alternativo"]);opts("cat",VCATS);opts("grau",["1","2","3"]);
+    opts("sit",["Pendentes (todas)","Afastado","Notificado · prazo correndo","Prazo vencido","Encerrado"]);
+    $("#va-csv").hidden=false;renderVA()}
+  catch(e){st.textContent=msgErro(e);st.classList.add("err")}
+});
+$("#va-filtros").addEventListener("input",renderVA);
+function vaSit(c){if(c.estado==="encerrado")return"Encerrado";if(c.estado==="notificado")return hoje()>c.dataRetorno?"Prazo vencido":"Notificado · prazo correndo";return"Afastado"}
+function vaFiltrados(){
+  const v=k=>$("#va-"+k).value.trim();
+  return vadm.casos.filter(c=>(!v("de")||c.data>=v("de"))&&(!v("ate")||c.data<=v("ate"))&&(!v("prob")||c.problema===v("prob"))&&(!v("pref")||String(c.prefixo).includes(v("pref")))&&(!v("term")||c.terminal===v("term"))&&(!v("mat")||c.matricula===v("mat"))&&(!v("op")||c.operadora===v("op"))&&(!v("lin")||c.linha===v("lin"))&&(!v("tipo")||c.tipoVeiculo===v("tipo"))&&(!v("cat")||c.categoria===v("cat"))&&(!v("grau")||String(c.grau)===v("grau"))&&(!v("sit")||(v("sit")==="Pendentes (todas)"?c.estado!=="encerrado":vaSit(c)===v("sit"))));
+}
+const dataBR=s=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(s||"");return m?`${m[3]}-${m[2]}-${m[1]}`:""};
+function renderVA(){
+  const O=$("#va-out");if(!vadm){O.innerHTML="";return}
+  const cs=vaFiltrados(),ids=new Set(cs.map(c=>c.id)),ac=vadm.acoes.filter(a=>ids.has(a.caso));
+  if(!cs.length){O.innerHTML='<p class="empty">Nenhum problema com esses filtros.</p>';return}
+  const pend=cs.filter(c=>c.estado!=="encerrado"),enc=cs.filter(c=>c.estado==="encerrado");
+  const tempos=enc.map(c=>{const f=dataBR(c.encerradoEm);return f?diasEntre(c.data,f):null}).filter(x=>x!==null);
+  const autu=[...cs.filter(c=>c.aitp).map(c=>c.enq),...ac.filter(a=>a.aitpOriginal).map(a=>(vadm.casos.find(c=>c.id===a.caso)||{}).enq),...ac.filter(a=>a.aitpExtra).map(a=>a.enqExtra)].filter(Boolean);
+  let h=`<div class="kpis">${kpi("Problemas registrados",cs.length)}${kpi("Pendentes agora",pend.length)}${kpi("Veículos afastados",new Set(pend.filter(c=>c.estado!=="notificado").map(c=>c.prefixo)).size)}${kpi("Prazos vencidos",pend.filter(c=>vaSit(c)==="Prazo vencido").length)}${kpi("Encerradas",enc.length)}${kpi("Média até encerrar",tempos.length?(media(tempos).toFixed(1).replace(".",",")+" dias"):"–")}${kpi("AITPs",autu.length)}</div>`;
+  h+=`<div class="barras">${[
+    barras("Problemas mais registrados",cont(cs,c=>c.problema)),barras("Por operadora",cont(cs,c=>c.operadora)),barras("Por prefixo",cont(cs,c=>c.prefixo)),
+    barras("Por terminal",cont(cs,c=>c.terminal),16),barras("Por matrícula do agente",cont(cs,c=>c.matricula)),barras("Por linha",cont(cs,c=>c.linha)),
+    barras("Por grau",cont(cs,c=>"Grau "+c.grau)),barras("Por categoria",cont(cs,c=>c.categoria)),barras("Por situação",cont(cs,vaSit)),
+    barras("Como as pendências terminaram",cont(enc,c=>c.resultado)),barras("Autuações por enquadramento",cont(autu,x=>x)),barras("Apresentações e flagrantes por agente",cont(ac,a=>a.matricula))
+  ].join("")}</div>`;
+  if(pend.length)h+=`<h3 class="q-tit">Pendências em aberto <span>${pend.length}</span></h3><div class="q-wrap"><table class="q"><tr><th>Prefixo</th><th>Operadora</th><th>Linha</th><th>Terminal</th><th>Problema</th><th>Grau</th><th>Aberto</th><th>Agente</th><th>Situação</th><th>Foto</th></tr>${pend.sort((a,b)=>a.data.localeCompare(b.data)).map(c=>`<tr><td><b>${esc(c.prefixo)}</b></td><td>${esc(c.operadora)}</td><td>${esc(c.linha)}</td><td>${esc(c.terminal.split(" - ")[0])}</td><td class="mot">${esc(c.problema)}${c.posicao?" · "+esc(c.posicao):""}</td><td><span class="g g${+c.grau}">${+c.grau}</span> ${esc(c.enq)}</td><td>${brD(c.data)}</td><td>${esc(c.matricula)}</td><td>${esc(situ(c)[0])}</td><td>${/^https:/.test(c.foto)?`<a href="${esc(c.foto)}" target="_blank" rel="noopener">ver</a>`:""}</td></tr>`).join("")}</table></div>`;
+  O.innerHTML=h;
+}
+$("#va-csv").addEventListener("click",()=>{
+  if(!vadm)return;const cs=vaFiltrados();
+  const cols=[["data","Data"],["terminal","Terminal"],["matricula","Matrícula"],["tipoVeiculo","Tipo"],["operadora","Operadora"],["linha","Linha"],["prefixo","Prefixo"],["categoria","Categoria"],["problema","Problema"],["posicao","Posição"],["grau","Grau"],["enq","Enquadramento"],["aitp","AITP"],["dataRetorno","Data de retorno"],["situacao","Situação"],["resultado","Resultado"],["encerradoEm","Encerrado em"],["obs","Observação"],["foto","Foto"]];
+  const cel=x=>{x=String(x??"");return/[;"\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+  const csv="﻿"+[cols.map(c=>c[1]).join(";"),...cs.map(c=>cols.map(([k])=>cel(k==="data"||k==="dataRetorno"?brD(c[k]):k==="situacao"?vaSit(c):c[k])).join(";"))].join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=`vistoria-${hoje()}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+});
+
+/* --- Olhinho para mostrar a senha --- */
+["l-senha","t-atual","t-nova","t-repete","adm-chave"].forEach(id=>{
+  const i=document.getElementById(id);if(!i)return;
+  i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
+  const w=document.createElement("span");w.className="senha";i.parentNode.insertBefore(w,i);w.appendChild(i);
+  const b=document.createElement("button");b.type="button";b.className="olho";b.setAttribute("aria-label","Mostrar senha");b.setAttribute("aria-pressed","false");b.innerHTML=OLHO_ABERTO;
+  b.addEventListener("click",()=>{const ver=i.type==="password";i.type=ver?"text":"password";b.setAttribute("aria-pressed",ver);b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha");b.classList.toggle("on",ver);i.focus()});
+  w.appendChild(b);
 });
 
 /* ---------- Navegação ---------- */
