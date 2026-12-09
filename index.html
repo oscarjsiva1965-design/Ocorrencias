@@ -50,7 +50,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .top h1 small{display:block;font:500 13px/1.3 "Barlow",sans-serif;opacity:.8}
 nav.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:10px}
 nav.tabs a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:7px;white-space:nowrap}
-@media (max-width:480px){nav.tabs{width:100%;overflow-x:auto}nav.tabs a{flex:1;text-align:center;padding:7px 6px;font-size:14px}}
+@media (max-width:480px){nav.tabs{width:100%;overflow-x:auto;gap:2px}nav.tabs a{flex:1 0 auto;text-align:center;padding:7px 5px;font-size:13px}}
 nav.tabs a[aria-current="page"]{background:#fff;color:var(--navy)}
 main{max-width:880px;margin:0 auto;padding:20px 18px 60px}
 section.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin-bottom:18px}
@@ -77,6 +77,11 @@ legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
   background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px)}
 .letreiro button[aria-pressed="true"]{color:var(--sign-ink);text-shadow:0 0 8px rgba(255,194,26,.55);background-color:#000}
 .letreiro button:focus-visible{outline:3px solid var(--sign-ink);outline-offset:-3px}
+/* Letreiro em azul mais claro que o resto do app: botões em branco suave, o escolhido em azul-escuro com letra amarela */
+.letreiro{background:#2B6CB8}
+.letreiro button{color:#E4EEFA;background:rgba(255,255,255,.08)}
+.letreiro button:hover{background:rgba(255,255,255,.16)}
+.letreiro button[aria-pressed="true"]{color:var(--sign-ink);background:#0A2A52;text-shadow:0 0 8px rgba(255,194,26,.5);box-shadow:inset 0 0 0 2px rgba(255,194,26,.55)}
 .letreiro button{display:flex;align-items:center;justify-content:center;min-height:62px;font-size:21px}
 @media (max-width:520px){.letreiro{grid-template-columns:repeat(2,1fr)}}
 .resumo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
@@ -195,6 +200,35 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 .lnk{font:600 14px "Barlow",sans-serif;background:none;border:0;color:var(--focus);text-decoration:underline;cursor:pointer;padding:0}
 .senha{position:relative;display:block}
 .senha input{padding-right:52px}
+.esc-abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.esc-abas button{all:unset;cursor:pointer;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;background:var(--surface-2)}
+.esc-abas button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.esc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.esc-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.esc-card h4{margin:0;padding:8px 12px;background:var(--surface-2);font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.esc-per{padding:8px 12px;border-top:1px solid var(--line);font-size:14px}.esc-per.vazio{background:#FDECEA}
+.esc-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}.esc-ph small{font-weight:500;color:var(--muted)}
+.esc-ag{margin-top:3px}.esc-ag .dif{color:#9A3412}.muted{color:var(--muted)}
+.tag-he{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#9A3412;padding:1px 6px;border-radius:999px}
+.pres{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:#E3E8EF}.p-Veio{background:#E7F4EC;color:#1E6B3E}.p-Faltou,.p-Recusou{background:#FDECEA;color:#9B1C1C}.p-Afastado{background:#FFF6DB;color:#7A5200}
+.esc-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface-2);margin-bottom:14px}
+.aviso-esc{border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4;border:1px solid}
+.aviso-esc.azul{background:#E8F0FA;border-color:#A9C3E6}.aviso-esc.verde{background:#E7F4EC;border-color:#9CCFB0}.aviso-esc.amarelo{background:#FFF6DB;border-color:#F2C94C}
+.sug{display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:8px;margin-top:6px;font-size:14px}.sug input{width:22px;min-height:22px;margin-top:2px}
+.sug.ok{background:#E7F4EC}.sug.azul{background:#E8F0FA}.sug.laranja{background:#FFF1E6}
+.pres-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface)}
+.ed-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+#dlg-esc,#dlg-ficha{max-width:760px;width:calc(100% - 24px)}
+.sem-plantao #plantao-sec,.sem-plantao #letreiro button:not(.let-doc),.sem-plantao #painel-form,.sem-plantao #vist{display:none!important}
+.letreiro .let-doc{grid-column:span 1}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
+ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:8px}.cam-t{margin-top:3px;color:var(--ink);font-style:italic}
+.hist{white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.pchip{display:inline-flex;align-items:center;gap:2px;padding:0 0 0 10px;min-height:34px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-size:14px}
+.pchip button{border:0;background:none;color:var(--err);font:700 18px Barlow,sans-serif;width:34px;height:34px;cursor:pointer}
+.aviso-bt{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;border:1px solid}
+.novo-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#B42318;color:#fff;font:600 12px Barlow,sans-serif;vertical-align:middle}
+.ag-bt{min-height:36px;padding:0 10px;font-size:14px}
+#dlg-reauth{max-width:420px}
 .olho{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .olho.on{color:var(--navy)}.olho.on svg{opacity:1}.olho.on::after{content:"";position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-40deg)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -206,6 +240,7 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
     <h1>Ocorrências de Terminal <small>Folha de ocorrência operacional</small></h1>
     <nav class="tabs" aria-label="Seções">
       <a href="#registrar" id="nav-registrar">Registrar</a>
+      <a href="#escala" id="nav-escala">Escala</a>
       <a href="#registros" id="nav-registros">Registros</a>
       <a href="#estatisticas" id="nav-estatisticas">Estatísticas</a>
       <a href="#admin" id="nav-admin">Admin</a>
@@ -233,7 +268,7 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
     </section>
     <section class="panel" aria-labelledby="h-troca" id="troca-form" hidden>
       <h2 id="h-troca">Criar nova senha</h2>
-      <p class="hint" id="troca-hint">A nova senha deve ter <b>6 letras ou números</b>, por exemplo: a1b2c3. Letras maiúsculas e minúsculas são diferentes.</p>
+      <p class="hint" id="troca-hint">A nova senha deve ter <b>6 letras ou números</b>, por exemplo: k7m2p9. Letras maiúsculas e minúsculas são diferentes. Não use sequências (123456), repetições (aaaaaa, 121212) nem a sua matrícula.</p>
       <div class="grid">
         <label class="f" id="t-atual-box"><span class="req">Senha atual</span><input id="t-atual" type="password" autocomplete="current-password"></label>
         <label class="f"><span class="req">Nova senha</span><input id="t-nova" type="password" maxlength="6" autocomplete="new-password"></label>
@@ -245,8 +280,10 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 
   <!-- ===== REGISTRAR ===== -->
   <div id="view-registrar">
+    <div id="avisos-esc"></div>
 
-    <section class="panel" aria-labelledby="h-plantao">
+    <p class="notice" id="sem-plantao-nota" hidden>Seu perfil não abre plantão. Use as abas Escala, Registros, Estatísticas e Admin.</p>
+    <section class="panel" aria-labelledby="h-plantao" id="plantao-sec">
       <h2 id="h-plantao">Dados do plantão</h2>
       <div id="plantao-resumo" class="resumo" hidden>
         <div class="resumo-dados" id="resumo-dados"></div>
@@ -293,6 +330,17 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
       <div id="vist-corpo"></div>
     </section>
 
+    <section class="panel" aria-labelledby="h-rel" id="rel" hidden>
+      <h2 id="h-rel">Relatório de ocorrência</h2>
+      <p class="hint">Nome, matrícula e data vêm do seu login. O número sai assim que você envia (precisa de internet).</p>
+      <div id="rel-corpo"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-man" id="man" hidden>
+      <h2 id="h-man">Pedido de manutenção</h2>
+      <p class="hint">Líder abre o pedido; o Administrativo confere e envia à sede; o líder confere no local.</p>
+      <div id="man-corpo"></div>
+    </section>
+
     <section class="panel" aria-labelledby="h-form" id="painel-form">
       <h2 id="h-form"></h2>
       <p class="hint" id="form-hint"></p>
@@ -304,6 +352,16 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
           <span class="status" id="status" role="status" aria-live="polite"></span>
         </div>
       </form>
+    </section>
+  </div>
+
+  <!-- ===== ESCALA, HORAS EXTRAS E FÉRIAS ===== -->
+  <div id="view-escala" hidden>
+    <section class="panel">
+      <h2>Escala de fim de semana</h2>
+      <p class="hint">Escala, voluntários para hora extra, consulta de horas extras, presença e férias.</p>
+      <div class="esc-abas" role="group" aria-label="Partes da escala" id="esc-abas"></div>
+      <div id="esc-corpo"></div>
     </section>
   </div>
 
@@ -353,20 +411,31 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
     <section class="panel">
       <h2>Administração</h2>
       <div id="adm-login">
-        <p class="hint">Área do responsável pelo app: correção e exclusão de registros e cadastro de terminais, linhas e empresas. Digite a chave de administrador definida na planilha. Precisa de internet.</p>
+        <p class="hint">Área da coordenação. Precisa de internet. O app sai do Admin sozinho depois de 30 minutos sem uso, e nada fica gravado no aparelho.</p>
+        <h3 class="sub">Líder</h3>
+        <p class="hint">Entre com a sua própria senha. Só quem o administrador marcou como líder consegue entrar.</p>
+        <div class="grid"><label class="f">Sua senha<input type="password" id="adm-lsenha" autocomplete="current-password"></label></div>
+        <div class="actions"><button type="button" class="btn" id="adm-lider">Entrar como líder</button><span class="status" id="adm-lstatus" role="status" aria-live="polite"></span></div>
+        <h3 class="sub">Administrador</h3>
         <div class="grid">
-          <label class="f">Chave de administrador<input type="password" id="adm-chave" autocomplete="current-password"></label>
+          <label class="f">Chave de administrador<input type="password" id="adm-chave" autocomplete="off"></label>
         </div>
         <div class="actions">
-          <button type="button" class="btn" id="adm-entrar">Entrar como administrador</button>
+          <button type="button" class="btn sec" id="adm-entrar">Entrar como administrador</button>
           <span class="status" id="adm-status" role="status" aria-live="polite"></span>
         </div>
       </div>
       <div id="adm-area" hidden>
-        <p class="hint">Você está no modo administrador neste aparelho. Os botões de editar e apagar aparecem na aba Registros. Registros antigos não mudam quando você renomeia ou remove um terminal.</p>
-        <div class="actions" style="margin:0 0 6px"><button type="button" class="btn sec" id="adm-sair">Sair do modo administrador</button></div>
+        <p class="hint" id="adm-quem"></p>
+        <div class="actions" style="margin:0 0 6px"><button type="button" class="btn sec" id="adm-sair">Sair do Admin</button></div>
         <div id="cad-aviso" class="notice" hidden></div>
         <div id="cad-conteudo">
+          <div id="adm-log" hidden>
+            <h3 class="sub">Desbloqueios e mudanças de acesso <span class="novo-tag" id="ac-novos" hidden></span></h3>
+            <p class="hint">Cada aparelho desbloqueado a distância (por você ou por um líder), e cada agente incluído, excluído, com senha reiniciada ou com acesso de líder dado ou tirado. Também fica na aba <b>Acessos</b> da planilha.</p>
+            <div class="actions" style="margin:0 0 8px"><button type="button" class="btn sec" id="ac-carregar">Atualizar</button><label class="f" style="min-width:0"><select id="ac-filtro"><option value="">Tudo</option><option value="Desbloqueou aparelho">Só desbloqueios</option><option value="lider">Só ações de líderes</option></select></label><span class="status" id="ac-status" role="status" aria-live="polite"></span></div>
+            <div id="ac-out" style="margin-bottom:10px"></div>
+          </div>
           <h3 class="sub">Plantões · em tempo real</h3>
           <p class="hint">Quem abriu e ainda não fechou o plantão, e os fechamentos do dia com rendição e materiais. Atualiza sozinho a cada minuto (o que está no celular sem internet aparece quando ele enviar).</p>
           <div class="filters"><label class="f">Dia<input type="date" id="pl-data"></label><label class="f">Terminal<select id="pl-term"><option value="">Todos</option></select></label></div>
@@ -374,22 +443,36 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
           <div class="grid" style="margin-bottom:6px"><label class="f">Nome deste aparelho <span class="opc">(dado automaticamente; pode trocar, ex.: Tablet T01-A)</span><input id="ap-nome" autocomplete="off"></label></div>
           <div class="actions" style="margin:0 0 10px"><button type="button" class="btn sec" id="ap-salvar">Salvar nome do aparelho</button><span class="status" id="ap-status" role="status" aria-live="polite"></span></div>
           <h3 class="sub">Vistoria · estatísticas</h3>
-          <p class="hint">Todos os problemas registrados, inclusive as pendências já encerradas (que os agentes não veem mais). Os itens, graus e enquadramentos ficam na aba <b>Vistoria itens</b> da planilha, e os feriados na aba <b>Feriados</b>: altere, inclua ou exclua linhas lá.</p>
+          <p class="hint">Todos os problemas registrados, inclusive as pendências já encerradas (que os agentes não veem mais). Os itens, graus e enquadramentos ficam na aba <b>Vistoria itens</b> da planilha, e os feriados na aba <b>Feriados</b>.</p>
           <div class="actions" style="margin:0 0 12px"><button type="button" class="btn sec" id="va-carregar">Carregar dados da vistoria</button><button type="button" class="btn sec" id="va-csv" hidden>Baixar planilha (CSV)</button><span class="status" id="va-status" role="status" aria-live="polite"></span></div>
           <div class="filters" id="va-filtros"></div>
           <div id="va-out" style="margin-bottom:10px"></div>
+          <h3 class="sub">Agentes com acesso ao app</h3>
+          <p class="hint" id="ag-hint">Só quem está nesta lista consegue entrar. O login é 00 + matrícula; no primeiro acesso e depois de reiniciar a senha, a senha também é 00 + matrícula e o app obriga a criar uma nova.</p>
+          <div class="filters" style="margin-bottom:8px"><label class="f">Buscar matrícula ou nome<input id="ag-busca" autocomplete="off"></label><div class="actions" style="margin:0;align-self:end"><button type="button" class="btn sec" id="ag-carregar">Atualizar lista</button></div></div>
+          <p class="status" id="ag-info" role="status" aria-live="polite"></p>
+          <div id="ag-tab" style="margin-bottom:12px"></div>
+          <label class="f">Incluir agentes <span class="opc">(uma matrícula por linha, com o nome depois de um traço: 12345 - João Silva)</span><textarea id="ag-novos" rows="3" placeholder="12345 - João Silva"></textarea></label>
+          <div class="actions"><button type="button" class="btn" id="ag-incluir">Incluir</button><span class="status" id="ag-status" role="status" aria-live="polite"></span></div>
+          <div id="adm-so" hidden>
           <h3 class="sub">Terminais e linhas</h3>
           <div id="cad-terminais"></div>
           <button type="button" class="btn sec" id="cad-add-term">Adicionar terminal</button>
-          <h3 class="sub">Agentes com acesso ao app</h3>
-          <p class="hint">Uma matrícula por linha, com o nome depois de um traço (ex.: 12345 - João Silva). Só quem está nesta lista consegue entrar. O login de cada agente é 00 + matrícula, e a senha inicial também.</p>
-          <div class="actions" style="margin:0 0 8px"><button type="button" class="btn sec" id="ag-carregar">Carregar lista da planilha</button><span class="status" id="ag-info"></span></div>
-          <label class="f">Agentes<textarea id="ag-lista" rows="8" placeholder="12345 - João Silva"></textarea></label>
-          <div class="actions"><button type="button" class="btn" id="ag-salvar">Salvar agentes</button><span class="status" id="ag-status" role="status" aria-live="polite"></span></div>
-          <div class="grid" style="margin-top:10px"><label class="f">Redefinir senha da matrícula<input id="ag-reset-mat" inputmode="numeric" autocomplete="off"></label></div>
-          <div class="actions"><button type="button" class="btn sec" id="ag-reset">Voltar senha para a inicial</button><span class="status" id="ag-reset-status" role="status" aria-live="polite"></span></div>
           <h3 class="sub">Empresas</h3>
           <label class="f">Uma empresa por linha<textarea id="cad-empresas" rows="8"></textarea></label>
+          <h3 class="sub">Relatório: departamentos</h3>
+          <label class="f">Um por linha: SIGLA - Nome<textarea id="cd-deptos" rows="8"></textarea></label>
+          <h3 class="sub">Manutenção: itens</h3>
+          <div id="cd-man"></div>
+          <div class="actions"><button type="button" class="btn" id="cd-salvar">Salvar departamentos e itens</button><span class="status" id="cd-status" role="status" aria-live="polite"></span></div>
+          <h3 class="sub">Escala de fim de semana</h3>
+          <div class="grid">
+            <label class="f">Comparar horas extras por<select id="ce-comparar"><option value="mes">Mês</option><option value="bimestre">Bimestre</option></select></label>
+            <label class="f">Sem efetivo no fim de semana <span class="opc">(códigos separados por vírgula)</span><input id="ce-fechados" autocomplete="off"></label>
+            <label class="f">Locais extras da escala <span class="opc">(além dos terminais)</span><input id="ce-locais" autocomplete="off"></label>
+            <label class="f full">Terminais próximos <span class="opc">(um grupo por linha: Nome: T01, T04, T08)</span><textarea id="ce-grupos" rows="4"></textarea></label>
+          </div>
+          <p class="hint">O contador de horas extras recomeça a cada 6 meses (janeiro e julho); o histórico fica guardado.</p>
           <h3 class="sub">Materiais do fechamento de plantão</h3>
           <label class="f">Um material por linha (ex.: HTs, Tablets, Carregadores)<textarea id="cad-materiais" rows="8"></textarea></label>
           <div class="actions">
@@ -397,12 +480,36 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
             <button type="button" class="btn sec" id="cad-descartar">Descartar alterações</button>
             <span class="status" id="cad-status" role="status" aria-live="polite"></span>
           </div>
+          </div>
         </div>
       </div>
     </section>
   </div>
 </main>
 
+<dialog id="dlg-esc" aria-labelledby="ed-titulo">
+  <form id="ed-form" novalidate>
+    <h2 id="ed-titulo">Escala</h2>
+    <div id="ed-campos"></div>
+    <div class="actions"><button type="submit" class="btn">Salvar escala</button><button type="button" class="btn sec" id="ed-cancelar">Cancelar</button><span class="status" id="ed-status" role="status" aria-live="polite"></span></div>
+  </form>
+</dialog>
+<dialog id="dlg-ficha" aria-labelledby="fi-titulo">
+  <form id="fi-form" novalidate>
+    <h2 id="fi-titulo">Agente</h2>
+    <div class="grid" id="fi-campos"></div>
+    <div class="actions"><button type="submit" class="btn">Salvar</button><button type="button" class="btn sec" id="fi-cancelar">Cancelar</button><span class="status" id="fi-status" role="status" aria-live="polite"></span></div>
+  </form>
+</dialog>
+<dialog id="dlg-reauth" aria-labelledby="ra-tit">
+  <form id="ra-form" novalidate method="dialog">
+    <h2 id="ra-tit">Confirme sua senha</h2>
+    <p class="hint">Por segurança, o app pede a senha de novo de vez em quando (ou depois de uma troca de senha). Seu plantão e o que está guardado no aparelho continuam.</p>
+    <p><b id="ra-quem"></b></p>
+    <label class="f">Senha<input type="password" id="ra-senha" autocomplete="current-password"></label>
+    <div class="actions"><button type="submit" class="btn" id="ra-ok">Confirmar</button><button type="button" class="btn sec" id="ra-cancelar">Agora não</button><span class="status" id="ra-status" role="status" aria-live="polite"></span></div>
+  </form>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlg-titulo">
   <form id="dlg-form" novalidate>
     <h2 id="dlg-titulo">Editar registro</h2>
@@ -590,8 +697,8 @@ $("#btn-sair").addEventListener("click",()=>{
 });
 
 /* ---------- Letreiro ---------- */
-let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual]&&tipoAtual!=="vistoria")tipoAtual="troca";
-$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button>';
+let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual]&&!["vistoria","relatorio","manutencao"].includes(tipoAtual))tipoAtual="troca";
+$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false" hidden>Manutenção</button>';
 $("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);renderForm()});
 
 /* ---------- Formulário ---------- */
@@ -660,6 +767,8 @@ function calcDiferenca(e){
   $("#f-diferenca").value=d;
 }
 function renderForm(manter){
+  const ehD=tipoAtual==="relatorio"||tipoAtual==="manutencao";$("#rel").hidden=tipoAtual!=="relatorio";$("#man").hidden=tipoAtual!=="manutencao";
+  if(ehD){$("#painel-form").hidden=true;$("#vist").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="relatorio"){renderRel();atualizarRelForm()}else renderMan();carregarDocs();return}
   const ehV=tipoAtual==="vistoria";$("#painel-form").hidden=ehV;$("#vist").hidden=!ehV;
   if(ehV){document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));renderVist(!manter);if(!manter&&(!vist||Date.now()-vistAt>20000))carregarVist();return}
   const T=TIPOS[tipoAtual];
@@ -700,8 +809,29 @@ const banco=(()=>{let p;
     async set(k,v){try{const d=await abrir();await new Promise((res,rej)=>{const tx=d.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){store.set("kv:"+k,v)}}
   }})();
 const novoId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
-let chaveAdmin=store.get("chaveAdmin")||"", podeEditar=!!chaveAdmin;
-let plantaoRegs=[];
+/* Admin: administrador (chave) ou líder (própria senha). A entrada vale só enquanto o app está aberto
+   e termina sozinha depois de 30 minutos sem uso. Nada fica gravado no aparelho. */
+try{localStorage.removeItem("chaveAdmin")}catch(e){}
+const ADM_PARADO=30*60e3;
+let gestor=(()=>{try{const a=JSON.parse(sessionStorage.getItem("gestor"));return a&&a.sess&&Date.now()-a.uso<ADM_PARADO?a:null}catch(e){return null}})();
+let podeEditar=!!(gestor&&gestor.papel==="admin");
+function salvarGestor(){try{gestor?sessionStorage.setItem("gestor",JSON.stringify(gestor)):sessionStorage.removeItem("gestor")}catch(e){}}
+function sairGestor(msg){
+  const tinha=!!gestor;gestor=null;podeEditar=false;vadm=null;agentesTab=null;acessos=null;salvarGestor();cadSujo=false;
+  if(!tinha)return;renderCadastros();renderLista();
+  if(msg){const st=$("#adm-status");st.className="status";st.textContent=msg}
+}
+function gestorUso(){if(gestor){gestor.uso=Date.now();salvarGestor()}}
+async function apiAdm(acao,corpo){
+  if(!gestor||Date.now()-gestor.uso>ADM_PARADO){sairGestor("Saída automática do Admin depois de 30 minutos sem uso.");throw Object.assign(new Error("Acesso ao Admin expirado. Entre de novo."),{servidor:true})}
+  gestorUso();
+  try{return await api(acao,{...corpo,sess:gestor.sess})}
+  catch(e){if(e.servidor&&/Acesso ao Admin expirado/.test(e.message))sairGestor("Acesso ao Admin expirado. Entre de novo.");throw e}
+}
+setInterval(()=>{if(gestor&&Date.now()-gestor.uso>ADM_PARADO)sairGestor("Saída automática do Admin depois de 30 minutos sem uso.")},30000);
+document.addEventListener("pointerdown",gestorUso,{passive:true});document.addEventListener("keydown",gestorUso);
+let plantaoRegs=[],vadm=null;
+const VIEWS=["registrar","escala","registros","estatisticas","admin"];
 let servidor=[], fila=[], registros=[], carregou=false, sincronizando=false, erroSync="", ultimaSync=0;
 
 function atualizarRegistros(){
@@ -711,12 +841,13 @@ function atualizarRegistros(){
   plantaoRegs=todos.filter(r=>r.tipo==="abertura"||r.tipo==="fechamento");
   registros=todos.filter(r=>r.tipo!=="abertura");
   renderLista();renderEstat();atualizarStatus();renderPlantoes();
+  if(store.get("plantaoAparelho"))conferirTravaRemota();
 }
 function atualizarStatus(){
   const b=$("#sync");if(!b)return;b.className="sync";
   const n=fila.length,pend=n===1?"1 aguardando envio":n+" aguardando envio";
   if(!API_OK){b.textContent=n?"Planilha não conectada · "+pend:"Planilha não conectada";b.classList.add("off");return}
-  if(sessao&&!sessao.token){b.textContent=n?"Entre de novo com internet · "+pend:"Entre de novo com internet";b.classList.add("off");return}
+  if(sessao&&!sessao.token){b.textContent=(n?pend+" · ":"")+"Confirme sua senha · toque";b.classList.add("off");b.title="Toque para confirmar sua senha e voltar a enviar";return}
   if(sincronizando){b.textContent="Enviando…";b.classList.add("run");return}
   if(!navigator.onLine){b.textContent=n?"Sem internet · "+pend:"Sem internet";b.classList.add(n?"pend":"off");return}
   if(erroSync){b.textContent=(n?"Falha no envio · "+pend:"Falha ao atualizar")+" · toque";b.classList.add("off");b.title=erroSync+" (toque para tentar de novo)";return}
@@ -734,9 +865,17 @@ async function api(acao,corpo){
 }
 async function baixarTudo(){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
-  try{const r=await fetch(API_URL+"?acao=listar&tk="+encodeURIComponent(sessao&&sessao.token||"")+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();if(!d.ok)throw new Error(d.erro||"Erro na planilha.");return d}
+  try{const r=await fetch(API_URL+"?acao=listar&tk="+encodeURIComponent(sessao&&sessao.token||"")+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});return d}
   finally{clearTimeout(t)}
 }
+/* O servidor recusou o login guardado (senha trocada ou reiniciada, ou passou da validade):
+   o agente confirma a senha sem perder o plantão nem o que está guardado no aparelho */
+function tokenRecusado(e){
+  if(!(e&&e.servidor&&sessao&&/Acesso expirado|Entre no app com seu login/.test(e.message)))return false;
+  sessao.token=null;store.set("sessao",sessao);const c=credenciais();if(c[sessao.login]){c[sessao.login].token=null;store.set("cred",c)}
+  return true;
+}
+function abrirReauth(){if(!sessao)return;$("#ra-senha").value="";$("#ra-status").textContent="";$("#ra-quem").textContent=sessao.matricula+(sessao.nome?" · "+sessao.nome:"");$("#dlg-reauth").showModal();$("#ra-senha").focus()}
 const msgErro=e=>!navigator.onLine?"Sem internet. Tente quando o sinal voltar.":(e&&e.name==="AbortError"?"A planilha demorou a responder. Tente de novo.":(e&&e.message)||"Não foi possível concluir.");
 async function sincronizar(){
   if(sincronizando||!API_OK||!navigator.onLine||!sessao||!sessao.token){atualizarStatus();return}
@@ -753,8 +892,10 @@ async function sincronizar(){
     servidor=d.registros||[];await banco.set("servidor",servidor);
     if(d.cadastros){await banco.set("cadastros",d.cadastros);aplicarCadastros(d.cadastros)}
     ultimaSync=Date.now();erroSync="";
+    if(d.eu&&sessao){if(sessao.perfil!==d.eu.perfil){sessao.perfil=d.eu.perfil;store.set("sessao",sessao);aplicarSemPlantao()}}
     if(tipoAtual==="vistoria"&&!$("#view-registrar").hidden)carregarVist();
-  }catch(e){erroSync=msgErro(e)}
+    carregarEsc();carregarDocs();
+  }catch(e){erroSync=tokenRecusado(e)?"":msgErro(e)}
   sincronizando=false;atualizarRegistros();
 }
 
@@ -847,23 +988,23 @@ function barraTipos(){
 }
 /* Vistorias na consulta: o agente vê só as pendentes; o administrador vê todas, inclusive as encerradas */
 let vistCarregandoReg=false,vadmAt=0;
-function vistFonte(){return podeEditar&&vadm?vadm.casos:(vist?vist.pendentes:[])}
+function vistFonte(){return gestor&&vadm?vadm.casos:(vist?vist.pendentes:[])}
 function vistFiltrados(){
   const te=$("#f-terminal").value,de=$("#f-de").value,ate=$("#f-ate").value,l=$("#f-lin").value;
   return vistFonte().filter(c=>(!te||c.terminal===te)&&(!l||c.linha===l)&&(!de||c.data>=de)&&(!ate||c.data<=ate)).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));
 }
 function vistSecao(vs){
-  const adm=podeEditar&&vadm,est=window.matchMedia("(max-width:520px)").matches;
+  const adm=gestor&&vadm,est=window.matchMedia("(max-width:520px)").matches;
   const sit=c=>c.estado==="encerrado"?"Encerrado"+(c.resultado?" · "+c.resultado:""):situ(c)[0];
-  return`<h3 class="q-tit">Vistorias <span>${vs.length}</span></h3><p class="hint" style="margin:-4px 0 8px">${adm?"Modo administrador: aparecem também as pendências encerradas.":"Só aparecem as pendências em aberto. Para registrar apresentação, use Registrar → Vistoria → Veículos pendentes."}</p>
+  return`<h3 class="q-tit">Vistorias <span>${vs.length}</span></h3><p class="hint" style="margin:-4px 0 8px">${adm?"Modo Admin: aparecem também as pendências encerradas.":"Só aparecem as pendências em aberto. Para registrar apresentação, use Registrar → Vistoria → Veículos pendentes."}</p>
   <div class="q-wrap"><table class="q"><thead><tr><th>Data</th><th>Prefixo</th><th>Problema</th><th>Grau</th><th>Situação</th><th>${est?"Term.":"Terminal"}</th><th>Linha</th><th>AITP</th></tr></thead><tbody>${vs.map(c=>`<tr><td>${brD(c.data).slice(0,5)}</td><td><b>${esc(c.prefixo)}</b></td><td class="mot">${esc(c.problema)}${c.posicao?" · "+esc(c.posicao):""}</td><td><span class="g g${+c.grau}">${+c.grau}</span> ${esc(c.enq)}</td><td class="mot">${esc(sit(c))}</td><td>${esc(String(c.terminal).replace(/^(T\d\d) - .*/,"$1"))}</td><td>${esc(c.linha)}</td><td>${esc(c.aitp||"–")}</td></tr>`).join("")}</tbody></table></div>`;
 }
 async function carregarVistReg(){
   if(!sessao)return;
-  const precisaAgente=!vist||Date.now()-vistAt>30000,precisaAdm=podeEditar&&(!vadm||Date.now()-vadmAt>30000);
+  const precisaAgente=!vist||Date.now()-vistAt>30000,precisaAdm=!!gestor&&(!vadm||Date.now()-vadmAt>30000);
   if(!precisaAgente&&!precisaAdm)return;
   vistCarregandoReg=true;renderLista();
-  try{if(precisaAgente)await carregarVist();if(precisaAdm){try{vadm=await api("vistoriaAdmin",{chave:chaveAdmin});vadmAt=Date.now()}catch(e){}}}
+  try{if(precisaAgente)await carregarVist();if(precisaAdm){try{vadm=await apiAdm("vistoriaAdmin",{});vadmAt=Date.now()}catch(e){}}}
   finally{vistCarregandoReg=false;renderLista()}
 }
 $("#lista").addEventListener("click",async e=>{
@@ -872,7 +1013,7 @@ $("#lista").addEventListener("click",async e=>{
   const b=e.target.closest(".del");if(!b||!podeEditar)return;
   if(!confirm("Apagar este registro? Não é possível desfazer."))return;
   b.disabled=true;
-  try{await api("apagar",{chave:chaveAdmin,id:b.dataset.id});servidor=servidor.filter(x=>x.id!==b.dataset.id);await banco.set("servidor",servidor);atualizarRegistros()}
+  try{await apiAdm("apagar",{id:b.dataset.id});servidor=servidor.filter(x=>x.id!==b.dataset.id);await banco.set("servidor",servidor);atualizarRegistros()}
   catch(err){b.disabled=false;alert("Não foi possível apagar. "+msgErro(err))}
 });
 
@@ -909,7 +1050,7 @@ $("#dlg-form").addEventListener("submit",async e=>{
   const {pendente,...resto}=editando,data=dados.data||resto.data;
   const doc={...resto,matricula:mat,terminal:g("_terminal"),tempo:g("_tempo"),dados,data,diaSemana:DIAS[new Date(data+"T12:00:00").getDay()],editadoEm:new Date().toLocaleString("pt-BR")};
   st.textContent="Salvando…";
-  try{await api("editar",{chave:chaveAdmin,registro:doc});servidor=servidor.map(x=>x.id===doc.id?doc:x);await banco.set("servidor",servidor);$("#dlg").close();editando=null;atualizarRegistros()}
+  try{await apiAdm("editar",{registro:doc});servidor=servidor.map(x=>x.id===doc.id?doc:x);await banco.set("servidor",servidor);$("#dlg").close();editando=null;atualizarRegistros()}
   catch(err){st.textContent="Não foi possível salvar. "+msgErro(err);st.classList.add("err")}
 });
 
@@ -933,11 +1074,12 @@ function aplicarCadastros(c){
   for(const t of c.terminais){const gs=(t.grupos||[]).filter(g=>g.linhas&&g.linhas.length);if(gs.length)LINHAS[t.nome]=gs.map(g=>[g.nome||"",[...g.linhas]])}
   if(Array.isArray(c.empresas)&&c.empresas.length)EMPRESAS.splice(0,EMPRESAS.length,...c.empresas);
   if(Array.isArray(c.materiais)&&c.materiais.length)MATERIAIS.splice(0,MATERIAIS.length,...c.materiais);
+  if(c.escala)ESC_CFG=c.escala;
   preencherTerminais();renderForm(true);renderLista();renderEstat();
   if(!$("#view-admin").hidden&&!cadSujo)renderCadastros();
 }
 function estadoCadastros(){
-  return{terminais:TERMINAIS.map(n=>({nome:n,grupos:(LINHAS[n]||[]).map(([g,ls])=>({nome:g,linhas:[...ls]}))})),empresas:[...EMPRESAS],materiais:[...MATERIAIS]};
+  return{terminais:TERMINAIS.map(n=>({nome:n,grupos:(LINHAS[n]||[]).map(([g,ls])=>({nome:g,linhas:[...ls]}))})),empresas:[...EMPRESAS],materiais:[...MATERIAIS],escala:escCfg()};
 }
 const grupoHTML=g=>`<div class="cad-g"><label class="f">Nome do grupo <span class="opc">(opcional, ex.: Corujão)</span><input class="g-nome" value="${esc(g.nome)}" autocomplete="off"></label><label class="f">Linhas <span class="opc">(uma por linha, ex.: 136 - Terminal Central)</span><textarea class="g-linhas" rows="7">${esc(g.linhas.join("\n"))}</textarea></label><button type="button" class="lnk-del g-remover">Remover grupo</button></div>`;
 function termHTML(t,aberto){
@@ -946,13 +1088,18 @@ function termHTML(t,aberto){
 }
 function renderCadastros(){
   const av=$("#cad-aviso"),ct=$("#cad-conteudo");
-  $("#adm-login").hidden=podeEditar;$("#adm-area").hidden=!podeEditar;
-  if(!podeEditar)return;
-  renderPlantoes();
-  av.hidden=true;ct.hidden=false;if(cadSujo)return;
+  $("#adm-login").hidden=!!gestor;$("#adm-area").hidden=!gestor;
+  if(!gestor)return;
+  $("#adm-quem").innerHTML=podeEditar?"Você está como <b>administrador</b> neste aparelho. Os botões de editar e apagar aparecem na aba Registros.":
+    `Você está como <b>líder</b> (${esc(gestor.matricula)}${gestor.nome?" · "+esc(gestor.nome):""}): pode consultar tudo, desbloquear aparelhos, incluir e excluir agentes e reiniciar senhas. Cada desbloqueio fica registrado para o administrador.`;
+  $("#adm-so").hidden=!podeEditar;$("#adm-log").hidden=!podeEditar;
+  renderPlantoes();if(podeEditar){carregarAcessos();if(!manEd)abrirCadDocs()}
+  if(!agentesTab&&!agCarregando)carregarAgentes();else renderAgentes();
+  av.hidden=true;ct.hidden=false;if(cadSujo||!podeEditar)return;
   const c=estadoCadastros();
   $("#cad-terminais").innerHTML=c.terminais.map(t=>termHTML(t,false)).join("");
   $("#cad-empresas").value=c.empresas.join("\n");$("#cad-materiais").value=c.materiais.join("\n");$("#cad-status").textContent="";
+  const ce=escCfg();$("#ce-comparar").value=ce.comparar;$("#ce-fechados").value=ce.fechados;$("#ce-locais").value=ce.locais;$("#ce-grupos").value=(ce.grupos||[]).map(g=>g[0]+": "+g[1]).join("\n");
 }
 function lerCadastros(){
   const c=lerCadastrosTela();c.terminais.sort(ordTerm);return c;
@@ -960,7 +1107,9 @@ function lerCadastros(){
 function lerCadastrosTela(){
   return{terminais:[...document.querySelectorAll("#cad-terminais .cad-t")].map(el=>({nome:el.querySelector(".t-nome").value.trim(),grupos:[...el.querySelectorAll(".cad-g")].map(g=>({nome:g.querySelector(".g-nome").value.trim(),linhas:[...new Set(g.querySelector(".g-linhas").value.split("\n").map(x=>x.trim()).filter(Boolean))]})).filter(g=>g.linhas.length||g.nome)})),
     empresas:[...new Set($("#cad-empresas").value.split("\n").map(x=>x.trim()).filter(Boolean))],
-    materiais:[...new Set($("#cad-materiais").value.split("\n").map(x=>x.trim()).filter(Boolean))]};
+    materiais:[...new Set($("#cad-materiais").value.split("\n").map(x=>x.trim()).filter(Boolean))],
+    escala:{comparar:$("#ce-comparar").value,fechados:$("#ce-fechados").value.trim(),locais:$("#ce-locais").value.trim(),
+      grupos:$("#ce-grupos").value.split("\n").map(l=>l.split(":")).filter(x=>x.length>1&&x[1].trim()).map(([n,t])=>[n.trim(),t.trim()])}};
 }
 $("#cad-conteudo").addEventListener("input",e=>{cadSujo=true;$("#cad-status").textContent="";if(e.target.classList.contains("t-nome"))e.target.closest(".cad-t").querySelector(".cad-nome").textContent=e.target.value||"Novo terminal"});
 $("#cad-terminais").addEventListener("click",e=>{
@@ -984,7 +1133,7 @@ $("#cad-salvar").addEventListener("click",async()=>{
   if(!c.empresas.length){st.textContent="Deixe pelo menos uma empresa.";st.classList.add("err");return}
   if(!c.materiais.length){st.textContent="Deixe pelo menos um material do fechamento.";st.classList.add("err");return}
   const btn=$("#cad-salvar");btn.disabled=true;st.textContent="Salvando…";
-  try{await api("salvarCadastros",{chave:chaveAdmin,cadastros:c});await banco.set("cadastros",c);cadSujo=false;aplicarCadastros(c);renderCadastros();st.textContent="Cadastros salvos. Os outros aparelhos recebem as novas listas na próxima vez que estiverem com internet.";st.classList.add("ok")}
+  try{await apiAdm("salvarCadastros",{cadastros:c});await banco.set("cadastros",c);cadSujo=false;aplicarCadastros(c);renderCadastros();st.textContent="Cadastros salvos. Os outros aparelhos recebem as novas listas na próxima vez que estiverem com internet.";st.classList.add("ok")}
   catch(err){st.textContent="Não foi possível salvar. "+msgErro(err);st.classList.add("err")}
   finally{btn.disabled=false}
 });
@@ -993,11 +1142,21 @@ $("#adm-entrar").addEventListener("click",async()=>{
   const st=$("#adm-status"),ch=$("#adm-chave").value.trim();st.className="status";
   if(!ch){st.textContent="Digite a chave.";st.classList.add("err");return}
   st.textContent="Verificando…";
-  try{await api("verificarChave",{chave:ch});chaveAdmin=ch;podeEditar=true;store.set("chaveAdmin",ch);$("#adm-chave").value="";st.textContent="";renderCadastros();renderLista()}
+  try{const d=await api("verificarChave",{chave:ch});entrarGestor(d);$("#adm-chave").value="";st.textContent=""}
   catch(err){st.textContent=msgErro(err);st.classList.add("err")}
 });
+function entrarGestor(d){gestor={papel:d.papel,sess:d.sess,nome:d.nome||"",matricula:d.matricula||"",uso:Date.now(),de:sessao&&sessao.matricula};podeEditar=d.papel==="admin";salvarGestor();vadm=null;agentesTab=null;acessos=null;renderCadastros();renderLista()}
+$("#adm-lider").addEventListener("click",async()=>{
+  const st=$("#adm-lstatus"),se=$("#adm-lsenha").value;st.className="status";
+  if(!sessao){st.textContent="Entre no app primeiro.";st.classList.add("err");return}
+  if(!se){st.textContent="Digite sua senha.";st.classList.add("err");return}
+  st.textContent="Verificando…";
+  try{const d=await api("entrarLider",{login:sessao.login,senha:se});entrarGestor(d);$("#adm-lsenha").value="";st.textContent=""}
+  catch(err){st.textContent=msgErro(err);st.classList.add("err")}
+});
+$("#adm-lsenha").addEventListener("keydown",e=>{if(e.key==="Enter")$("#adm-lider").click()});
 $("#adm-chave").addEventListener("keydown",e=>{if(e.key==="Enter")$("#adm-entrar").click()});
-$("#adm-sair").addEventListener("click",()=>{chaveAdmin="";podeEditar=false;try{localStorage.removeItem("chaveAdmin")}catch(e){}cadSujo=false;renderCadastros();renderLista()});
+$("#adm-sair").addEventListener("click",()=>sairGestor(""));
 
 /* ---------- CSV ---------- */
 $("#btn-csv").addEventListener("click",async()=>{
@@ -1024,16 +1183,28 @@ $("#btn-csv").addEventListener("click",async()=>{
 /* Login = 00 + matrícula. Primeiro acesso: senha = 00 + matrícula e troca obrigatória (6 letras ou números).
    Depois do primeiro login com internet, o aparelho guarda um resumo da senha para entrar também sem internet. */
 const credenciais=()=>store.get("cred")||{};
-function guardarCred(login,d){const c=credenciais();c[login]={matricula:d.matricula,nome:d.nome||"",salt:d.salt,hash:d.hash,token:d.token};store.set("cred",c)}
+function guardarCred(login,d){const c=credenciais();c[login]={matricula:d.matricula,nome:d.nome||"",salt:d.salt,hash:d.hash,token:d.token,perfil:d.perfil||""};store.set("cred",c)}
 async function resumoLocal(salt,senha){
   let h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+senha));
   for(let i=1;i<2000;i++)h=await crypto.subtle.digest("SHA-256",h);
   return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 let trocaLogin="",trocaAtual="",trocaObrigatoria=false;
+/* Mesmas regras da planilha: senhas fáceis de adivinhar não são aceitas */
+function senhaFraca(nova,mat){
+  const s=String(nova).toLowerCase();
+  if(/^(.)\1+$/.test(s))return"A senha não pode ter o mesmo número ou letra repetido.";
+  if(["0123456789","9876543210","abcdefghijklmnopqrstuvwxyz","zyxwvutsrqponmlkjihgfedcba","qwertyuiop","asdfghjkl"].some(q=>q.includes(s)))return"A senha não pode ser uma sequência (como 123456 ou abcdef).";
+  if(/^(..)\1\1$/.test(s)||/^(...)\1$/.test(s))return"A senha não pode ser um pedaço repetido (como 121212 ou 123123).";
+  if(["123321","102030","010203","abc123","123abc","senha1","qwe123","a1b2c3","1q2w3e"].includes(s))return"Essa senha é muito usada. Escolha outra.";
+  if(mat&&String(mat).length>=3&&s.includes(String(mat)))return"A senha não pode conter a sua matrícula.";
+  return"";
+}
 function mostrarLogin(){$("#login-form").hidden=!!trocaLogin&&trocaObrigatoria;$("#troca-form").hidden=!trocaLogin}
 function iniciarSessao(login,d){
-  sessao={login,matricula:d.matricula,nome:d.nome||"",token:d.token||null};store.set("sessao",sessao);
+  if(gestor&&gestor.de!==d.matricula)sairGestor("");
+  sessao={login,matricula:d.matricula,nome:d.nome||"",token:d.token||null,perfil:d.perfil||(sessao&&sessao.matricula===d.matricula?sessao.perfil:"")||""};store.set("sessao",sessao);
+  ESC=null;escAt=0;DOCS=null;docsAt=0;
   document.querySelectorAll(".olho.on").forEach(b=>{const i=b.previousElementSibling;i.type="password";b.classList.remove("on");b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Mostrar senha")});
   trocaLogin="";trocaAtual="";$("#l-senha").value="";$("#l-status").textContent="";
   $("#c-matricula").value=sessao.matricula;mostrarResumo(false);restaurarPlantao();
@@ -1045,14 +1216,15 @@ function abrirTroca(login,atual,obrigatoria){
   $("#h-troca").textContent=obrigatoria?"Primeiro acesso: crie sua senha":"Trocar minha senha";
   $("#t-atual-box").hidden=obrigatoria;$("#t-cancelar").hidden=obrigatoria;
   ["#t-atual","#t-nova","#t-repete"].forEach(s=>$(s).value="");$("#t-status").textContent="";
-  if(!obrigatoria){for(const v of ["registrar","registros","estatisticas","admin"])$("#view-"+v).hidden=true;$("#view-login").hidden=false}
+  if(!obrigatoria||sessao){for(const v of VIEWS)$("#view-"+v).hidden=true;$("#view-login").hidden=false}
   mostrarLogin();(obrigatoria?$("#t-nova"):$("#t-atual")).focus();
 }
 $("#l-entrar").addEventListener("click",async()=>{
   const st=$("#l-status"),login=$("#l-login").value.trim(),senha=$("#l-senha").value;st.className="status";
   if(!/^00\d+$/.test(login)){st.textContent="O login é 00 seguido da sua matrícula, só números.";st.classList.add("err");return}
   if(!senha){st.textContent="Digite a senha.";st.classList.add("err");return}
-  const tr=store.get("plantaoAparelho");
+  let tr=store.get("plantaoAparelho");
+  if(tr&&tr.matricula!==login.slice(2).replace(/^0+(?=\d)/,"")){st.textContent="Verificando o aparelho…";if(await conferirTravaRemota())tr=null}
   if(tr&&tr.matricula!==login.slice(2).replace(/^0+(?=\d)/,"")){st.textContent=`Este aparelho está com o plantão de ${tr.matricula}${tr.nome?" · "+tr.nome:""} aberto. Ele precisa entrar e fechar o plantão, ou a coordenação libera o aparelho.`;st.classList.add("err");mostrarTrava();return}
   if(!API_OK){
     if(senha!==login){st.textContent="Enquanto a planilha não estiver conectada, a senha é 00 + matrícula.";st.classList.add("err");return}
@@ -1081,6 +1253,7 @@ $("#t-salvar").addEventListener("click",async()=>{
   if(!/^[A-Za-z0-9]{6}$/.test(nova)){st.textContent="A nova senha deve ter exatamente 6 letras ou números, sem espaços nem símbolos.";st.classList.add("err");return}
   if(nova!==rep){st.textContent="As duas senhas não são iguais.";st.classList.add("err");return}
   if(nova===trocaLogin){st.textContent="Escolha uma senha diferente da inicial.";st.classList.add("err");return}
+  const fraca=senhaFraca(nova,trocaLogin.slice(2).replace(/^0+(?=\d)/,""));if(fraca){st.textContent=fraca;st.classList.add("err");return}
   if(!API_OK){st.textContent="A troca de senha funciona quando a planilha estiver conectada.";st.classList.add("err");return}
   const btn=$("#t-salvar");btn.disabled=true;st.textContent="Salvando…";
   try{const d=await api("trocarSenha",{login:trocaLogin,senhaAtual:atual,novaSenha:nova});guardarCred(trocaLogin,d);iniciarSessao(trocaLogin,d);
@@ -1089,33 +1262,111 @@ $("#t-salvar").addEventListener("click",async()=>{
   finally{btn.disabled=false}
 });
 
-/* ---------- Agentes (administrador) ---------- */
-$("#ag-carregar").addEventListener("click",async()=>{
-  const st=$("#ag-info");st.className="status";st.textContent="Carregando…";
-  try{const d=await api("listarAgentes",{chave:chaveAdmin});mostrarAgentes(d.agentes)}catch(e){st.textContent=msgErro(e);st.classList.add("err")}
+$("#ra-cancelar").addEventListener("click",()=>$("#dlg-reauth").close());
+$("#ra-form").addEventListener("submit",async e=>{
+  e.preventDefault();const st=$("#ra-status"),se=$("#ra-senha").value;st.className="status";
+  if(!se){st.textContent="Digite a senha.";st.classList.add("err");return}
+  if(!navigator.onLine){st.textContent="Precisa de internet.";st.classList.add("err");return}
+  st.textContent="Verificando…";
+  try{const d=await api("login",{login:sessao.login,senha:se});
+    if(d.primeiroAcesso){$("#dlg-reauth").close();abrirTroca(sessao.login,se,true);return}
+    guardarCred(sessao.login,d);sessao.token=d.token;sessao.nome=d.nome||sessao.nome;store.set("sessao",sessao);
+    if(store.get("plantaoAparelho"))gravarTrava();
+    $("#dlg-reauth").close();erroSync="";sincronizar();if(tipoAtual==="vistoria")carregarVist()}
+  catch(err){st.textContent=msgErro(err);st.classList.add("err")}
 });
-function mostrarAgentes(ag){
-  $("#ag-lista").value=ag.map(a=>a.matricula+(a.nome?" - "+a.nome:"")).join("\n");
-  const n=ag.length,t=ag.filter(a=>a.senhaAlterada).length,st=$("#ag-info");st.className="status ok";
-  st.textContent=`${n} ${n===1?"agente":"agentes"} · ${t} já ${t===1?"criou":"criaram"} senha própria`;
+
+/* ---------- Agentes (líder e administrador) ---------- */
+/* Líder: inclui, exclui e reinicia senha de agentes (não de outros líderes). Só o administrador dá ou tira o acesso de líder. */
+let agentesTab=null,agCarregando=false;
+async function carregarAgentes(){
+  const st=$("#ag-info");st.className="status";st.textContent="Carregando…";agCarregando=true;
+  try{const d=await apiAdm("listarAgentes",{});agentesTab=d.agentes;renderAgentes()}catch(e){st.textContent=msgErro(e);st.classList.add("err")}
+  finally{agCarregando=false}
 }
-$("#ag-salvar").addEventListener("click",async()=>{
+function renderAgentes(){
+  const T=$("#ag-tab"),st=$("#ag-info");if(!T)return;
+  if(!agentesTab){T.innerHTML="";return}
+  const n=agentesTab.length,t=agentesTab.filter(a=>a.senhaAlterada).length,l=agentesTab.filter(a=>a.perfil==="Líder").length;
+  st.className="status ok";st.textContent=`${n} ${n===1?"agente":"agentes"} · ${l} ${l===1?"líder":"líderes"} · ${t} já ${t===1?"criou":"criaram"} senha própria`;
+  const q=$("#ag-busca").value.trim().toLowerCase();
+  const ls=agentesTab.filter(a=>!q||a.matricula.includes(q)||a.nome.toLowerCase().includes(q)).sort((a,b)=>((b.perfil!=="Agente")-(a.perfil!=="Agente"))||a.nome.localeCompare(b.nome,"pt-BR"));
+  const eu=gestor&&gestor.matricula;
+  T.innerHTML=ls.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Matrícula</th><th>Nome</th><th>Senha</th><th>Líder</th><th></th></tr></thead><tbody>${ls.slice(0,150).map(a=>{
+    const protegido=!podeEditar&&a.perfil!=="Agente";
+    return`<tr><td><b>${esc(a.matricula)}</b></td><td class="mot">${esc(a.nome||"–")}</td><td>${a.senhaAlterada?"Criada":"<span class=\"pend-tag\">inicial</span>"}</td>
+    <td>${podeEditar?`<select data-perfil="${esc(a.matricula)}" aria-label="Perfil de ${esc(a.nome)}" style="min-height:36px;padding:4px 6px">${["Agente","Líder","Administrativo","Coordenador"].map(p=>`<option${p===a.perfil?" selected":""}>${p}</option>`).join("")}</select>`:esc(a.perfil)}</td>
+    <td style="white-space:nowrap"><button type="button" class="lnk" data-ficha="${esc(a.matricula)}">Ficha</button> ${protegido||a.matricula===eu?"":`<button type="button" class="btn sec ag-bt" data-reset="${esc(a.matricula)}">Reiniciar senha</button> <button type="button" class="lnk-del" data-exc="${esc(a.matricula)}">Excluir</button>`}</td></tr>`}).join("")}</tbody></table></div>${ls.length>150?`<p class="mais">Mostrando 150 de ${ls.length}. Use a busca.</p>`:""}`:`<p class="hint">Nenhum agente${q?" com essa busca":""}.</p>`;
+}
+$("#ag-busca").addEventListener("input",renderAgentes);
+$("#ag-carregar").addEventListener("click",carregarAgentes);
+$("#ag-tab").addEventListener("click",async e=>{
   const st=$("#ag-status");st.className="status";
-  const ag=$("#ag-lista").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=/^0*(\d+)\s*(?:[-–]\s*(.*))?$/.exec(l);return m?{matricula:m[1],nome:(m[2]||"").trim()}:null});
+  const r=e.target.closest("[data-reset]"),x=e.target.closest("[data-exc]");
+  if(r){const m=r.dataset.reset,a=agentesTab.find(z=>z.matricula===m);
+    if(!confirm(`Reiniciar a senha de ${m}${a&&a.nome?" · "+a.nome:""}? Ele entra de novo com 00${m} e cria uma senha nova. Os aparelhos em que ele estava logado pedem a senha de novo.`))return;
+    r.disabled=true;try{await apiAdm("redefinirSenha",{matricula:m});st.textContent=`Pronto: ${m} entra com 00${m} e cria uma senha nova.`;st.classList.add("ok");carregarAgentes()}catch(err){r.disabled=false;st.textContent=msgErro(err);st.classList.add("err")}}
+  if(x){const m=x.dataset.exc,a=agentesTab.find(z=>z.matricula===m);
+    if(!confirm(`Excluir ${m}${a&&a.nome?" · "+a.nome:""}? Ele não consegue mais entrar no app. Os registros que ele já fez continuam salvos.`))return;
+    try{const d=await apiAdm("excluirAgente",{matricula:m});agentesTab=d.agentes;renderAgentes();st.textContent=`${m} excluído.`;st.classList.add("ok")}catch(err){st.textContent=msgErro(err);st.classList.add("err")}}
+});
+$("#ag-tab").addEventListener("change",async e=>{
+  const c=e.target.closest("[data-perfil]");if(!c)return;const m=c.dataset.perfil,a=agentesTab.find(z=>z.matricula===m),st=$("#ag-status"),novo=c.value;st.className="status";
+  const txt={Agente:"Agente (sem acesso de gestão)",Líder:"Líder: consulta tudo, desbloqueia aparelhos, inclui e exclui agentes, reinicia senhas, monta escala e lança férias",Administrativo:"Administrativo: relatórios e manutenção; não abre plantão",Coordenador:"Coordenador: vê tudo, não abre plantão"}[novo];
+  if(!confirm(`Mudar ${m}${a&&a.nome?" · "+a.nome:""} para ${txt}?`)){c.value=a.perfil;return}
+  c.disabled=true;
+  try{const d=await apiAdm("perfilAgente",{matricula:m,perfil:novo});agentesTab=d.agentes;renderAgentes();st.textContent=`${m} agora é ${novo}.`;st.classList.add("ok")}
+  catch(err){c.value=a.perfil;c.disabled=false;st.textContent=msgErro(err);st.classList.add("err")}
+});
+let fichaMat="";
+$("#ag-tab").addEventListener("click",e=>{const b=e.target.closest("[data-ficha]");if(!b)return;
+  const m=b.dataset.ficha,t=agentesTab.find(z=>z.matricula===m)||{},a=t;fichaMat=m;
+  $("#fi-titulo").textContent=`Agente · ${m} · ${t.nome||""}`;
+  $("#fi-campos").innerHTML=`<label class="f">Nome de guerra<input name="nome" value="${esc(t.nome||"")}"></label>
+   <label class="f">Prefixo<input name="prefixo" value="${esc(a.prefixo||"")}"></label>
+   <label class="f">Escala<select name="escala">${["","A","B","C"].map(x=>`<option${x===(a.escala||"")?" selected":""}>${x}</option>`).join("")}</select></label>
+   <label class="f">Local habitual<input name="local" list="fi-locais" value="${esc(a.local||"")}"><datalist id="fi-locais">${locaisFDS().map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label>
+   <label class="f">Período habitual<select name="periodo">${["",...PER_ORD].map(x=>`<option${x===(a.periodo||"")?" selected":""}>${x}</option>`).join("")}</select></label>
+   <label class="f">Horário nos dias de semana <span class="opc">(se for diferente)</span><input name="horario" value="${esc(a.horario||"")}" placeholder="04:00–09:53"></label>
+   ${podeEditar?`<label class="f full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="podeEscalar" style="width:22px;min-height:22px"${a.podeEscalar?" checked":""}> Pode escalar (monta a escala e escreve anotações, mesmo sem ser líder)</label>`:""}`;
+  $("#fi-status").textContent="";$("#dlg-ficha").showModal()});
+$("#fi-cancelar").addEventListener("click",()=>$("#dlg-ficha").close());
+$("#fi-form").addEventListener("submit",async e=>{e.preventDefault();const F=e.target,st=$("#fi-status");st.className="status";
+  const ag={matricula:fichaMat,nome:F.nome.value,prefixo:F.prefixo.value,escala:F.escala.value,local:F.local.value,periodo:F.periodo.value,horario:F.horario.value};if(F.podeEscalar)ag.podeEscalar=F.podeEscalar.checked;
+  st.textContent="Salvando…";try{const d=await apiAdm("agenteDados",{agente:ag});agentesTab=d.agentes;renderAgentes();$("#dlg-ficha").close();carregarEsc(true)}catch(x){st.textContent=msgErro(x);st.classList.add("err")}});
+$("#ag-incluir").addEventListener("click",async()=>{
+  const st=$("#ag-status");st.className="status";
+  const ls=$("#ag-novos").value.split("\n").map(l=>l.trim()).filter(Boolean);
+  const ag=ls.map(l=>{const m=/^0*(\d+)\s*(?:[-–]\s*(.*))?$/.exec(l);return m?{matricula:m[1],nome:(m[2]||"").trim()}:null});
+  if(!ag.length){st.textContent="Digite pelo menos uma linha: 12345 - Nome";st.classList.add("err");return}
   const ruins=ag.filter(x=>!x).length;
   if(ruins){st.textContent=ruins+" linha(s) sem matrícula válida. Use: 12345 - Nome";st.classList.add("err");return}
-  if(!ag.length&&!confirm("A lista está vazia: ninguém conseguirá entrar. Continuar?"))return;
   st.textContent="Salvando…";
-  try{const d=await api("salvarAgentes",{chave:chaveAdmin,agentes:ag});mostrarAgentes(d.agentes);st.textContent="Lista salva. As senhas já criadas foram mantidas.";st.classList.add("ok")}
+  try{const d=await apiAdm("incluirAgentes",{agentes:ag});agentesTab=d.agentes;renderAgentes();$("#ag-novos").value="";
+    st.textContent=`${d.incluidos} ${d.incluidos===1?"agente incluído":"agentes incluídos"}${d.renomeados?` · ${d.renomeados} ${d.renomeados===1?"nome atualizado":"nomes atualizados"}`:""}${ag.length-d.incluidos-d.renomeados>0?` · ${ag.length-d.incluidos-d.renomeados} já estava${ag.length-d.incluidos-d.renomeados===1?"":"m"} na lista`:""}.`;st.classList.add("ok")}
   catch(e){st.textContent=msgErro(e);st.classList.add("err")}
 });
-$("#ag-reset").addEventListener("click",async()=>{
-  const st=$("#ag-reset-status"),m=$("#ag-reset-mat").value.trim();st.className="status";
-  if(!/^\d+$/.test(m)){st.textContent="Digite a matrícula, só números.";st.classList.add("err");return}
-  if(!confirm(`Voltar a senha da matrícula ${m} para a inicial (00${m})?`))return;
-  try{await api("redefinirSenha",{chave:chaveAdmin,matricula:m});st.textContent=`Pronto: a matrícula ${m} entra de novo com 00${m} e cria uma senha nova.`;st.classList.add("ok");$("#ag-reset-mat").value=""}
-  catch(e){st.textContent=msgErro(e);st.classList.add("err")}
-});
+
+/* ---------- Desbloqueios e mudanças de acesso (só administrador) ---------- */
+let acessos=null,acessosAt=0;
+async function carregarAcessos(forcar){
+  if(!podeEditar||(!forcar&&acessos&&Date.now()-acessosAt<60000)){renderAcessos();return}
+  const st=$("#ac-status");st.className="status";st.textContent="Carregando…";
+  try{const d=await apiAdm("verAcessos",{});acessos=d.acessos;acessosAt=Date.now();st.textContent=""}catch(e){st.textContent=msgErro(e);st.classList.add("err")}
+  renderAcessos();
+}
+function renderAcessos(){
+  const O=$("#ac-out");if(!O||!podeEditar)return;
+  if(!acessos){O.innerHTML="";return}
+  const visto=+store.get("acessosVisto")||0,f=$("#ac-filtro").value;
+  const ls=acessos.filter(a=>!f||(f==="lider"?a.perfil==="Líder":a.oque===f));
+  const novos=acessos.filter(a=>a.ts>visto&&a.perfil==="Líder").length,tag=$("#ac-novos");
+  tag.hidden=!novos;tag.textContent=novos+(novos===1?" novo de líder":" novos de líderes");
+  O.innerHTML=ls.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Quando</th><th>Quem</th><th>O que fez</th><th>Aparelho</th><th>Agente</th><th>Detalhe</th></tr></thead><tbody>${ls.slice(0,100).map(a=>`<tr${a.ts>visto&&a.perfil==="Líder"?' class="pend"':""}><td>${esc(a.quando)}</td><td class="mot">${esc(a.quem)}</td><td class="mot"><b>${esc(a.oque)}</b></td><td>${esc(a.aparelho||"–")}</td><td class="mot">${esc(a.agente||"–")}</td><td class="mot">${esc(a.detalhe||"")}</td></tr>`).join("")}</tbody></table></div><div class="actions" style="margin-top:8px"><button type="button" class="btn sec" id="ac-visto">Marcar como visto</button></div>`:`<p class="hint">Nada registrado${f?" com esse filtro":""} ainda.</p>`;
+}
+$("#ac-carregar").addEventListener("click",()=>carregarAcessos(true));
+$("#ac-filtro").addEventListener("change",renderAcessos);
+$("#ac-out").addEventListener("click",e=>{if(e.target.id==="ac-visto"&&acessos){store.set("acessosVisto",Math.max(0,...acessos.map(a=>a.ts)));renderAcessos()}});
 
 /* ---------- Vistoria do ônibus ---------- */
 /* Cada problema vira uma pendência. Os agentes só veem as pendentes; as encerradas só o administrador vê. */
@@ -1156,9 +1407,9 @@ async function carregarVist(){
   if(!navigator.onLine){vistErro=vist?"":"Sem internet. A vistoria precisa de internet.";renderVist(false);return}
   vistCarregando=true;
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
-  try{const r=await fetch(API_URL+"?acao=vistoria&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();if(!d.ok)throw new Error(d.erro||"Erro na planilha.");
+  try{const r=await fetch(API_URL+"?acao=vistoria&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});
     vist={itens:d.itens||[],feriados:d.feriados||[],pendentes:d.pendentes||[]};vistAt=Date.now();vistErro="";await banco.set("vist",vist)}
-  catch(e){vistErro=msgErro(e)}
+  catch(e){vistErro=tokenRecusado(e)?"Confirme sua senha para continuar: toque no aviso do topo da tela.":msgErro(e);atualizarStatus()}
   finally{clearTimeout(t);vistCarregando=false}
   renderVist(false);
 }
@@ -1341,12 +1592,11 @@ async function salvarCaso(){
 }
 
 /* --- Estatísticas da vistoria (só administrador) --- */
-let vadm=null;
 const VA_FILTROS=[["de","De","date"],["ate","Até","date"],["prob","Problema","sel"],["pref","Prefixo","txt"],["term","Terminal","sel"],["mat","Matrícula do agente","txt"],["op","Operadora","sel"],["lin","Linha","sel"],["tipo","Tipo","sel"],["cat","Categoria","sel"],["grau","Grau","sel"],["sit","Situação","sel"]];
 $("#va-filtros").innerHTML=VA_FILTROS.map(([k,l,t])=>`<label class="f">${l}${t==="sel"?`<select id="va-${k}"><option value="">Todos</option></select>`:`<input id="va-${k}" ${t==="date"?'type="date"':'autocomplete="off" inputmode="numeric"'}>`}</label>`).join("");
 $("#va-carregar").addEventListener("click",async()=>{
   const st=$("#va-status");st.className="status";st.textContent="Carregando…";
-  try{vadm=await api("vistoriaAdmin",{chave:chaveAdmin});st.textContent=`${vadm.casos.length} problemas registrados · ${vadm.acoes.length} apresentações/flagrantes`;st.classList.add("ok");
+  try{vadm=await apiAdm("vistoriaAdmin",{});st.textContent=`${vadm.casos.length} problemas registrados · ${vadm.acoes.length} apresentações/flagrantes`;st.classList.add("ok");
     const opts=(id,vals)=>{const el=$("#va-"+id),v=el.value;el.innerHTML='<option value="">Todos</option>'+vals.map(x=>`<option>${esc(x)}</option>`).join("");el.value=vals.includes(v)?v:""};
     const uni=f=>[...new Set(vadm.casos.map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR",{numeric:true}));
     opts("prob",uni(c=>c.problema));opts("term",uni(c=>c.terminal));opts("op",uni(c=>c.operadora));opts("lin",uni(c=>c.linha));opts("tipo",["Convencional","Alternativo"]);opts("cat",VCATS);opts("grau",["1","2","3"]);
@@ -1387,7 +1637,7 @@ $("#va-csv").addEventListener("click",()=>{
 });
 
 /* --- Olhinho para mostrar a senha --- */
-["l-senha","t-atual","t-nova","t-repete","adm-chave"].forEach(id=>{
+["l-senha","t-atual","t-nova","t-repete","adm-chave","adm-lsenha","ra-senha"].forEach(id=>{
   const i=document.getElementById(id);if(!i)return;
   i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
   const w=document.createElement("span");w.className="senha";i.parentNode.insertBefore(w,i);w.appendChild(i);
@@ -1400,7 +1650,7 @@ $("#va-csv").addEventListener("click",()=>{
 /* Ao abrir o plantão o app grava uma "abertura"; ao sair, o agente preenche o fechamento (rendição e materiais).
    O administrador acompanha em Admin → Plantões quem ainda está com plantão aberto e como ficaram os materiais. */
 function abrirFechamento(){
-  for(const v of ["registros","estatisticas","admin"])$("#view-"+v).hidden=true;
+  for(const v of VIEWS.slice(1))$("#view-"+v).hidden=true;
   $("#view-registrar").hidden=false;$("#btn-fechar-plantao").hidden=true;$("#btn-alterar-plantao").hidden=true;
   if(location.hash&&location.hash!=="#registrar")history.replaceState(null,"","#registrar");
   const F=$("#fp-form"),p=lerPlantao(),d=new Date();
@@ -1428,7 +1678,7 @@ $("#btn-fechar-plantao").addEventListener("click",abrirFechamento);
 function encerrarSessao(msg){
   fecharPainelFech();
   $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
-  plantaoAbertoEm=null;sessao=null;try{localStorage.removeItem("sessao")}catch(e){}
+  plantaoAbertoEm=null;sessao=null;try{localStorage.removeItem("sessao")}catch(e){}sairGestor("");
   mostrarResumo(false);renderForm();
   if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
   window.scrollTo(0,0);rota();
@@ -1478,7 +1728,7 @@ function garantirNomeAparelho(term){
   if(!n){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];n=(String(term||"").match(/^T\d\d/)||["AP"])[0]+" · "+c;store.set("aparelhoNome",n)}
   return n;
 }
-function gravarTrava(){const p=lerPlantao();if(!sessao||!plantaoAbertoEm)return;store.set("plantaoAparelho",{matricula:sessao.matricula,nome:sessao.nome||"",terminal:p.terminal,tempo:p.tempo,abertoEm:plantaoAbertoEm})}
+function gravarTrava(){const p=lerPlantao();if(!sessao||!plantaoAbertoEm)return;store.set("plantaoAparelho",{matricula:sessao.matricula,nome:sessao.nome||"",terminal:p.terminal,tempo:p.tempo,abertoEm:plantaoAbertoEm,tk:sessao.token||""})}
 function restaurarPlantao(){
   const tr=store.get("plantaoAparelho");if(!tr||!sessao||tr.matricula!==sessao.matricula)return;
   const c=$("#c-terminal");if(tr.terminal&&![...c.options].some(o=>o.value===tr.terminal))c.insertAdjacentHTML("beforeend",`<option>${esc(tr.terminal)}</option>`);c.value=tr.terminal;
@@ -1490,34 +1740,69 @@ function mostrarTrava(){
   if(!tr){B.hidden=true;B.innerHTML="";return}
   const quando=new Date(tr.abertoEm).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   B.hidden=false;B.innerHTML=`<b>Plantão aberto neste aparelho:</b> ${esc(tr.matricula)}${tr.nome?" · "+esc(tr.nome):""}, ${esc(String(tr.terminal).replace(/^(T\d\d) - Terminal /,"$1 "))}, desde ${esc(quando)}.<br>Só esse agente consegue entrar, para fechar o plantão. Se ele saiu sem fechar, a coordenação pode liberar o aparelho.
-   <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Liberar aparelho (coordenação)</summary>
-   <label class="f" style="margin-top:10px;max-width:280px">Chave de administrador<input type="password" id="lt-chave" autocomplete="off"></label>
+   <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Liberar aparelho (líder ou administrador)</summary>
+   <div class="chips" style="margin-top:10px"><label class="chip"><input type="radio" name="lt-quem" value="lider" checked><span>Líder</span></label><label class="chip"><input type="radio" name="lt-quem" value="admin"><span>Administrador</span></label></div>
+   <div class="grid" id="lt-lider" style="margin-top:10px"><label class="f">Login do líder<input id="lt-login" inputmode="numeric" autocomplete="off" placeholder="00 + matrícula"></label><label class="f">Senha do líder<input type="password" id="lt-senha" autocomplete="off"></label></div>
+   <label class="f" id="lt-adm" hidden style="margin-top:10px;max-width:280px">Chave de administrador<input type="password" id="lt-chave" autocomplete="off"></label>
    <div class="actions" style="margin-top:10px"><button type="button" class="btn sec" id="lt-liberar">Liberar e registrar fechamento</button><span class="status" id="lt-status" role="status" aria-live="polite"></span></div></details>`;
 }
 $("#l-trava").addEventListener("click",async e=>{
   if(e.target.id!=="lt-liberar")return;
-  const st=$("#lt-status"),ch=$("#lt-chave").value.trim(),tr=store.get("plantaoAparelho");st.className="status";
+  const st=$("#lt-status"),tr=store.get("plantaoAparelho");st.className="status";
   if(!tr)return mostrarTrava();
-  if(!ch){st.textContent="Digite a chave.";st.classList.add("err");return}
-  if(!navigator.onLine){st.textContent="Precisa de internet para conferir a chave.";st.classList.add("err");return}
+  const ehAdm=($("#l-trava").querySelector('input[name="lt-quem"]:checked')||{}).value==="admin";
+  const ch=$("#lt-chave").value.trim(),lg=$("#lt-login").value.trim(),se=$("#lt-senha").value;
+  if(ehAdm&&!ch){st.textContent="Digite a chave.";st.classList.add("err");return}
+  if(!ehAdm&&(!/^00\d+$/.test(lg)||!se)){st.textContent="Digite o login (00 + matrícula) e a senha do líder.";st.classList.add("err");return}
+  if(!navigator.onLine){st.textContent="Precisa de internet para liberar o aparelho.";st.classList.add("err");return}
   st.textContent="Verificando…";
-  try{await api("verificarChave",{chave:ch})}catch(x){st.textContent=msgErro(x);st.classList.add("err");return}
+  let d;try{d=ehAdm?await api("verificarChave",{chave:ch}):await api("entrarLider",{login:lg,senha:se})}catch(x){st.textContent=msgErro(x);st.classList.add("err");return}
   const agora=new Date();
-  const doc={id:novoId(),tipo:"fechamento",tipoNome:TIPOS.fechamento.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
-    matricula:tr.matricula,terminal:tr.terminal,tempo:tr.tempo,data:hoje(),diaSemana:DIAS[agora.getDay()],plantaoAbertoEm:tr.abertoEm,
-    dados:{agente:tr.nome||"",aparelho:garantirNomeAparelho(tr.terminal),rendicao:"",materiais:"Não conferidos",materiaisNaoOk:"Não conferidos",materiaisJson:"[]",observacao:"Fechado pela coordenação: o agente saiu sem fechar o plantão."}};
-  try{await api("registrar",{chave:ch,registros:[doc]})}catch(x){fila.push(doc);await banco.set("fila",fila)}
+  const doc={id:novoId(),tipo:"fechamento",tipoNome:TIPOS.fechamento.nome,matricula:tr.matricula,terminal:tr.terminal,tempo:tr.tempo,diaSemana:DIAS[agora.getDay()],plantaoAbertoEm:tr.abertoEm,
+    origem:"No próprio aparelho",dados:{agente:tr.nome||"",aparelho:garantirNomeAparelho(tr.terminal)}};
+  try{await api("encerrarPlantao",{sess:d.sess,registro:doc})}catch(x){st.textContent="Não foi possível liberar. "+msgErro(x);st.classList.add("err");return}
   try{localStorage.removeItem("plantaoAparelho")}catch(x){}
-  mostrarTrava();const ls=$("#l-status");ls.className="status ok";ls.textContent="Aparelho liberado. O fechamento foi registrado como feito pela coordenação.";
+  mostrarTrava();const ls=$("#l-status");ls.className="status ok";ls.textContent=`Aparelho liberado por ${d.papel==="admin"?"administrador":"líder "+d.matricula}. O fechamento ficou registrado.`;
 });
+$("#l-trava").addEventListener("change",e=>{if(e.target.name==="lt-quem"){const a=e.target.value==="admin";$("#lt-adm").hidden=!a;$("#lt-lider").hidden=a}});
 $("#ap-nome").value=store.get("aparelhoNome")||"";
 $("#ap-salvar").addEventListener("click",()=>{const v=$("#ap-nome").value.trim(),st=$("#ap-status");st.className="status";if(!v){st.textContent="Digite um nome.";st.classList.add("err");return}store.set("aparelhoNome",v);st.textContent="Nome salvo neste aparelho. Vale para as próximas aberturas e fechamentos.";st.classList.add("ok")});
 
 /* ---------- Plantões em tempo real (administrador) ---------- */
+$("#pl-out").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-enc]");if(!b)return;
+  const r=plantaoRegs.find(x=>x.id===b.dataset.enc);if(!r)return;
+  if(!confirm(`Encerrar o plantão de ${r.matricula}${(r.dados||{}).agente?" · "+r.dados.agente:""}${(r.dados||{}).aparelho?" no aparelho "+r.dados.aparelho:""}? O aparelho será liberado e o fechamento fica registrado em seu nome${podeEditar?"":" (o administrador é avisado)"}.`))return;
+  if(!navigator.onLine){alert("Precisa de internet para encerrar.");return}
+  const agora=new Date();
+  const doc={id:novoId(),tipo:"fechamento",tipoNome:TIPOS.fechamento.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:r.matricula,terminal:r.terminal,tempo:r.tempo||"",data:hoje(),diaSemana:DIAS[agora.getDay()],plantaoAbertoEm:r.plantaoAbertoEm||r.criadoEm,
+    origem:"Pelo painel Plantões",dados:{agente:(r.dados||{}).agente||"",aparelho:(r.dados||{}).aparelho||""}};
+  b.disabled=true;b.textContent="Encerrando…";
+  try{const d=await apiAdm("encerrarPlantao",{registro:doc});if(d.registro)servidor.push(d.registro);atualizarRegistros();sincronizar();if(podeEditar)carregarAcessos(true)}
+  catch(x){b.disabled=false;b.textContent="Encerrar";alert("Não foi possível encerrar. "+msgErro(x))}
+});
+/* O aparelho confere se a coordenação encerrou o plantão que está preso nele */
+async function conferirTravaRemota(){
+  const tr=store.get("plantaoAparelho");if(!tr)return false;
+  let fechado=plantaoRegs.some(r=>r.tipo==="fechamento"&&String(r.matricula)===String(tr.matricula)&&Number(r.plantaoAbertoEm)===Number(tr.abertoEm));
+  if(!fechado&&!sessao&&API_OK&&navigator.onLine){
+    /* Sem ninguém logado: consulta a planilha com o acesso do agente dono do plantão (ou, se a planilha já tiver a função própria, por ela) */
+    const ehFech=r=>r.tipo==="fechamento"&&String(r.matricula)===String(tr.matricula)&&Number(r.plantaoAbertoEm)===Number(tr.abertoEm);
+    try{if(tr.tk){const resp=await fetch(API_URL+"?acao=listar&tk="+encodeURIComponent(tr.tk)+"&t="+Date.now(),{redirect:"follow"});const d=await resp.json();fechado=!!(d&&d.ok&&(d.registros||[]).some(ehFech))}}catch(x){}
+    if(!fechado){try{const resp=await fetch(API_URL+"?acao=plantaoFechado&mat="+encodeURIComponent(tr.matricula)+"&aberto="+tr.abertoEm+"&t="+Date.now(),{redirect:"follow"});const d=await resp.json();fechado=!!(d&&d.fechado)}catch(x){}}
+  }
+  if(!fechado)return false;
+  try{localStorage.removeItem("plantaoAparelho")}catch(x){}
+  if(sessao&&sessao.matricula===tr.matricula&&Number(plantaoAbertoEm)===Number(tr.abertoEm)){encerrarSessao("O plantão foi encerrado pela coordenação. Aparelho liberado.")}
+  else{mostrarTrava();if(!sessao){const ls=$("#l-status");ls.className="status ok";ls.textContent="O plantão anterior foi encerrado pela coordenação. Aparelho liberado."}}
+  return true;
+}
+setInterval(()=>{if(!sessao&&store.get("plantaoAparelho"))conferirTravaRemota()},60000);
 $("#pl-data").value=hoje();
 ["#pl-data","#pl-term"].forEach(s=>$(s).addEventListener("input",renderPlantoes));
 function renderPlantoes(){
-  const O=$("#pl-out");if(!O||$("#view-admin").hidden||!podeEditar)return;
+  const O=$("#pl-out");if(!O||$("#view-admin").hidden||!gestor)return;
   const te=$("#pl-term").value,dia=$("#pl-data").value;
   const chave=r=>r.matricula+"|"+(r.plantaoAbertoEm||r.criadoEm);
   const fech=new Map(),abert=new Map();
@@ -1531,7 +1816,7 @@ function renderPlantoes(){
   const fechados=[...fech.values()].filter(r=>(!te||r.terminal===te)&&(!dia||dataDe(r.criadoEm)===dia||dataDe(r.plantaoAbertoEm||r.criadoEm)===dia)).sort((a,b)=>b.criadoEm-a.criadoEm);
   const agora=Date.now();
   let h=`<div class="kpis">${kpi("Plantões abertos agora",abertos.length)}${kpi("Fechados no dia",fechados.length)}${kpi("Com material Não OK",fechados.filter(r=>{const x=(r.dados||{}).materiaisNaoOk;return x&&x!=="Nenhum"&&x!=="Não conferidos"}).length)}${kpi("Com rendição",fechados.filter(r=>(r.dados||{}).rendicao==="Sim").length)}${kpi("Fechados pela coordenação",fechados.filter(r=>(r.dados||{}).materiaisNaoOk==="Não conferidos").length)}</div>`;
-  h+=`<h3 class="q-tit">Ainda não fecharam <span>${abertos.length}</span></h3>`+(abertos.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Terminal</th><th>Aparelho</th><th>Abriu</th><th>Aberto há</th></tr></thead><tbody>${abertos.map(r=>`<tr${agora-(r.plantaoAbertoEm||r.criadoEm)>13*36e5?' class="pend"':""}><td>${nome(r)}</td><td>${term(r.terminal)}</td><td>${esc((r.dados||{}).aparelho||"–")}</td><td>${dataDe(r.plantaoAbertoEm||r.criadoEm)===hoje()?"":fmtData(dataDe(r.plantaoAbertoEm||r.criadoEm)).slice(0,5)+" "}${hhmm(r.plantaoAbertoEm||r.criadoEm)}</td><td>${dur(agora-(r.plantaoAbertoEm||r.criadoEm))}</td></tr>`).join("")}</tbody></table></div><p class="mais">Em amarelo: aberto há mais de 13 horas (provavelmente saiu sem fechar).</p>`:`<p class="hint">Nenhum plantão aberto${te?" neste terminal":""}.</p>`);
+  h+=`<h3 class="q-tit">Ainda não fecharam <span>${abertos.length}</span></h3>`+(abertos.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Terminal</th><th>Aparelho</th><th>Abriu</th><th>Aberto há</th><th></th></tr></thead><tbody>${abertos.map(r=>`<tr${agora-(r.plantaoAbertoEm||r.criadoEm)>13*36e5?' class="pend"':""}><td>${nome(r)}</td><td>${term(r.terminal)}</td><td>${esc((r.dados||{}).aparelho||"–")}</td><td>${dataDe(r.plantaoAbertoEm||r.criadoEm)===hoje()?"":fmtData(dataDe(r.plantaoAbertoEm||r.criadoEm)).slice(0,5)+" "}${hhmm(r.plantaoAbertoEm||r.criadoEm)}</td><td>${dur(agora-(r.plantaoAbertoEm||r.criadoEm))}</td><td><button type="button" class="btn sec" style="min-height:36px;padding:0 12px" data-enc="${esc(r.id)}">Encerrar</button></td></tr>`).join("")}</tbody></table></div><p class="mais">Em amarelo: aberto há mais de 13 horas (provavelmente saiu sem fechar). <b>Encerrar</b> fecha o plantão pela coordenação e libera o aparelho do agente assim que ele tiver internet.</p>`:`<p class="hint">Nenhum plantão aberto${te?" neste terminal":""}.</p>`);
   const matCel=r=>{let ms=[];try{ms=JSON.parse((r.dados||{}).materiaisJson||"[]")}catch(e){}
     return ms.length?ms.map(x=>x.qtd===0?`<span class="mt">${esc(x.item)}: 0</span>`:x.sit==="OK"?`<span class="mt">${esc(x.item)}: ${x.qtd} OK</span>`:`<span class="mt ruim">${esc(x.item)}: ${x.prob}/${x.qtd} Não OK · ${esc(x.causa)}</span>`).join(""):esc((r.dados||{}).materiais||"")};
   h+=`<h3 class="q-tit">Fecharam ${dia===hoje()?"hoje":"em "+fmtData(dia)} <span>${fechados.length}</span></h3>`+(fechados.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Terminal</th><th>Aparelho</th><th>Abriu</th><th>Fechou</th><th>Duração</th><th>Rendição</th><th>Materiais</th></tr></thead><tbody>${fechados.map(r=>{const d=r.dados||{},ab=r.plantaoAbertoEm;return`<tr><td>${nome(r)}${r.pendente?' <span class="pend-tag">no aparelho</span>':""}</td><td>${term(r.terminal)}</td><td>${esc(d.aparelho||"–")}</td><td>${hhmm(ab)}</td><td>${hhmm(r.criadoEm)}</td><td>${ab?dur(r.criadoEm-ab):"–"}</td><td class="mot">${d.rendicao==="Sim"?"Sim · "+esc(d.rendeNome)+" ("+esc(d.rendePrefixo)+")":esc(d.rendicao||"–")}</td><td class="mot">${matCel(r)}${d.observacao?`<span class="mt">Obs.: ${esc(d.observacao)}</span>`:""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">Nenhum fechamento nesse dia${te?" e terminal":""}.</p>`);
@@ -1541,20 +1826,736 @@ function renderPlantoes(){
   O.innerHTML=h;
 }
 
+/* ---------- Planilha Excel (.xlsx) feita no próprio aparelho, sem internet ---------- */
+/* abas: [{nome, larguras:[...], linhas:[[{v, s}|texto]], mesclar:["A1:L1"]}] · s = estilo (ver XL_ESTILOS) */
+const XL_ESTILOS={normal:0,titulo:1,cab:2,faixa:3,he:4,heEsp:5,esp:6,leo:7,sem:8,dia:9,grupo:10,grupoHE:11,leoHE:12,num:13};
+function xlsxBlob(abas){
+  const xe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const col=n=>{let s="";n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+  const estilos=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="7"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF0A2A52"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFC21A"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF1D5FA8"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFC81E1E"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF16202C"/><name val="Arial"/></font></fonts>
+<fills count="9"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0A3D7A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0A2A52"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE4EF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF1F5"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEA"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F5F9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEAF9"/></patternFill></fill></fills>
+<borders count="2"><border/><border><left style="thin"><color rgb="FFC3CCD8"/></left><right style="thin"><color rgb="FFC3CCD8"/></right><top style="thin"><color rgb="FFC3CCD8"/></top><bottom style="thin"><color rgb="FFC3CCD8"/></bottom></border></borders>
+<cellStyleXfs count="1"><xf/></cellStyleXfs>
+<cellXfs count="14">
+<xf fontId="0" fillId="0" borderId="1" applyBorder="1"/>
+<xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="2" fillId="4" borderId="1" applyFont="1" applyFill="1"/>
+<xf fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1"/>
+<xf fontId="4" fillId="0" borderId="1" applyFont="1"/>
+<xf fontId="5" fillId="0" borderId="1" applyFont="1"/>
+<xf fontId="5" fillId="0" borderId="1" applyFont="1"/>
+<xf fontId="6" fillId="5" borderId="1" applyFont="1" applyFill="1"/>
+<xf fontId="5" fillId="6" borderId="1" applyFont="1" applyFill="1"/>
+<xf fontId="2" fillId="7" borderId="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+<xf fontId="6" fillId="4" borderId="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+<xf fontId="4" fillId="8" borderId="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+<xf fontId="4" fillId="5" borderId="1" applyFont="1" applyFill="1"/>
+<xf fontId="0" fillId="0" borderId="1" applyBorder="1"/>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const folha=a=>{
+    const rows=a.linhas.map((ln,i)=>`<row r="${i+1}">`+ln.map((c,j)=>{
+      if(c===null||c===undefined||c==="")return"";const o=typeof c==="object"?c:{v:c},s=XL_ESTILOS[o.s]||0;
+      if(typeof o.v==="number")return`<c r="${col(j)}${i+1}" s="${s}"><v>${o.v}</v></c>`;
+      return`<c r="${col(j)}${i+1}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`}).join("")+`</row>`).join("");
+    const cols=(a.larguras||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+    const mg=(a.mesclar||[]).length?`<mergeCells count="${a.mesclar.length}">${a.mesclar.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"";
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews>${cols?`<cols>${cols}</cols>`:""}<sheetData>${rows}</sheetData>${mg}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" paperSize="9" fitToHeight="0"/></worksheet>`};
+  const nomeAba=n=>xe(String(n).replace(/[\\\/?*\[\]:]/g,"-").slice(0,31));
+  const arq={"[Content_Types].xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${abas.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`,
+    "_rels/.rels":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${abas.map((a,i)=>`<sheet name="${nomeAba(a.nome)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${abas.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${abas.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    "xl/styles.xml":estilos};
+  abas.forEach((a,i)=>arq[`xl/worksheets/sheet${i+1}.xml`]=folha(a));
+  return zipStore(arq);
+}
+/* ZIP sem compressão (o Excel aceita) */
+function zipStore(arqs){
+  const enc=new TextEncoder(),T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+  const partes=[],central=[];let off=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  for(const [nome,txt] of Object.entries(arqs)){
+    const nb=enc.encode(nome),db=enc.encode(txt),c=crc(db);
+    const loc=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+    partes.push(loc,nb,db);
+    central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=loc.length+nb.length+db.length;
+  }
+  const tamC=central.reduce((s,b)=>s+b.length,0),n=Object.keys(arqs).length;
+  const fim=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(n),...u16(n),...u32(tamC),...u32(off),...u16(0)]);
+  return new Blob([...partes,...central,fim],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function baixarBlob(blob,nome){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000)}
+
+/* ---------- Escala de fim de semana, férias e horas extras ---------- */
+const PER_FDS={"Corujão":["00:00","05:15"],"1º":["05:00","11:00"],"2º":["11:00","17:00"],"3º":["17:00","23:00"]},PER_ORD=["Corujão","1º","2º","3º"];
+const ESC_PADRAO={comparar:"mes",grupos:[["Centro","T01, T04, T08"],["Barão Geraldo","T07, T01, T04, T08"],["Sudoeste","T03, T15, T02, T13, T06, T14, T09"]],fechados:"T05, T11, T12, T06, T09, T14",locais:"T01 INF, LEO"};
+let ESC_CFG=null;
+const escCfg=()=>Object.assign({},ESC_PADRAO,ESC_CFG||{});
+const listaCod=s=>String(s||"").split(/[,;\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);
+const codigo=l=>{l=String(l||"").trim();if(/^LEO/i.test(l))return"LEO";const m=/^(T\d\d)(\s*INF)?/i.exec(l);return m?(m[1].toUpperCase()+(m[2]?" INF":"")):l};
+const nomeLocal=c=>{if(c==="LEO")return"LEO · líder";if(c.endsWith(" INF"))return c+" · Informações";const t=TERMINAIS.find(x=>x.startsWith(c+" "));return t?t.replace(" - Terminal "," · ").replace(" - "," · "):c};
+const locaisFDS=()=>{const ts=TERMINAIS.map(t=>codigo(t)).sort();const ex=String(escCfg().locais||"").split(",").map(x=>codigo(x)).filter(Boolean);const r=[...new Set([...ts,...ex])];return r.filter(x=>x!=="LEO").sort().concat(r.includes("LEO")?["LEO"]:[])};
+const fechadosFDS=()=>listaCod(escCfg().fechados);
+const gruposDe=c=>(escCfg().grupos||[]).map(g=>listaCod(g[1])).filter(g=>g.includes(c));
+const perto=(a,b)=>a===b||gruposDe(a).some(g=>g.includes(b));
+const minH=h=>{const p=String(h||"0:0").split(":").map(Number);return p[0]*60+(p[1]||0)};
+const horasDe=r=>{let m=minH(r.saida)-minH(r.entrada);if(m<0)m+=1440;return m/60};
+const fmtH=h=>(Math.round(h*10)/10).toString().replace(".",",")+" h";
+const isoD=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const somaD=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return isoD(d)};
+const diaSemana=iso=>DIAS[new Date(iso+"T12:00:00").getDay()];
+const curtoD=iso=>diaSemana(iso).slice(0,3).toLowerCase()+" "+fmtData(iso).slice(0,5);
+const proxFDS=()=>{const h=hoje(),w=new Date(h+"T12:00:00").getDay();const sab=w===0?somaD(h,-1):somaD(h,(6-w+7)%7);return[sab,somaD(sab,1)]};
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function janela(iso,modo){const [y,m]=iso.split("-").map(Number);let a=m,b=m;if(modo==="bimestre"){a=m%2?m:m-1;b=a+1}if(modo==="semestre"){a=m<=6?1:7;b=a+5}
+  const ini=`${y}-${String(a).padStart(2,"0")}-01`,fim=isoD(new Date(y,b,0,12));return[ini,fim]}
+const nomeJanela=(iso,modo)=>{const [y,m]=iso.split("-").map(Number);if(modo==="mes")return MESES[m-1]+" de "+y;if(modo==="bimestre"){const a=m%2?m:m-1;return MESES[a-1]+" e "+MESES[a]+" de "+y}return(m<=6?"1º":"2º")+" semestre de "+y};
+
+let ESC=null,escAt=0,escCarregando=false,escErro="",escAba=store.get("escAba")||"escala",escData="",escMsg="";
+banco.get("esc").then(v=>{if(v&&!ESC){ESC=v;renderAvisosEsc();if(!$("#view-escala").hidden)renderEsc()}});
+const souEscalante=()=>!!(ESC&&ESC.eu&&ESC.eu.escalante),souGestor=()=>!!(ESC&&ESC.eu&&ESC.eu.gestor);
+const agPor=m=>ESC&&ESC.agentes.find(a=>a.matricula===String(m));
+async function carregarEsc(forcar){
+  if(escCarregando||!sessao||!sessao.token||!API_OK)return;
+  if(!forcar&&ESC&&Date.now()-escAt<60000)return;
+  if(!navigator.onLine){escErro=ESC?"":"Sem internet.";return}
+  escCarregando=true;const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API_URL+"?acao=escala&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();
+    if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});
+    ESC=d;escAt=Date.now();escErro="";await banco.set("esc",d)}
+  catch(e){escErro=tokenRecusado(e)?"Confirme sua senha no aviso do topo.":msgErro(e)}
+  finally{clearTimeout(t);escCarregando=false}
+  renderAvisosEsc();if(!$("#view-escala").hidden)renderEsc();
+}
+/* --- Contas de horas extras (contam como feitas: veio, recusou depois de escalado e faltou sem justificativa; afastado não conta) --- */
+function contaHE(m,ini,fim){
+  const a=agPor(m)||{},o={h:0,n:0,fora:0,outro:0,recusas:0,faltas:0,afast:0,vol:0};
+  for(const r of ESC.escala){if(r.matricula!==String(m)||r.data<ini||r.data>fim)continue;
+    if(r.presenca==="Faltou")o.faltas++;
+    if(r.tipo!=="HE")continue;
+    if(r.presenca==="Afastado"){o.afast++;continue}
+    if(r.presenca==="Recusou")o.recusas++;
+    o.h+=horasDe(r);o.n++;
+    const pd=PER_FDS[r.periodo]||[];if(a.periodo&&(r.periodo!==a.periodo||r.entrada!==pd[0]||r.saida!==pd[1]))o.fora++;
+    if(a.local&&codigo(a.local)!=="LEO"&&codigo(r.local)!==codigo(a.local))o.outro++}
+  o.vol=new Set(ESC.voluntarios.filter(v=>v.matricula===String(m)&&!v.retirado&&v.data>=ini&&v.data<=fim).map(v=>v.data)).size;
+  return o;
+}
+const modoComparar=()=>escCfg().comparar==="bimestre"?"bimestre":"mes";
+const horasNa=(m,iso)=>{const [i,f]=janela(iso,modoComparar());return contaHE(m,i,f)};
+const ordemJusta=(ms,iso)=>ms.map(m=>({m,c:horasNa(m,iso)})).sort((x,y)=>x.c.h-y.c.h||Number(x.m)-Number(y.m));
+const emFerias=(m,iso)=>ESC.ferias.find(f=>f.matricula===String(m)&&iso>=f.saida&&iso<=f.ultimo);
+const diaInfo=iso=>ESC.dias.find(d=>d.data===iso)||{data:iso,normal:"",he:"",abertos:"",anotacoes:""};
+const escDoDia=iso=>ESC.escala.filter(r=>r.data===iso);
+
+/* --- Avisos na primeira tela --- */
+function renderAvisosEsc(){
+  const B=$("#avisos-esc");if(!B)return;if(!ESC||!sessao){B.innerHTML="";return}
+  const h=hoje(),eu=String(sessao.matricula),av=[];
+  const minhas=ESC.escala.filter(r=>r.matricula===eu&&r.data>=h).sort((a,b)=>(a.data+a.entrada).localeCompare(b.data+b.entrada)).slice(0,2);
+  for(const r of minhas)av.push(`<div class="aviso-esc azul"><b>${r.data===h?"Hoje":curtoD(r.data)} · ${esc(r.entrada)}–${esc(r.saida)}</b> ${esc(nomeLocal(codigo(r.local)))} · ${esc(r.periodo)} período · ${r.tipo==="HE"?"<b>Hora extra</b>":"Normal"}</div>`);
+  const fm=ESC.ferias.filter(f=>f.matricula===eu&&f.retorno>=h).sort((a,b)=>a.saida.localeCompare(b.saida))[0];
+  if(fm){const a=agPor(eu)||{};av.push(fm.saida<=h?`<div class="aviso-esc verde"><b>Você está de férias.</b> Volta em ${fmtData(fm.retorno)} (${diaSemana(fm.retorno).toLowerCase()})${a.local?" no "+esc(nomeLocal(codigo(a.local)))+(a.periodo?" · "+esc(a.periodo)+" período":""):""}.</div>`:`<div class="aviso-esc verde"><b>Suas próximas férias:</b> ${fmtData(fm.saida)} a ${fmtData(fm.ultimo)} · ${fm.dias} dias · volta ${fmtData(fm.retorno)}</div>`)}
+  if(souGestor()){const lim=somaD(h,15);const volt=ESC.ferias.filter(f=>f.retorno>h&&f.retorno<=lim).sort((a,b)=>a.retorno.localeCompare(b.retorno));
+    if(volt.length)av.push(`<div class="aviso-esc azul"><b>Voltam de férias nos próximos 15 dias</b>${volt.map(f=>{const a=agPor(f.matricula)||{};return`<div style="margin-top:4px">${f.retorno===somaD(h,1)?"<b style=\"color:#9A3412\">Amanhã</b> · ":""}${esc(f.nome)} · ${esc(f.matricula)} · volta ${curtoD(f.retorno)}${a.local?" · "+esc(nomeLocal(codigo(a.local)))+(a.periodo?" "+esc(a.periodo):""):""}</div>`}).join("")}</div>`)}
+  if(DOCS){const pr=pendRel(),eu=String(sessao.matricula),ci=pr.filter(r=>r.estado==="ciencia"&&r.autorMat===eu),out=pr.filter(r=>!(r.estado==="ciencia"&&r.autorMat===eu)),pm=pendMan();
+    if(ci.length)av.push(`<button type="button" class="aviso-esc amarelo aviso-bt" data-ir="relatorio"><b>${ci.length===1?"1 relatório aguarda sua ciência":ci.length+" relatórios aguardam sua ciência"}</b> · toque para ver as medidas adotadas</button>`);
+    if(out.length)av.push(`<button type="button" class="aviso-esc azul aviso-bt" data-ir="relatorio"><b>${out.length===1?"1 relatório para você":out.length+" relatórios para você"}</b> · toque para abrir</button>`);
+    if(pm.length)av.push(`<button type="button" class="aviso-esc azul aviso-bt" data-ir="manutencao"><b>${pm.length===1?"1 pedido de manutenção para você":pm.length+" pedidos de manutenção para você"}</b> · toque para abrir</button>`);}
+  B.innerHTML=av.join("");
+  const mb=document.querySelector(".let-man");if(mb)mb.hidden=meuPerfilDoc()==="Agente";
+}
+const meuPerfilDoc=()=>(typeof DOCS!=="undefined"&&DOCS&&DOCS.eu&&DOCS.eu.perfil)||(sessao&&sessao.perfil)||"Agente";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ir]");if(!b)return;tipoAtual=b.dataset.ir;store.set("tipo",tipoAtual);if(tipoAtual==="relatorio"){relAba="comigo";relSel=""}else{manAba="comigo";manSel=""}if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";renderForm();$(tipoAtual==="relatorio"?"#rel":"#man").scrollIntoView({block:"start"})});
+
+/* --- Tela principal --- */
+function renderEsc(){
+  const V=$("#esc-corpo");if(!V)return;
+  if(!ESC){V.innerHTML=`<p class="empty">${escErro?esc(escErro):"Carregando…"}</p>`;return}
+  const abas=[["escala","Escala"],["vol","Voluntários"],["he","Horas extras"]];
+  if(souGestor())abas.push(["pres","Presença"],["ferias","Férias"]);
+  if(!abas.some(a=>a[0]===escAba))escAba="escala";
+  $("#esc-abas").innerHTML=abas.map(([k,n])=>`<button type="button" data-aba="${k}" aria-pressed="${k===escAba}">${n}</button>`).join("");
+  if(!escData){const [s,d]=proxFDS();escData=new Date().getDay()===0?d:s}
+  const f={escala:htmlEscala,vol:htmlVol,he:htmlHE,pres:htmlPres,ferias:htmlFerias}[escAba];
+  V.innerHTML=(escMsg?`<p class="status ok" style="margin:0 0 10px">${esc(escMsg)}</p>`:"")+(escErro?`<p class="notice">${esc(escErro)}</p>`:"")+f();
+  if(escAba==="ferias")atualizarFeriasForm();
+}
+$("#esc-abas").addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(!b)return;escAba=b.dataset.aba;store.set("escAba",escAba);escMsg="";renderEsc()});
+const seletorDia=()=>{const [s,d]=proxFDS();return`<div class="filters" style="align-items:end"><div class="chips" style="grid-column:1/-1">${[s,d,somaD(s,7),somaD(d,7)].map(x=>`<label class="chip"><input type="radio" name="esc-dia" value="${x}"${x===escData?" checked":""}><span>${curtoD(x)}</span></label>`).join("")}</div><label class="f">Outro dia (feriado)<input type="date" id="esc-outro" value="${escData}"></label></div>`};
+document.addEventListener("change",e=>{if(e.target.name==="esc-dia"||e.target.id==="esc-outro"){escData=e.target.value;escMsg="";renderEsc()}});
+
+function htmlEscala(){
+  const iso=escData,dia=diaInfo(iso),rows=escDoDia(iso),fech=fechadosFDS(),abertos=listaCod(dia.abertos),escal=souEscalante();
+  const locs=locaisFDS();
+  const precisa=(c,p)=>ESC.agentes.some(a=>codigo(a.local)===c&&a.periodo===p);
+  let h=`<h3 class="sub" style="margin-top:4px">${esc(diaSemana(iso))} · ${fmtData(iso)}</h3>`+seletorDia();
+  h+=`<p class="hint">Normal: <b>Escala ${esc(dia.normal||"–")}</b> · Hora extra: <b>${dia.he?"Escalas "+esc(dia.he.split(",").join(" e ")):"–"}</b> · ${rows.length} escalados (${rows.filter(r=>r.tipo==="HE").length} em hora extra)</p>`;
+  if(escal)h+=`<details class="esc-dia"><summary>Equipes do dia${dia.anotacoes?" e anotações":""}</summary><div class="grid" style="margin-top:10px">
+    <fieldset><legend>Normal</legend><div class="chips">${["A","B","C"].map(x=>`<label class="chip"><input type="radio" name="dia-normal" value="${x}"${dia.normal===x?" checked":""}><span>${x}</span></label>`).join("")}</div></fieldset>
+    <fieldset><legend>Hora extra</legend><div class="chips">${["A","B","C"].map(x=>`<label class="chip"><input type="checkbox" name="dia-he" value="${x}"${dia.he.split(",").includes(x)?" checked":""}><span>${x}</span></label>`).join("")}</div></fieldset>
+    <label class="f full">Anotações do escalante<textarea id="dia-anot" rows="2">${esc(dia.anotacoes||"")}</textarea></label></div>
+    <div class="actions"><button type="button" class="btn sec" id="dia-salvar">Salvar equipes e anotações</button></div></details>`;
+  else if(dia.anotacoes)h+=`<p class="notice">${esc(dia.anotacoes)}</p>`;
+  h+=`<div class="actions" style="margin:6px 0 12px"><button type="button" class="btn" id="esc-xlsx">Gerar planilha Excel do fim de semana</button></div>`;
+  const vistos=locs.filter(c=>!fech.includes(c)||abertos.includes(c)||rows.some(r=>codigo(r.local)===c));
+  let semEf=0;
+  const cards=vistos.map(c=>{
+    const pers=PER_ORD.filter(p=>p!=="Corujão"||precisa(c,p)||rows.some(r=>codigo(r.local)===c&&r.periodo===p));
+    return`<div class="esc-card"><h4>${esc(nomeLocal(c))}${fech.includes(c)?' <span class="tag-he" style="background:#7A5200">trabalho especial</span>':""}</h4>${pers.map(p=>{
+      const rs=rows.filter(r=>codigo(r.local)===c&&r.periodo===p).sort((a,b)=>((a.tipo==="HE")-(b.tipo==="HE"))||a.nome.localeCompare(b.nome));
+      const vazio=!rs.length&&(precisa(c,p)||abertos.includes(c));if(vazio)semEf++;
+      return`<div class="esc-per${vazio?" vazio":""}"><div class="esc-ph"><span>${p==="Corujão"?"Corujão":p+" período"} <small>${PER_FDS[p].join("–")}</small></span>${escal?`<button type="button" class="lnk" data-editar="${esc(c)}|${p}">${rs.length?"Corrigir":"Escalar"}</button>`:""}</div>${rs.length?rs.map(r=>{
+        const pd=PER_FDS[p],dif=r.entrada!==pd[0]||r.saida!==pd[1];
+        return`<div class="esc-ag">${esc(r.nome)} · ${esc(r.matricula)}${r.tipo==="HE"?' <span class="tag-he">HE</span>':""}${dif?` <b class="dif">${esc(r.entrada)}–${esc(r.saida)}</b>`:""}${r.corrigidoPor?` <small class="muted" title="${esc(r.corrigidoPor+" · "+r.corrigidoEm)}">corrigido</small>`:""}${r.presenca?` <span class="pres p-${esc(r.presenca)}">${esc(r.presenca)}${r.motivo?" · "+esc(r.motivo):""}</span>`:""}</div>`}).join(""):`<div class="esc-ag muted">${vazio?"Sem efetivo":"—"}</div>`}</div>`}).join("")}</div>`}).join("");
+  if(semEf)h+=`<p class="notice"><b>${semEf} ${semEf===1?"período sem agente":"períodos sem agente"}</b> neste dia.</p>`;
+  h+=`<div class="esc-grade">${cards}</div>`;
+  const fechados=fech.filter(c=>!vistos.includes(c));
+  if(fechados.length)h+=`<p class="hint" style="margin-top:12px"><b>Sem efetivo no fim de semana:</b> ${fechados.map(c=>esc(nomeLocal(c))).join(", ")}${escal?` · <button type="button" class="lnk" id="esc-abrir">abrir para trabalho especial</button>`:""}</p>`;
+  return h;
+}
+function htmlVol(){
+  const eu=String(sessao.matricula),a=agPor(eu)||{},[s,d]=proxFDS(),dias=[s,d,somaD(s,7),somaD(d,7)];
+  const meu=ESC.voluntarios.find(v=>v.matricula===eu&&v.data===escData&&!v.retirado);
+  const c=horasNa(eu,escData);
+  let h=`<div class="kpis">${kpi("suas horas extras · "+nomeJanela(escData,modoComparar()),fmtH(c.h))}${kpi("fora do seu horário",c.fora+(c.fora===1?" vez":" vezes"))}</div>`;
+  h+=`<form id="vol-form" class="esc-box"><h3 class="sub" style="margin-top:0">Quero fazer hora extra</h3>
+   <fieldset><legend class="req">Dia</legend><div class="chips">${dias.map(x=>`<label class="chip"><input type="radio" name="esc-dia" value="${x}"${x===escData?" checked":""}><span>${curtoD(x)}</span></label>`).join("")}</div></fieldset>
+   <fieldset style="margin-top:12px"><legend class="req">Períodos em que pode trabalhar</legend><div class="chips">${PER_ORD.map(p=>`<label class="chip"><input type="checkbox" name="vol-per" value="${p}"${meu?(meu.periodos.split(",").includes(p)?" checked":""):(p===a.periodo?" checked":"")}><span>${p==="Corujão"?"Corujão":p} · ${PER_FDS[p].join("–")}${p===a.periodo?" · o seu":""}</span></label>`).join("")}</div></fieldset>
+   <p class="notice" id="vol-aviso" hidden style="margin:10px 0 0"></p>
+   <fieldset style="margin-top:12px"><legend>Aceita trabalhar em outro terminal?</legend><div class="chips">${[["meu","Só no meu"],["perto","Perto do meu"],["qualquer","Qualquer um"]].map(([k,n])=>`<label class="chip"><input type="radio" name="vol-aceita" value="${k}"${(meu?meu.aceita:"perto")===k?" checked":""}><span>${n}</span></label>`).join("")}</div></fieldset>
+   <div class="actions"><button type="submit" class="btn">${meu?"Atualizar":"Colocar meu nome como voluntário"}</button>${meu?'<button type="button" class="btn sec" id="vol-retirar">Tirar meu nome</button>':""}<span class="status" id="vol-status"></span></div>
+   <p class="hint" style="margin:8px 0 0">O app tenta colocar você no seu terminal e no seu horário${a.local?` (${esc(nomeLocal(codigo(a.local)))}${a.periodo?" · "+esc(a.periodo):""})`:""}.</p></form>`;
+  if(souEscalante())h+=htmlVolLista();
+  return h;
+}
+function htmlVolLista(){
+  const iso=escData,dia=diaInfo(iso),vs=ESC.voluntarios.filter(v=>v.data===iso&&!v.retirado);
+  const ord=ordemJusta(vs.map(v=>v.matricula),iso);
+  const heEq=dia.he?dia.he.split(","):[];
+  const naoOf=ESC.agentes.filter(a=>(!heEq.length||heEq.includes(a.escala))&&a.escala&&!vs.some(v=>v.matricula===a.matricula)&&!emFerias(a.matricula,iso)).length;
+  const rec=ESC.escala.filter(r=>r.presenca==="Recusou"&&r.data>=janela(iso,modoComparar())[0]&&r.data<=iso);
+  let h=`<h3 class="sub">Voluntários · ${curtoD(iso)} <span class="muted" style="font-weight:400">(${vs.length})</span></h3><p class="hint">Ordem justa: menos horas extras primeiro (${nomeJanela(iso,modoComparar())}); empate, matrícula mais antiga.</p>`;
+  h+=ord.length?`<div class="q-wrap"><table class="q"><thead><tr><th>#</th><th>Voluntário</th><th>Escala</th><th>Habitual</th><th>Períodos</th><th>Horas</th><th>Desloc.</th></tr></thead><tbody>${ord.map(({m,c},i)=>{const a=agPor(m)||{},v=vs.find(x=>x.matricula===m);const normalDia=dia.normal&&a.escala===dia.normal;
+    return`<tr${normalDia?' class="pend"':""}><td>${i+1}</td><td class="mot"><b>${esc(a.nome||v.nome)}</b> · ${esc(m)}${a.perfil==="Líder"?" · líder":""}${normalDia?"<br><small>equipe normal do dia</small>":""}</td><td>${esc(a.escala||"–")}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td>${esc(v.periodos.split(",").join(", "))}</td><td>${fmtH(c.h)}</td><td>${c.fora}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">Ninguém se ofereceu ainda para este dia.</p>`;
+  h+=`<p class="hint"><b>Não se ofereceram:</b> ${naoOf}${heEq.length?" (das escalas "+esc(heEq.join(" e "))+")":""}${rec.length?` · <b>Recusaram depois de escalados:</b> ${rec.map(r=>esc(r.nome)+" ("+curtoD(r.data)+")").join(", ")} · as horas contam como feitas`:""}</p>`;
+  h+=`<div class="actions"><button type="button" class="btn" id="vol-distribuir"${ord.length?"":" disabled"}>Distribuir automaticamente</button></div><div id="vol-sugestao"></div>`;
+  return h;
+}
+/* Distribuição: no próprio terminal e período; senão terminal próximo; senão outro horário (quem foi menos deslocado) */
+function distribuir(iso){
+  const dia=diaInfo(iso),rows=escDoDia(iso),fech=fechadosFDS(),abertos=listaCod(dia.abertos);
+  const vaga={};const chave=(c,p)=>c+"|"+p;
+  for(const c of locaisFDS()){if(fech.includes(c)&&!abertos.includes(c))continue;for(const p of PER_ORD){const need=Math.min(3,ESC.agentes.filter(a=>codigo(a.local)===c&&a.periodo===p).length);const tem=rows.filter(r=>codigo(r.local)===c&&r.periodo===p).length;if(need-tem>0)vaga[chave(c,p)]=need-tem}}
+  const vs=ESC.voluntarios.filter(v=>v.data===iso&&!v.retirado&&!rows.some(r=>r.matricula===v.matricula)&&!emFerias(v.matricula,iso));
+  const eqNormal=dia.normal;
+  let fila=ordemJusta(vs.map(v=>v.matricula),iso).filter(({m})=>{const a=agPor(m);return!(eqNormal&&a&&a.escala===eqNormal)});
+  const out=[],usado=new Set();
+  const por=(fn,motivo,cls)=>{for(const {m,c} of fila){if(usado.has(m))continue;const a=agPor(m)||{},v=vs.find(x=>x.matricula===m),pers=v.periodos.split(",");const r=fn(a,v,pers,c);if(r){usado.add(m);vaga[chave(r[0],r[1])]--;out.push({m,nome:a.nome||v.nome,local:r[0],periodo:r[1],motivo:typeof motivo==="function"?motivo(a,r,c):motivo,cls})}}};
+  const livre=(c,p)=>vaga[chave(c,p)]>0;
+  por((a,v,pers)=>{const c=codigo(a.local);return a.periodo&&pers.includes(a.periodo)&&livre(c,a.periodo)?[c,a.periodo]:null},"no seu local e horário","ok");
+  por((a,v,pers)=>{if(v.aceita==="meu"||!a.periodo||!pers.includes(a.periodo))return null;const c=codigo(a.local);const alt=Object.keys(vaga).map(k=>k.split("|")).find(([cc,pp])=>pp===a.periodo&&vaga[cc+"|"+pp]>0&&(v.aceita==="qualquer"||perto(c,cc)));return alt||null},(a,r)=>`terminal ${perto(codigo(a.local),r[0])?"próximo":"diferente"} (${codigo(a.local)} → ${r[0]})`,"azul");
+  fila=fila.slice().sort((x,y)=>x.c.fora-y.c.fora||x.c.h-y.c.h||Number(x.m)-Number(y.m));
+  por((a,v,pers)=>{const c=codigo(a.local);for(const p of PER_ORD){if(!pers.includes(p)||p===a.periodo)continue;const alt=Object.keys(vaga).map(k=>k.split("|")).find(([cc,pp])=>pp===p&&vaga[cc+"|"+pp]>0&&(cc===c||(v.aceita!=="meu"&&(v.aceita==="qualquer"||perto(c,cc)))));if(alt)return alt}return null},(a,r,c)=>`horário diferente · ${c.fora+1}º deslocamento no período`,"laranja");
+  const faltam=Object.entries(vaga).filter(([,n])=>n>0).map(([k,n])=>({local:k.split("|")[0],periodo:k.split("|")[1],n}));
+  return{out,faltam,sobra:fila.filter(({m})=>!usado.has(m)).map(({m})=>agPor(m)||{matricula:m})};
+}
+function htmlHE(){
+  const modo=$("#he-modo")?$("#he-modo").value:modoComparar(),ref=$("#he-ref")?$("#he-ref").value:hoje().slice(0,7);
+  const eq=$("#he-eq")?$("#he-eq").value:"",te=$("#he-te")?$("#he-te").value:"",bu=($("#he-busca")?$("#he-busca").value:"").trim().toLowerCase();
+  const [ini,fim]=janela(ref+"-01",modo);
+  const meses=[];for(let i=0;i<13;i++){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);meses.push(isoD(d).slice(0,7))}
+  const lista=ESC.agentes.filter(a=>a.escala&&(!eq||a.escala===eq)&&(!te||codigo(a.local)===te)&&(!bu||a.nome.toLowerCase().includes(bu)||a.matricula.includes(bu))).map(a=>({a,c:contaHE(a.matricula,ini,fim)})).sort((x,y)=>y.c.h-x.c.h||Number(x.a.matricula)-Number(y.a.matricula));
+  const tot=lista.reduce((s,x)=>s+x.c.h,0);
+  const fds=new Set();for(let d=ini;d<=fim&&d<=hoje();d=somaD(d,1)){const w=new Date(d+"T12:00:00").getDay();if(w===0||w===6)fds.add(d)}
+  let h=`<div class="filters"><label class="f">Somar por<select id="he-modo">${[["mes","Mês"],["bimestre","Bimestre"],["semestre","Semestre"]].map(([k,n])=>`<option value="${k}"${k===modo?" selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="f">Referência<select id="he-ref">${meses.map(m=>`<option value="${m}"${m===ref?" selected":""}>${MESES[+m.slice(5)-1]} de ${m.slice(0,4)}</option>`).join("")}</select></label>
+   <label class="f">Escala<select id="he-eq"><option value="">Todas</option>${["A","B","C"].map(x=>`<option${x===eq?" selected":""}>${x}</option>`).join("")}</select></label>
+   <label class="f">Terminal habitual<select id="he-te"><option value="">Todos</option>${locaisFDS().map(c=>`<option value="${esc(c)}"${c===te?" selected":""}>${esc(nomeLocal(c))}</option>`).join("")}</select></label>
+   <label class="f">Buscar<input id="he-busca" value="${esc(bu)}" placeholder="Nome ou matrícula" autocomplete="off"></label></div>
+   <p class="hint">${esc(nomeJanela(ini,modo))} · ${fmtData(ini)} a ${fmtData(fim)}. Contam como feitas: horas trabalhadas, recusas depois de escalado e faltas sem justificativa. Afastado não conta. O contador recomeça a cada 6 meses; o histórico fica guardado.</p>
+   <div class="kpis">${kpi("horas extras",fmtH(tot))}${kpi("média por pessoa",fmtH(lista.length?tot/lista.length:0))}${kpi("deslocamentos de horário",lista.reduce((s,x)=>s+x.c.fora,0))}</div>
+   <div class="actions" style="margin:0 0 10px"><button type="button" class="btn sec" id="he-xlsx">Baixar planilha (Excel)</button></div>
+   <div class="q-wrap"><table class="q"><thead><tr><th>Funcionário</th><th>Escala</th><th>Habitual</th><th>Horas</th><th>Fora do horário</th><th>Outro terminal</th><th>Se ofereceu</th><th>Recusas</th><th>Faltas</th></tr></thead><tbody>${lista.map(({a,c})=>`<tr><td class="mot"><b>${esc(a.nome)}</b> · ${esc(a.matricula)}${a.perfil==="Líder"?" · líder":""}</td><td>${esc(a.escala)}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td><b>${fmtH(c.h)}</b></td><td>${c.fora}</td><td>${c.outro}</td><td>${c.vol} de ${fds.size}</td><td>${c.recusas}</td><td>${c.faltas}</td></tr>`).join("")}</tbody></table></div>`;
+  return h;
+}
+["#he-modo","#he-ref","#he-eq","#he-te"].forEach(s=>document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches(s))renderEscKeep()}));
+document.addEventListener("input",e=>{if(e.target.id==="he-busca"){clearTimeout(renderEscKeep.t);renderEscKeep.t=setTimeout(renderEscKeep,250)}});
+function renderEscKeep(){const f=document.activeElement&&document.activeElement.id,pos=f&&document.activeElement.selectionStart;renderEsc();if(f&&$("#"+f)){const el=$("#"+f);el.focus();try{if(pos!=null)el.setSelectionRange(pos,pos)}catch(x){}}}
+function htmlPres(){
+  const iso=escData,rows=escDoDia(iso),eu=agPor(sessao.matricula)||{},meus=(eu.local||"").match(/T\d\d/g)||[];
+  const so=$("#pres-meus")?$("#pres-meus").checked:(eu.perfil==="Líder"&&meus.length>0);
+  const per=$("#pres-per")?$("#pres-per").value:(eu.perfil==="Líder"&&eu.periodo?eu.periodo:"");
+  const ls=rows.filter(r=>(!per||r.periodo===per)&&(!so||meus.includes(codigo(r.local).slice(0,3))||codigo(r.local)==="LEO")).sort((a,b)=>codigo(a.local).localeCompare(codigo(b.local))||PER_ORD.indexOf(a.periodo)-PER_ORD.indexOf(b.periodo));
+  const prazo=somaD(iso,new Date(iso+"T12:00:00").getDay()===0?0:7-new Date(iso+"T12:00:00").getDay());
+  const fechado=hoje()>prazo&&ESC.eu.perfil!=="Coordenador";
+  const n=k=>ls.filter(r=>r.presenca===k).length;
+  let h=seletorDia()+`<div class="filters"><label class="f">Período<select id="pres-per"><option value="">Todos</option>${PER_ORD.map(p=>`<option${p===per?" selected":""}>${p}</option>`).join("")}</select></label>${meus.length?`<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pres-meus" style="width:22px;min-height:22px"${so?" checked":""}> Só meus terminais (${meus.join(", ")})</label>`:""}</div>`;
+  h+=`<div class="kpis">${kpi("vieram",n("Veio"))}${kpi("faltaram",n("Faltou"))}${kpi("afastados",n("Afastado"))}${kpi("recusaram",n("Recusou"))}${kpi("a marcar",n(""))}</div>`;
+  h+=fechado?`<p class="notice">O prazo para marcar a presença deste dia acabou (fim do domingo ${fmtData(prazo)}). Só o coordenador corrige.</p>`:`<p class="hint">Pode marcar até o fim do domingo (${fmtData(prazo)}). Para a divisão justa, hora extra conta como feita para quem veio, recusou depois de escalado ou faltou sem justificativa. Afastado não conta.</p>`;
+  if(!ls.length)return h+`<p class="empty">Ninguém escalado${per?" neste período":""}${so?" nos seus terminais":""}.</p>`;
+  h+=`<form id="pres-form">${ls.map(r=>`<fieldset class="pres-l" data-id="${esc(r.id)}"><legend><b>${esc(r.nome)}</b> · ${esc(r.matricula)} · ${esc(codigo(r.local))} · ${esc(r.periodo)} ${esc(r.entrada)}–${esc(r.saida)}${r.tipo==="HE"?' <span class="tag-he">HE</span>':""}</legend>
+    <div class="chips">${["Veio","Faltou","Afastado","Recusou"].map(k=>`<label class="chip"><input type="radio" name="p-${esc(r.id)}" value="${k}"${r.presenca===k?" checked":""}${fechado?" disabled":""}><span>${k}</span></label>`).join("")}</div>
+    <div class="grid pres-x" style="margin-top:8px">
+     <label class="f" data-q="Veio">Chegou às (se atrasou)<input type="time" name="ch" value="${esc(r.chegada||"")}"${fechado?" disabled":""}></label>
+     <label class="f" data-q="Afastado">Motivo<select name="mo"${fechado?" disabled":""}>${["","Atestado médico","Licença","Convocado para outro serviço","Outro motivo"].map(m=>`<option${m===r.motivo?" selected":""}>${m}</option>`).join("")}</select></label>
+     <label class="f" data-q="Faltou Recusou Afastado">Observação<input name="ob" value="${esc(r.obs||"")}" autocomplete="off"${fechado?" disabled":""}></label></div></fieldset>`).join("")}
+    ${fechado?"":`<div class="actions"><button type="submit" class="btn">Salvar presença</button><span class="status" id="pres-status"></span></div>`}</form>`;
+  return h;
+}
+function atualizarPres(){document.querySelectorAll("#pres-form .pres-l").forEach(fs=>{const v=(fs.querySelector("input[type=radio]:checked")||{}).value||"";fs.querySelectorAll("[data-q]").forEach(l=>l.hidden=!v||!l.dataset.q.split(" ").includes(v))})}
+function htmlFerias(){
+  const ref=$("#fe-mes")?$("#fe-mes").value:hoje().slice(0,7);
+  const meses=[];for(let i=-2;i<14;i++){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);meses.push(isoD(d).slice(0,7))}
+  const [ini,fim]=janela(ref+"-01","mes");
+  const doMes=ESC.ferias.filter(f=>!(f.ultimo<ini||f.saida>fim)).sort((a,b)=>a.saida.localeCompare(b.saida));
+  let h=`<form id="fe-form" class="esc-box"><h3 class="sub" style="margin-top:0">Lançar férias</h3><input type="hidden" id="fe-id">
+   <div class="grid"><label class="f"><span class="req">Nome do agente</span><input id="fe-nome" list="fe-lista" autocomplete="off" placeholder="Digite o nome de guerra"></label>
+   <label class="f">Matrícula<input id="fe-mat" readonly></label>
+   <label class="f"><span class="req">Mês</span><select id="fe-mesl">${meses.map(m=>`<option value="${m}"${m===ref?" selected":""}>${MESES[+m.slice(5)-1]} de ${m.slice(0,4)}</option>`).join("")}</select></label>
+   <fieldset><legend class="req">Dias</legend><div class="chips">${[5,10,15,20,30].map(n=>`<label class="chip"><input type="radio" name="fe-dias" value="${n}"><span>${n}</span></label>`).join("")}</div></fieldset>
+   <label class="f"><span class="req">Data de saída</span><input type="date" id="fe-saida"></label></div>
+   <datalist id="fe-lista">${ESC.agentes.map(a=>`<option value="${esc(a.nome)} · ${esc(a.matricula)}">`).join("")}</datalist>
+   <div id="fe-calc" style="margin-top:12px"></div>
+   <div class="actions"><button type="submit" class="btn" id="fe-salvar">Lançar férias</button><button type="button" class="btn sec" id="fe-limpar">Limpar</button><span class="status" id="fe-status"></span></div></form>`;
+  h+=`<h3 class="sub">Férias do mês</h3><div class="filters"><label class="f">Mês<select id="fe-mes">${meses.map(m=>`<option value="${m}"${m===ref?" selected":""}>${MESES[+m.slice(5)-1]} de ${m.slice(0,4)}</option>`).join("")}</select></label></div>
+   <div class="kpis">${kpi("de férias no mês",doMes.length)}${kpi("fora hoje",ESC.ferias.filter(f=>hoje()>=f.saida&&hoje()<=f.ultimo).length)}</div>`;
+  h+=doMes.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Saída</th><th>Dias</th><th>Retorno</th><th></th></tr></thead><tbody>${doMes.map(f=>`<tr><td class="mot"><b>${esc(f.nome)}</b> · ${esc(f.matricula)}<br><small class="muted">lançado por ${esc(f.por)}</small></td><td>${curtoD(f.saida)}</td><td>${f.dias}</td><td>${curtoD(f.retorno)}</td><td style="white-space:nowrap"><button type="button" class="lnk" data-fe-ed="${esc(f.id)}">Corrigir</button> <button type="button" class="lnk-del" data-fe-del="${esc(f.id)}">Excluir</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">Ninguém de férias neste mês.</p>`;
+  return h;
+}
+function atualizarFeriasForm(){
+  const F=$("#fe-form");if(!F)return;const C=$("#fe-calc");
+  const v=$("#fe-nome").value,m=(/·\s*(\d+)\s*$/.exec(v)||[])[1]||"";$("#fe-mat").value=m;
+  const mes=$("#fe-mesl").value,[i,f]=janela(mes+"-01","mes");const s=$("#fe-saida");s.min=i;s.max=f;
+  const dias=+((F.querySelector('input[name="fe-dias"]:checked')||{}).value||0),sa=s.value;
+  if(!m||!dias||!sa){C.innerHTML="";return}
+  const ult=somaD(sa,dias-1),ret=somaD(sa,dias),ano=sa.slice(0,4),id=$("#fe-id").value;
+  const ja=ESC.ferias.filter(x=>x.matricula===m&&x.saida.slice(0,4)===ano&&x.id!==id),tot=ja.reduce((s2,x)=>s2+x.dias,0)+dias;
+  const juntos=ESC.ferias.filter(x=>x.matricula!==m&&!(x.ultimo<sa||x.saida>ult));
+  C.innerHTML=`<div class="aviso-esc verde"><b>Retorno: ${fmtData(ret)} · ${diaSemana(ret).toLowerCase()}</b><br>Último dia de férias: ${fmtData(ult)} · ${dias} dias corridos contando o dia da saída.</div>
+   ${ja.length?`<p class="hint" style="margin:8px 0 0">Já lançadas em ${ano}: ${ja.map(x=>fmtData(x.saida).slice(0,5)+" a "+fmtData(x.ultimo).slice(0,5)+" ("+x.dias+" dias)").join("; ")} · com este, ${ja.length+1} ${ja.length?"períodos":"período"} e ${tot} de 30 dias.</p>`:""}
+   ${tot>30?`<p class="notice" style="margin:8px 0 0">Passa de 30 dias no ano (${tot} dias).</p>`:""}${ja.length>=3?`<p class="notice" style="margin:8px 0 0">Este seria o ${ja.length+1}º período no ano (o normal são até 3).</p>`:""}
+   ${juntos.length?`<p class="notice" style="margin:8px 0 0">No mesmo período, ${juntos.length===1?"também está":"também estão"} de férias: ${juntos.slice(0,6).map(x=>esc(x.nome)+" ("+esc(x.matricula)+")").join(", ")}${juntos.length>6?" e outros":""}.</p>`:""}`;
+}
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#fe-form"))atualizarFeriasForm()});
+document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#fe-form"))atualizarFeriasForm();if(e.target.id==="fe-mes"||e.target.id==="pres-per"||e.target.id==="pres-meus")renderEsc();if(e.target.closest&&e.target.closest("#pres-form"))atualizarPres();
+  if(e.target.name==="vol-per"){const a=agPor(sessao.matricula)||{},fora=[...document.querySelectorAll('input[name="vol-per"]:checked')].map(x=>x.value).filter(p=>a.periodo&&p!==a.periodo),av=$("#vol-aviso");if(av){av.hidden=!fora.length;av.innerHTML=fora.length?`<b>Você marcou ${fora.join(" e ")}, que não é o seu horário.</b> Horário diferente do habitual depende da necessidade do posto e da avaliação da liderança. Você pode ficar fora da escala por falta de posto.`:""}}});
+const escSt=(id,txt,ok)=>{const s=$(id);if(s){s.className="status "+(ok?"ok":"err");s.textContent=txt}};
+$("#esc-corpo").addEventListener("submit",async e=>{
+  e.preventDefault();const F=e.target;
+  if(F.id==="vol-form"){const pers=[...F.querySelectorAll('input[name="vol-per"]:checked')].map(x=>x.value);if(!pers.length)return escSt("#vol-status","Marque pelo menos um período.");
+    escSt("#vol-status","Enviando…",true);try{await api("voluntario",{tk:sessao.token,data:escData,periodos:pers,aceita:(F.querySelector('input[name="vol-aceita"]:checked')||{}).value});escMsg="Seu nome está na lista de voluntários de "+curtoD(escData)+".";await carregarEsc(true)}catch(x){escSt("#vol-status",msgErro(x))}}
+  if(F.id==="fe-form"){const m=$("#fe-mat").value,d=+((F.querySelector('input[name="fe-dias"]:checked')||{}).value||0),s=$("#fe-saida").value;
+    if(!m)return escSt("#fe-status","Escolha o agente da lista.");if(!d)return escSt("#fe-status","Escolha os dias.");if(!s)return escSt("#fe-status","Escolha a data de saída.");
+    escSt("#fe-status","Salvando…",true);try{const r=await api("feriasSalvar",{tk:sessao.token,ferias:{id:$("#fe-id").value,matricula:m,dias:d,saida:s}});escMsg=`Férias lançadas: ${r.ferias.nome} sai ${fmtData(r.ferias.saida)} e volta ${fmtData(r.ferias.retorno)}.`;await carregarEsc(true)}catch(x){escSt("#fe-status",msgErro(x))}}
+  if(F.id==="pres-form"){const itens=[...F.querySelectorAll(".pres-l")].map(fs=>({id:fs.dataset.id,presenca:(fs.querySelector("input[type=radio]:checked")||{}).value||"",chegada:fs.querySelector('[name="ch"]').value,motivo:fs.querySelector('[name="mo"]').value,obs:fs.querySelector('[name="ob"]').value}));
+    const sem=itens.find(i=>i.presenca==="Afastado"&&!i.motivo);if(sem)return escSt("#pres-status","Escolha o motivo de quem está afastado.");
+    escSt("#pres-status","Salvando…",true);try{await api("escalaPresenca",{tk:sessao.token,itens});escMsg="Presença salva.";await carregarEsc(true)}catch(x){escSt("#pres-status",msgErro(x))}}
+});
+$("#esc-corpo").addEventListener("click",async e=>{
+  const t=e.target;
+  if(t.id==="vol-retirar"){try{await api("voluntario",{tk:sessao.token,data:escData,retirar:true,periodos:[]});escMsg="Seu nome saiu da lista.";await carregarEsc(true)}catch(x){escSt("#vol-status",msgErro(x))}}
+  if(t.id==="dia-salvar"){const n=(document.querySelector('input[name="dia-normal"]:checked')||{}).value||"",he=[...document.querySelectorAll('input[name="dia-he"]:checked')].map(x=>x.value).join(",");
+    try{const d=diaInfo(escData);await api("escalaDia",{tk:sessao.token,data:escData,normal:n,he,abertos:d.abertos,anotacoes:$("#dia-anot").value});escMsg="Equipes do dia salvas.";await carregarEsc(true)}catch(x){alert(msgErro(x))}}
+  if(t.id==="esc-abrir"){const fech=fechadosFDS(),d=diaInfo(escData),ab=listaCod(d.abertos);const c=prompt("Qual terminal abrir neste dia para trabalho especial? Digite o código: "+fech.filter(x=>!ab.includes(x)).join(", "));if(!c)return;const cc=codigo(c);if(!fech.includes(cc))return alert("Esse terminal não está na lista de fechados no fim de semana.");
+    try{await api("escalaDia",{tk:sessao.token,data:escData,normal:d.normal,he:d.he,abertos:[...ab,cc].join(","),anotacoes:d.anotacoes||""});escMsg=nomeLocal(cc)+" aberto neste dia.";await carregarEsc(true)}catch(x){alert(msgErro(x))}}
+  const ed=t.closest("[data-editar]");if(ed){const [c,p]=ed.dataset.editar.split("|");abrirEditorEsc(c,p)}
+  if(t.id==="esc-xlsx")planilhaFDS();
+  if(t.id==="he-xlsx")planilhaHE();
+  if(t.id==="vol-distribuir")mostrarSugestao();
+  if(t.id==="sug-salvar")salvarSugestao();
+  if(t.id==="fe-limpar"){$("#fe-id").value="";$("#fe-nome").value="";$("#fe-saida").value="";document.querySelectorAll('input[name="fe-dias"]').forEach(x=>x.checked=false);$("#fe-salvar").textContent="Lançar férias";atualizarFeriasForm()}
+  const fe=t.closest("[data-fe-ed]");if(fe){const f=ESC.ferias.find(x=>x.id===fe.dataset.feEd);if(!f)return;$("#fe-id").value=f.id;$("#fe-nome").value=f.nome+" · "+f.matricula;$("#fe-mesl").value=f.saida.slice(0,7);$("#fe-saida").value=f.saida;const r=document.querySelector(`input[name="fe-dias"][value="${f.dias}"]`);if(r)r.checked=true;$("#fe-salvar").textContent="Salvar correção";atualizarFeriasForm();$("#fe-form").scrollIntoView({block:"start"})}
+  const fd=t.closest("[data-fe-del]");if(fd){const f=ESC.ferias.find(x=>x.id===fd.dataset.feDel);if(!f||!confirm(`Excluir as férias de ${f.nome} (${fmtData(f.saida)} a ${fmtData(f.ultimo)})?`))return;try{await api("feriasExcluir",{tk:sessao.token,id:f.id});escMsg="Férias excluídas.";await carregarEsc(true)}catch(x){alert(msgErro(x))}}
+});
+let sugestao=null;
+function mostrarSugestao(){
+  sugestao=distribuir(escData);const S=$("#vol-sugestao");
+  const {out,faltam,sobra}=sugestao;
+  S.innerHTML=`<div class="esc-box" style="margin-top:12px"><h3 class="sub" style="margin-top:0">Sugestão do app · confira antes de salvar</h3>${out.length?out.map((o,i)=>`<label class="sug ${o.cls}"><input type="checkbox" data-sug="${i}" checked> <span><b>${esc(nomeLocal(o.local))} · ${esc(o.periodo)}</b> ${PER_FDS[o.periodo].join("–")}<br>${esc(o.nome)} (${esc(o.m)}) · <i>${esc(o.motivo)}</i></span></label>`).join(""):'<p class="hint">Nenhum voluntário cabe nas vagas abertas.</p>'}
+   ${faltam.length?`<p class="notice" style="margin-top:10px"><b>Continuam sem agente:</b> ${faltam.map(f=>esc(codigo(f.local))+" "+esc(f.periodo)+(f.n>1?" ("+f.n+")":"")).join(", ")}</p>`:""}
+   ${sobra.length?`<p class="hint">Sem vaga para: ${sobra.map(a=>esc(a.nome||a.matricula)).join(", ")}</p>`:""}
+   ${out.length?'<div class="actions"><button type="button" class="btn" id="sug-salvar">Salvar na escala</button><span class="status" id="sug-status"></span></div>':""}</div>`;
+}
+async function salvarSugestao(){
+  if(!sugestao)return;const marc=[...document.querySelectorAll("[data-sug]:checked")].map(x=>sugestao.out[+x.dataset.sug]);if(!marc.length)return escSt("#sug-status","Marque pelo menos um.");
+  const grupos={};for(const o of marc)(grupos[o.local+"|"+o.periodo]=grupos[o.local+"|"+o.periodo]||[]).push(o);
+  escSt("#sug-status","Salvando…",true);
+  try{for(const [k,os] of Object.entries(grupos)){const [c,p]=k.split("|");await api("escalaSalvar",{tk:sessao.token,data:escData,periodo:p,local:c,itens:os.map(o=>({matricula:o.m,tipo:"HE"}))})}
+    escMsg=`${marc.length} ${marc.length===1?"voluntário escalado":"voluntários escalados"} em hora extra.`;sugestao=null;escAba="escala";await carregarEsc(true)}
+  catch(x){escSt("#sug-status",msgErro(x));await carregarEsc(true)}
+}
+/* --- Editor de um período (montar e corrigir) --- */
+let editor=null;
+function abrirEditorEsc(c,p){
+  const rs=escDoDia(escData).filter(r=>codigo(r.local)===c&&r.periodo===p);
+  editor={c,p,ids:rs.map(r=>r.id)};
+  const linha=(r,i)=>`<fieldset class="ed-l" data-id="${r?esc(r.id):""}"><legend>Agente ${String(i+1).padStart(2,"0")} <span class="opc">(opcional)</span></legend><div class="grid">
+   <label class="f">Nome<input name="ag" list="ed-lista" value="${r?esc(r.nome+" · "+r.matricula):""}" autocomplete="off" placeholder="Digite o nome de guerra"></label>
+   <fieldset><legend>Tipo</legend><div class="chips"><label class="chip"><input type="radio" name="tp${i}" value="Normal"${!r||r.tipo!=="HE"?" checked":""}><span>Normal</span></label><label class="chip"><input type="radio" name="tp${i}" value="HE"${r&&r.tipo==="HE"?" checked":""}><span>Hora extra</span></label></div></fieldset>
+   <label class="f">Posto<select name="lo">${locaisFDS().map(x=>`<option value="${esc(x)}"${x===(r?codigo(r.local):c)?" selected":""}>${esc(nomeLocal(x))}</option>`).join("")}</select></label>
+   <label class="f">Entrada<input type="time" name="en" value="${r?esc(r.entrada):PER_FDS[p][0]}"></label><label class="f">Saída<input type="time" name="sa" value="${r?esc(r.saida):PER_FDS[p][1]}"></label>
+   ${r?'<label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="rm" style="width:22px;min-height:22px"> Excluir da escala</label>':""}</div><p class="ed-info hint" style="margin:6px 0 0"></p></fieldset>`;
+  const n=Math.max(3,rs.length+1);
+  $("#ed-titulo").textContent=`${nomeLocal(c)} · ${p==="Corujão"?"Corujão":p+" período"} · ${curtoD(escData)}`;
+  $("#ed-campos").innerHTML=`<p class="hint">Horário padrão ${PER_FDS[p].join("–")}. Para cada agente, escolha Normal ou Hora extra e mude o horário se precisar. Nenhum campo é obrigatório.</p><datalist id="ed-lista">${ESC.agentes.map(a=>`<option value="${esc(a.nome)} · ${esc(a.matricula)}">`).join("")}</datalist>`+Array.from({length:n},(_,i)=>linha(rs[i],i)).join("");
+  $("#ed-status").textContent="";$("#dlg-esc").showModal();edInfo();
+}
+function edInfo(){
+  document.querySelectorAll("#ed-campos .ed-l").forEach(fs=>{const v=fs.querySelector('[name="ag"]').value,m=(/·\s*(\d+)\s*$/.exec(v)||[])[1],P=fs.querySelector(".ed-info");if(!m){P.textContent="";return}
+    const a=agPor(m),tp=(fs.querySelector("input[type=radio]:checked")||{}).value,fer=emFerias(m,escData);
+    if(fer){P.innerHTML=`<b style="color:var(--err)">De férias de ${fmtData(fer.saida)} a ${fmtData(fer.ultimo)}.</b>`;return}
+    if(!a){P.textContent="";return}const c=horasNa(m,escData);
+    let t=`Escala ${esc(a.escala||"–")} · habitual ${esc(a.local?codigo(a.local):"–")} ${esc(a.periodo||"")} · ${fmtH(c.h)} de hora extra em ${esc(nomeJanela(escData,modoComparar()))} · ${c.fora} ${c.fora===1?"deslocamento":"deslocamentos"}`;
+    if(tp==="HE"){const vs=ESC.voluntarios.filter(v=>v.data===escData&&!v.retirado&&v.matricula!==m&&(agPor(v.matricula)||{}).escala===a.escala&&!escDoDia(escData).some(r=>r.matricula===v.matricula));
+      const melhor=ordemJusta(vs.map(v=>v.matricula),escData).find(x=>x.c.h<c.h||(x.c.h===c.h&&Number(x.m)<Number(m)));
+      if(melhor){const b=agPor(melhor.m)||{};t+=`<br><span class="aviso-esc amarelo" style="display:block;margin-top:6px"><b>Atenção (não é proibido):</b> na mesma escala (${esc(a.escala)}), <b>${esc(b.nome)} (${esc(melhor.m)})</b> tem ${fmtH(melhor.c.h)} e é voluntário para este dia.${melhor.c.h===c.h?" Mesmas horas: a matrícula dele é mais antiga.":""}</span>`;fs.dataset.melhor=b.nome+" "+melhor.m+" com "+fmtH(melhor.c.h)}else delete fs.dataset.melhor}
+    else delete fs.dataset.melhor;
+    if(a.periodo&&a.periodo!==editor.p)t+=`<br><small>Fora do horário habitual (${esc(a.periodo)}).</small>`;
+    P.innerHTML=t});
+}
+$("#ed-campos").addEventListener("input",edInfo);$("#ed-campos").addEventListener("change",edInfo);
+$("#ed-cancelar").addEventListener("click",()=>$("#dlg-esc").close());
+$("#ed-form").addEventListener("submit",async e=>{
+  e.preventDefault();const itens=[],remover=[],st=$("#ed-status");st.className="status";
+  for(const fs of document.querySelectorAll("#ed-campos .ed-l")){const id=fs.dataset.id,v=fs.querySelector('[name="ag"]').value.trim(),m=(/·\s*(\d+)\s*$/.exec(v)||[])[1];
+    if(id&&(fs.querySelector('[name="rm"]')||{}).checked){remover.push(id);continue}
+    if(!v){if(id)remover.push(id);continue}
+    if(!m){st.textContent=`Escolha "${v}" na lista de nomes.`;st.classList.add("err");return}
+    const it={id,matricula:m,tipo:(fs.querySelector("input[type=radio]:checked")||{}).value,entrada:fs.querySelector('[name="en"]').value,saida:fs.querySelector('[name="sa"]').value,local:fs.querySelector('[name="lo"]').value};
+    if(fs.dataset.melhor&&it.tipo==="HE"&&!id){if(!confirm(`${agPor(m).nome} tem mais horas extras que ${fs.dataset.melhor}. Manter ${agPor(m).nome} mesmo assim? (fica registrado)`))return;it.manter="sugerido: "+fs.dataset.melhor}
+    itens.push(it)}
+  st.textContent="Salvando…";
+  try{await api("escalaSalvar",{tk:sessao.token,data:escData,periodo:editor.p,local:editor.c,itens,remover});$("#dlg-esc").close();escMsg="Escala salva.";await carregarEsc(true)}
+  catch(x){st.textContent=msgErro(x);st.classList.add("err")}
+});
+
+/* --- Planilhas --- */
+function planilhaFDS(){
+  const w=new Date(escData+"T12:00:00").getDay(),sab=w===6?escData:(w===0?somaD(escData,-1):escData),dom=w===6?somaD(sab,1):(w===0?escData:null);
+  const dias=[sab,dom].filter(Boolean),fech=fechadosFDS();
+  const titulo=d=>{const di=diaInfo(d);return[`${diaSemana(d).toUpperCase()} · ${fmtData(d)}`,`NORMAL · ESCALA ${di.normal||"–"}`,`HORA EXTRA · ${di.he?"ESCALAS "+di.he.split(",").join(" e "):"–"}`]};
+  const L=[],M=[];const N=6*dias.length;
+  L.push([{v:"ESCALA DE FINAL DE SEMANA",s:"titulo"},...Array(N-1).fill("")]);M.push(`A1:${String.fromCharCode(64+N)}1`);
+  const r2=[],r3=[];dias.forEach((d,i)=>{const t=titulo(d),c0=i*6;r2.push({v:t[0],s:"dia"},"","","","","");r3.push({v:t[1],s:"grupo"},"","",{v:t[2],s:"grupoHE"},"","");
+    M.push(`${String.fromCharCode(65+c0)}2:${String.fromCharCode(70+c0)}2`,`${String.fromCharCode(65+c0)}3:${String.fromCharCode(67+c0)}3`,`${String.fromCharCode(68+c0)}3:${String.fromCharCode(70+c0)}3`)});
+  L.push(r2,r3);
+  for(const p of PER_ORD){
+    const temP=dias.some(d=>escDoDia(d).some(r=>r.periodo===p));if(p==="Corujão"&&!temP)continue;
+    L.push([{v:(p==="Corujão"?"CORUJÃO":p+" PERÍODO")+" · "+PER_FDS[p].join(" às "),s:"faixa"},...Array(N-1).fill("")]);M.push(`A${L.length}:${String.fromCharCode(64+N)}${L.length}`);
+    L.push(dias.flatMap(()=>["Nome","Matr.","Local","Nome","Matr.","Local"].map(v=>({v,s:"cab"}))));
+    const locs=locaisFDS().filter(c=>dias.some(d=>{const ab=listaCod(diaInfo(d).abertos);return!fech.includes(c)||ab.includes(c)||escDoDia(d).some(r=>codigo(r.local)===c)}));
+    for(const c of locs){
+      const leo=c==="LEO";
+      const cols=dias.map(d=>{const rs=escDoDia(d).filter(r=>codigo(r.local)===c&&r.periodo===p);return[rs.filter(r=>r.tipo!=="HE"),rs.filter(r=>r.tipo==="HE")]});
+      const precisa=ESC.agentes.some(a=>codigo(a.local)===c&&a.periodo===p);
+      const n=Math.max(1,...cols.flat().map(x=>x.length));
+      if(!precisa&&cols.flat().every(x=>!x.length))continue;
+      for(let i=0;i<n;i++){const ln=[];
+        cols.forEach(([nm,he],di)=>{
+          const cel=(r,isHE)=>{if(!r)return["","",""];const pd=PER_FDS[p],dif=r.entrada!==pd[0]||r.saida!==pd[1];const s=leo?(isHE?"leoHE":"leo"):(isHE?"he":"normal");return[{v:r.nome.toUpperCase()+(dif?` (${r.entrada} x ${r.saida})`:""),s:dif&&!isHE?"esp":s},{v:Number(r.matricula)||r.matricula,s:leo?s:(isHE?"he":"num")},{v:c,s}]};
+          const vazio=i===0&&!nm.length&&!he.length&&precisa;
+          ln.push(...(vazio?[{v:"SEM EFETIVO",s:"sem"},{v:"",s:"sem"},{v:c,s:"sem"}]:cel(nm[i],false)),...cel(he[i],true))});
+        L.push(ln)}
+    }
+  }
+  const abas=[{nome:"Fim de semana",larguras:Array.from({length:N},(_,i)=>[22,8,10][i%3]),linhas:L,mesclar:M}];
+  const porAg=[[{v:"Agente",s:"cab"},{v:"Matr.",s:"cab"},{v:"Dia",s:"cab"},{v:"Local",s:"cab"},{v:"Horário",s:"cab"},{v:"Tipo",s:"cab"}]];
+  dias.flatMap(d=>escDoDia(d)).sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")||a.data.localeCompare(b.data)).forEach(r=>porAg.push([r.nome,{v:Number(r.matricula)||r.matricula,s:"num"},curtoD(r.data),nomeLocal(codigo(r.local)),r.entrada+" às "+r.saida,{v:r.tipo==="HE"?"Hora extra":"Normal",s:r.tipo==="HE"?"he":"normal"}]));
+  abas.push({nome:"Por agente",larguras:[24,9,12,28,14,12],linhas:porAg});
+  abas.push(abaHE(...janela(sab,modoComparar()),nomeJanela(sab,modoComparar())));
+  baixarBlob(xlsxBlob(abas),`escala-fim-de-semana-${dias.map(d=>fmtData(d).slice(0,5).replace("/","-")).join("-e-")}.xlsx`);
+}
+function abaHE(ini,fim,nome){
+  const L=[[{v:"HORAS EXTRAS · "+nome.toUpperCase(),s:"titulo"},"","","","","","","",""],[{v:"Funcionário",s:"cab"},{v:"Matr.",s:"cab"},{v:"Escala",s:"cab"},{v:"Horas",s:"cab"},{v:"Fora do horário",s:"cab"},{v:"Outro terminal",s:"cab"},{v:"Se ofereceu (dias)",s:"cab"},{v:"Recusas",s:"cab"},{v:"Faltas",s:"cab"}]];
+  ESC.agentes.filter(a=>a.escala).map(a=>({a,c:contaHE(a.matricula,ini,fim)})).sort((x,y)=>y.c.h-x.c.h||Number(x.a.matricula)-Number(y.a.matricula)).forEach(({a,c})=>L.push([a.nome,{v:Number(a.matricula)||a.matricula,s:"num"},a.escala,{v:Math.round(c.h*10)/10,s:"num"},{v:c.fora,s:"num"},{v:c.outro,s:"num"},{v:c.vol,s:"num"},{v:c.recusas,s:"num"},{v:c.faltas,s:"num"}]));
+  return{nome:"Horas extras",larguras:[24,9,8,9,14,14,16,9,8],linhas:L,mesclar:["A1:I1"]};
+}
+function planilhaHE(){const modo=$("#he-modo").value,ref=$("#he-ref").value+"-01",[i,f]=janela(ref,modo);baixarBlob(xlsxBlob([abaHE(i,f,nomeJanela(ref,modo))]),`horas-extras-${ref.slice(0,7)}-${modo}.xlsx`)}
+
+/* ---------- Relatório de ocorrência e pedido de manutenção ---------- */
+let DOCS=null,docsAt=0,docsCarr=false,docsErro="",relAba="novo",manAba="pedidos",relSel="",manSel="",docMsg="";
+banco.get("docs").then(v=>{if(v&&!DOCS){DOCS=v;renderAvisosEsc()}});
+const meuPerfil=()=>(DOCS&&DOCS.eu&&DOCS.eu.perfil)||(sessao&&sessao.perfil)||"Agente";
+const ehAdmCoord=()=>["Administrativo","Coordenador"].includes(meuPerfil());
+async function carregarDocs(forcar){
+  if(docsCarr||!sessao||!sessao.token||!API_OK)return;
+  if(!forcar&&DOCS&&Date.now()-docsAt<60000)return;
+  if(!navigator.onLine)return;
+  docsCarr=true;const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API_URL+"?acao=docs&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();
+    if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});DOCS=d;docsAt=Date.now();docsErro="";await banco.set("docs",d)}
+  catch(e){docsErro=tokenRecusado(e)?"Confirme sua senha no aviso do topo.":msgErro(e)}
+  finally{clearTimeout(t);docsCarr=false}
+  renderAvisosEsc();if(tipoAtual==="relatorio")renderRel();if(tipoAtual==="manutencao")renderMan();
+}
+const pendRel=()=>DOCS?DOCS.relatorios.filter(r=>r.podeAgir&&r.estado!=="finalizado"):[];
+const pendMan=()=>{if(!DOCS)return[];const p=meuPerfil(),eu=String(sessao.matricula);return DOCS.pedidos.filter(r=>(["Administrativo","Coordenador"].includes(p)&&r.estado==="adm")||(["Líder","Coordenador"].includes(p)&&(r.estado==="conferir"||(r.estado==="devolvido"&&r.liderMat===eu))))};
+function caminhoHTML(c){return`<ol class="cam">${(c||[]).map(p=>`<li><b>${esc(p.o)}</b><br><small>${esc(p.quem)} · ${esc(p.q)}</small>${p.t?`<div class="cam-t">“${esc(p.t)}”</div>`:""}</li>`).join("")}</ol>`}
+const docTabs=(id,abas,atual)=>`<div class="esc-abas" role="group">${abas.map(([k,n])=>`<button type="button" data-${id}="${k}" aria-pressed="${k===atual}">${n}</button>`).join("")}</div>`;
+
+/* ===== Relatório ===== */
+function renderRel(){
+  const C=$("#rel-corpo");if(!C)return;
+  if(!DOCS){C.innerHTML=`<p class="empty">${docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
+  const p=meuPerfil(),abas=[["novo","Novo relatório"],["meus","Meus relatórios"]];
+  if(p!=="Agente"){const n=pendRel().length;abas.push(["comigo",`Para mim (${n})`],["todos","Todos"])}
+  if(ehAdmCoord())abas.push(["acomp","Acompanhamento"]);
+  if(!abas.some(a=>a[0]===relAba))relAba="novo";
+  let h=docTabs("rela",abas,relSel?"":relAba)+(docMsg?`<p class="status ok" style="margin:0 0 10px">${esc(docMsg)}</p>`:"")+(docsErro?`<p class="notice">${esc(docsErro)}</p>`:"");
+  if(relSel){const r=DOCS.relatorios.find(x=>x.id===relSel);if(r){C.innerHTML=h+relDetalhe(r);atualizarRelForm();return}relSel=""}
+  if(relAba==="novo")h+=relNovoHTML();
+  else if(relAba==="acomp")h+=relAcomp();
+  else{const eu=String(sessao.matricula);let ls=DOCS.relatorios;
+    if(relAba==="meus")ls=ls.filter(r=>r.autorMat===eu);if(relAba==="comigo")ls=pendRel();
+    ls=ls.slice().sort((a,b)=>relAba==="comigo"?(+a.atualizadoTs)-(+b.atualizadoTs):(+b.ts)-(+a.ts));
+    h+=relAba==="meus"?`<p class="hint">Você vê todas as etapas dos relatórios que escreveu.</p>`:relAba==="todos"?`<p class="hint">${p==="Coordenador"?"Todos os relatórios, inclusive sigilosos.":"Todos os relatórios, menos os sigilosos enviados a outra pessoa."}</p>`:"";
+    h+=ls.length?ls.map(r=>`<button type="button" class="vcard" data-rel="${esc(r.id)}"><span class="vtop"><b>${esc(r.numero)}</b><span class="vmeta">${fmtData(r.data).slice(0,5)}${relAba!=="meus"?" · "+esc(r.autorMat)+" · "+esc(r.autorNome):""}</span></span><span class="vprob">${r.sigiloso==="Sim"&&r.autorMat!==eu&&p!=="Coordenador"&&r.destMat!==eu?"Assunto sigiloso":esc(r.assunto)}</span><span class="vmeta">${r.sigiloso==="Sim"?"<b>Sigiloso</b> · ":""}${esc(r.situacao)}${r.podeAgir&&r.estado!=="finalizado"?' · <b style="color:#9A3412">sua vez</b>':""}</span></button>`).join(""):`<p class="empty">Nenhum relatório aqui.</p>`}
+  C.innerHTML=h;
+}
+function relNovoHTML(){
+  const p=lerPlantao(),rasc=store.get("relRascunho")||{};
+  return`<form id="rel-form" novalidate><div class="resumo-dados" style="margin-bottom:14px">${blocoDados([["Nome",sessao.nome||"–"],["Matrícula",sessao.matricula],["Data",fmtData(hoje())],["Terminal",p.terminal||"–"]])}</div>
+   <div class="grid"><label class="f full"><span class="req">Assunto</span><input name="assunto" maxlength="200" value="${esc(rasc.assunto||"")}" autocomplete="off"></label>
+   <label class="f full"><span class="req">Histórico</span><textarea name="historico" rows="7">${esc(rasc.historico||"")}</textarea></label>
+   <fieldset class="full"><legend>Sigiloso?</legend><div class="chips"><label class="chip"><input type="radio" name="sig" value="nao"${rasc.sig!=="sim"?" checked":""}><span>Não</span></label><label class="chip"><input type="radio" name="sig" value="sim"${rasc.sig==="sim"?" checked":""}><span>Sim</span></label></div><p class="hint" style="margin:6px 0 0">Sigiloso: só quem recebe e o Coordenador conseguem ver.</p></fieldset>
+   <label class="f"><span class="req">Enviar para</span><select name="destino" id="rel-dest"></select></label><label class="f">Matrícula<input id="rel-destmat" readonly></label></div>
+   <div class="actions"><button type="submit" class="btn" id="rel-enviar">Enviar</button><button type="button" class="btn sec" id="rel-limpar">Limpar</button><span class="status" id="rel-status"></span></div></form>`;
+}
+function atualizarRelForm(){
+  const F=$("#rel-form");if(F){const sig=(F.querySelector('input[name="sig"]:checked')||{}).value==="sim",s=$("#rel-dest"),v=s.value||(store.get("relRascunho")||{}).destino||"";
+    const ops=['<option value="">Selecione…</option>',...DOCS.lideres.slice().sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")).map(l=>`<option value="${esc(l.matricula)}">Líder ${esc(l.nome)}</option>`),sig?'<option value="COORD">Coordenador</option>':""].join("");
+    if(s.dataset.k!==String(sig)){s.dataset.k=String(sig);s.innerHTML=ops;s.value=[...s.options].some(o=>o.value===v)?v:""}
+    $("#rel-destmat").value=s.value==="COORD"?"Coordenador":s.value;$("#rel-enviar").textContent=s.value==="COORD"?"Enviar ao Coordenador":"Enviar ao líder"}
+  const D=$("#reld-form");if(D&&D.dataset.estado==="adm_depto")montarEmailRel();
+}
+function relDetalhe(r){
+  const eu=String(sessao.matricula),p=meuPerfil();
+  let h=`<p><button type="button" class="lnk" data-relvolta="1">‹ Voltar à lista</button></p><h3 class="sub" style="margin-top:0">Relatório ${esc(r.numero)} ${r.sigiloso==="Sim"?'<span class="tag-he" style="background:#7A1C12">sigiloso</span>':""}</h3>
+   <p class="hint">${esc(r.situacao)}</p><div class="resumo-dados" style="margin-bottom:12px">${blocoDados([["Nome",r.autorNome],["Matrícula",r.autorMat],["Data",r.criadoEm],["Terminal",r.terminal||"–"]])}</div>
+   <p><b>Assunto:</b> ${esc(r.assunto)}</p><div class="hist">${esc(r.historico)}</div>
+   ${r.parecerCoord?`<p><b>Parecer do Coordenador:</b> ${esc(r.parecerCoord)}</p>`:""}${r.medidas?`<p><b>Medidas adotadas${r.departamento?" · "+esc(r.departamento):""}:</b> ${esc(r.medidas)}</p>`:""}
+   <h4 class="sub">Caminho do relatório</h4>${caminhoHTML(r.caminho)}`;
+  if(!r.podeAgir||r.estado==="finalizado")return h;
+  const dep=(DOCS.deptos||[]);const depSel=(v,name)=>`<label class="f"><span class="req">Departamento</span><input name="${name}" list="dep-lista" value="${esc(v||"")}" autocomplete="off" placeholder="Sigla ou nome"><datalist id="dep-lista">${dep.map(d=>`<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</datalist></label>`;
+  const F=(campos,botao)=>`<form id="reld-form" data-estado="${r.estado}" class="esc-box" novalidate><div class="grid">${campos}</div><div class="actions"><button type="submit" class="btn">${botao}</button><span class="status" id="reld-status"></span></div></form>`;
+  const ta=(rot,req,ph)=>`<label class="f full"><span class="${req?"req":""}">${rot}</span><textarea name="texto" rows="4" placeholder="${esc(ph||"")}"></textarea></label>`;
+  switch(r.estado){
+    case"lider":return h+F(ta("Despacho do líder",1,"O que você verificou ou recomenda"),r.sigiloso==="Sim"?"Enviar ao Coordenador":"Enviar ao Administrativo");
+    case"adm":return h+F(ta("Despacho do Administrativo (opcional)",0),"Enviar ao Coordenador");
+    case"coord":return h+F(ta("Parecer do Coordenador",1)+depSel(r.departamento,"departamento"),"Devolver ao Administrativo com parecer");
+    case"adm_depto":return h+F(depSel(r.departamento,"departamento")+`<label class="f full">Texto pronto para o e-mail <span class="opc">(pode ajustar antes de copiar)</span><textarea id="rel-email" rows="10"></textarea></label><div class="actions full" style="margin:0"><button type="button" class="btn sec" id="rel-copiar">Copiar texto</button><a class="btn sec" id="rel-mailto" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Abrir no e-mail</a></div><label class="f"><span class="req">Guia de remessa</span><input name="guia" autocomplete="off"></label><label class="f"><span class="req">E-mail enviado para (nome)</span><input name="emailPara" autocomplete="off"></label>`,"Registrar envio ao departamento");
+    case"depto":return h+F(ta("Medidas adotadas · o que o departamento respondeu",1),"Enviar ao agente para ciência");
+    case"ciencia":return h+F(ta("Seu parecer",1)+`<label class="f full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="ciente" style="width:22px;min-height:22px"> Estou ciente das medidas adotadas</label>`,"Enviar ciência")+`<p class="hint">Ao enviar, o relatório vai sozinho ao Administrativo para ser finalizado.</p>`;
+    case"finalizar":return h+F(ta("Observação final (opcional)",0),"Finalizar relatório");
+  }
+  return h;
+}
+function montarEmailRel(){
+  const r=DOCS.relatorios.find(x=>x.id===relSel),T=$("#rel-email");if(!r||!T)return;const F=$("#reld-form"),dep=F.departamento.value.trim().toUpperCase(),d=(DOCS.deptos||[]).find(x=>x[0]===dep);
+  if(!T.dataset.editado)T.value=`Assunto: Relatório de ocorrência nº ${r.numero} – ${r.assunto}\n\nPrezados(as),\n\nEncaminhamos o relatório de ocorrência nº ${r.numero}, de ${fmtData(r.data)}, elaborado pelo agente ${r.autorNome} (matrícula ${r.autorMat})${r.terminal?", no "+r.terminal:""}.\n\nHistórico:\n${r.historico}\n\nParecer da Coordenação:\n${r.parecerCoord||""}\n\nGuia de remessa: ${F.guia.value||"[número]"}\n\nSolicitamos as providências cabíveis e o retorno das medidas adotadas.\n\nAdministrativo`;
+  const linhas=T.value.split("\n"),assunto=(linhas[0]||"").replace(/^Assunto:\s*/,"");$("#rel-mailto").href="mailto:?subject="+encodeURIComponent(assunto)+"&body="+encodeURIComponent(linhas.slice(2).join("\n"));
+  if(d)F.departamento.title=d[1];
+}
+function relAcomp(){
+  const s=$("#ra-sit")?$("#ra-sit").value:"abertos",li=$("#ra-li")?$("#ra-li").value:"",de=$("#ra-de")?$("#ra-de").value:"";
+  const ls=DOCS.relatorios.filter(r=>(s==="todos"||(s==="abertos"?r.estado!=="finalizado":r.estado==="finalizado"))&&(!li||r.destMat===li)&&(!de||r.departamento===de)).sort((a,b)=>(+a.ts)-(+b.ts));
+  const parado=r=>Math.floor((Date.now()-(+r.atualizadoTs||+r.ts))/864e5);
+  const fin=DOCS.relatorios.filter(r=>r.estado==="finalizado");
+  const media=fin.length?fin.reduce((t,r)=>t+((+r.atualizadoTs)-(+r.ts))/864e5,0)/fin.length:0;
+  return`<div class="filters"><label class="f">Situação<select id="ra-sit">${[["abertos","Em aberto"],["finalizados","Finalizados"],["todos","Todos"]].map(([k,n])=>`<option value="${k}"${k===s?" selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="f">Líder<select id="ra-li"><option value="">Todos</option>${DOCS.lideres.map(l=>`<option value="${esc(l.matricula)}"${l.matricula===li?" selected":""}>${esc(l.nome)}</option>`).join("")}</select></label>
+   <label class="f">Departamento<select id="ra-de"><option value="">Todos</option>${[...new Set(DOCS.relatorios.map(r=>r.departamento).filter(Boolean))].map(d=>`<option${d===de?" selected":""}>${esc(d)}</option>`).join("")}</select></label></div>
+   <div class="kpis">${kpi("em aberto",DOCS.relatorios.filter(r=>r.estado!=="finalizado").length)}${kpi("parados há mais de 3 dias",DOCS.relatorios.filter(r=>r.estado!=="finalizado"&&parado(r)>3).length)}${kpi("sigilosos",DOCS.relatorios.filter(r=>r.sigiloso==="Sim").length)}${kpi("finalizados",fin.length)}${kpi("dias até finalizar (média)",media.toFixed(1).replace(".",","))}</div>
+   <div class="actions" style="margin:0 0 10px"><button type="button" class="btn sec" id="ra-csv">Baixar planilha</button></div>
+   <div class="q-wrap"><table class="q"><thead><tr><th>Nº</th><th>Data</th><th>Agente</th><th>Assunto</th><th>Líder</th><th>Onde está</th><th>Parado há</th></tr></thead><tbody>${ls.map(r=>`<tr data-rel="${esc(r.id)}" style="cursor:pointer"><td>${esc(r.numero)}</td><td>${fmtData(r.data).slice(0,5)}</td><td>${esc(r.autorMat)} · ${esc(r.autorNome)}</td><td class="mot">${esc(r.assunto)}</td><td>${esc(r.destNome)}</td><td class="mot">${esc(r.situacao)}</td><td>${r.estado==="finalizado"?"–":parado(r)?parado(r)+" dias":"hoje"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("#rel-corpo").addEventListener("change",e=>{if(["ra-sit","ra-li","ra-de"].includes(e.target.id))renderRel();if(e.target.closest("#rel-form")){guardarRasc();atualizarRelForm()}if(e.target.closest("#reld-form"))atualizarRelForm()});
+$("#rel-corpo").addEventListener("input",e=>{if(e.target.closest("#rel-form"))guardarRasc();if(e.target.id==="rel-email"){e.target.dataset.editado="1";montarEmailRel()}else if(e.target.closest("#reld-form"))atualizarRelForm()});
+function guardarRasc(){const F=$("#rel-form");if(!F)return;store.set("relRascunho",{assunto:F.assunto.value,historico:F.historico.value,sig:(F.querySelector('input[name="sig"]:checked')||{}).value,destino:F.destino.value})}
+$("#rel-corpo").addEventListener("click",async e=>{
+  const t=e.target,a=t.closest("[data-rela]");if(a){relAba=a.dataset.rela;relSel="";docMsg="";renderRel();atualizarRelForm();return}
+  const r=t.closest("[data-rel]");if(r){relSel=r.dataset.rel;docMsg="";renderRel();window.scrollTo(0,$("#rel").offsetTop-60);return}
+  if(t.dataset.relvolta){relSel="";renderRel();return}
+  if(t.id==="rel-limpar"){store.set("relRascunho",{});renderRel();atualizarRelForm();return}
+  if(t.id==="rel-copiar"){try{await navigator.clipboard.writeText($("#rel-email").value);t.textContent="Copiado"}catch(x){$("#rel-email").select();document.execCommand("copy");t.textContent="Copiado"}}
+  if(t.id==="ra-csv"){const cols=["numero","criadoEm","autorMat","autorNome","terminal","assunto","sigiloso","destNome","situacao","departamento","guia","emailPara","finalizadoEm"];
+    const cel=x=>{x=String(x??"");return/[;"\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};const csv="\uFEFF"+[cols.join(";"),...DOCS.relatorios.map(r=>cols.map(c=>cel(r[c])).join(";"))].join("\r\n");
+    baixarBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),`relatorios-${hoje()}.csv`)}
+});
+$("#rel-corpo").addEventListener("submit",async e=>{
+  e.preventDefault();const F=e.target;
+  if(F.id==="rel-form"){const st=$("#rel-status");st.className="status";const er=m=>{st.textContent=m;st.classList.add("err")};
+    if(!F.assunto.value.trim())return er("Escreva o assunto.");if(F.historico.value.trim().length<10)return er("Escreva o histórico.");if(!F.destino.value)return er("Escolha para quem enviar.");
+    if(!navigator.onLine)return er("Precisa de internet para enviar e receber o número. O texto fica guardado aqui.");
+    const id=store.get("relId")||novoId();store.set("relId",id);st.textContent="Enviando…";$("#rel-enviar").disabled=true;
+    try{const d=await api("relNovo",{tk:sessao.token,relatorio:{id,assunto:F.assunto.value,historico:F.historico.value,sigiloso:(F.querySelector('input[name="sig"]:checked')||{}).value==="sim",destino:F.destino.value,terminal:lerPlantao().terminal||""}});
+      store.set("relRascunho",{});store.set("relId","");docMsg=`Relatório nº ${d.relatorio.numero} enviado: ${d.relatorio.situacao}.`;relAba="meus";await carregarDocs(true)}
+    catch(x){er(msgErro(x))}finally{const b=$("#rel-enviar");if(b)b.disabled=false}}
+  if(F.id==="reld-form"){const st=$("#reld-status");st.className="status";st.textContent="Enviando…";
+    const b={tk:sessao.token,id:relSel,texto:F.texto?F.texto.value:"",departamento:F.departamento?F.departamento.value.trim().toUpperCase():"",guia:F.guia?F.guia.value:"",emailPara:F.emailPara?F.emailPara.value:"",ciente:F.ciente?F.ciente.checked:false};
+    try{const d=await api("relAcao",b);docMsg=`Relatório ${d.relatorio.numero}: ${d.relatorio.situacao}.`;relSel="";await carregarDocs(true)}catch(x){st.textContent=msgErro(x);st.classList.add("err")}}
+});
+
+/* ===== Manutenção ===== */
+const MAN_LOCAIS=["Plataforma","Banheiro masc.","Banheiro fem.","Sala de apoio","Pátio","Outro"];
+let manItens=[],manNovoItem={};
+function renderMan(){
+  const C=$("#man-corpo");if(!C)return;
+  if(!DOCS){C.innerHTML=`<p class="empty">${docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
+  const p=meuPerfil(),abre=["Líder","Coordenador"].includes(p),abas=[];
+  if(abre)abas.push(["novo","Novo pedido"]);abas.push(["pedidos","Pedidos"],["comigo",`Para mim (${pendMan().length})`]);if(ehAdmCoord())abas.push(["acomp","Acompanhamento"]);
+  if(!abas.some(a=>a[0]===manAba))manAba=abas[0][0];
+  let h=docTabs("mana",abas,manSel?"":manAba)+(docMsg?`<p class="status ok" style="margin:0 0 10px">${esc(docMsg)}</p>`:"");
+  if(manSel){const r=DOCS.pedidos.find(x=>x.id===manSel);if(r){C.innerHTML=h+manDetalhe(r);return}manSel=""}
+  if(manAba==="novo")h+=manNovoHTML();
+  else if(manAba==="acomp")h+=manAcomp();
+  else{const ls=(manAba==="comigo"?pendMan():DOCS.pedidos).slice().sort((a,b)=>(a.estado==="encerrado")-(b.estado==="encerrado")||(["Alta","Média","Baixa"].indexOf(a.urgencia)-["Alta","Média","Baixa"].indexOf(b.urgencia))||(+b.ts)-(+a.ts));
+    h+=ls.length?ls.map(r=>`<button type="button" class="vcard" data-man="${esc(r.id)}"><span class="vtop"><b>${esc(r.numero)}</b><span class="vmeta">${esc(codigo(r.terminal))} · ${esc(r.criadoEm.slice(0,5))} · Líder ${esc(r.liderNome)}</span></span>${r.itens.map(i=>`<span class="vprob">${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" ("+i.qtd+")":""} — ${esc(i.local)}</span>`).join("")}<span class="vmeta">${r.urgencia==="Alta"?'<b style="color:var(--err)">Urgência alta</b> · ':"Urgência "+esc(r.urgencia.toLowerCase())+" · "}${esc(r.situacao)}</span></button>`).join(""):`<p class="empty">Nenhum pedido aqui.</p>`}
+  C.innerHTML=h;
+}
+function manNovoHTML(){
+  const cats=[...new Set(DOCS.manItens.map(i=>i.categoria))],n=manNovoItem,its=DOCS.manItens.filter(i=>i.categoria===n.categoria),it=its.find(i=>i.item===n.item);
+  const chips=(nome,lista,val)=>`<div class="chips">${lista.map(x=>`<label class="chip"><input type="radio" name="${nome}" value="${esc(x)}"${x===val?" checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
+  const p=lerPlantao(),term=store.get("manTerm")||p.terminal||"";
+  return`<form id="man-form" novalidate><div class="grid"><label class="f"><span class="req">Terminal</span><select name="terminal"><option value="">Selecione…</option>${TERMINAIS.map(t=>`<option${t===term?" selected":""}>${esc(t)}</option>`).join("")}</select></label></div>
+   <div class="esc-box" style="margin-top:14px"><h4 class="sub" style="margin-top:0">${manItens.length?"Outro item":"Item"}</h4>
+   <fieldset><legend class="req">Local no terminal</legend>${chips("ml",MAN_LOCAIS,n.localTipo)}<input name="mldet" placeholder="Detalhe (ex.: Plataforma 3, perto da escada)" value="${esc(n.localDet||"")}" style="margin-top:8px" autocomplete="off"></fieldset>
+   <fieldset style="margin-top:12px"><legend class="req">1. Categoria</legend>${chips("mc",cats,n.categoria)}</fieldset>
+   ${n.categoria?`<fieldset style="margin-top:12px"><legend class="req">2. Item</legend>${chips("mi",[...its.map(i=>i.item),"Outro"],n.item)}${n.item==="Outro"?`<input name="miout" placeholder="Qual item?" value="${esc(n.itemOutro||"")}" style="margin-top:8px">`:""}</fieldset>`:""}
+   ${n.item?`<fieldset style="margin-top:12px"><legend class="req">3. Problema</legend>${chips("mp",[...(it?it.problemas:[]),"Outro"],n.problema)}${n.problema==="Outro"?`<input name="mpout" placeholder="Qual problema?" value="${esc(n.problemaOutro||"")}" style="margin-top:8px">`:""}</fieldset>`:""}
+   <div class="grid" style="margin-top:12px"><label class="f">Quantidade<input name="mq" inputmode="numeric" value="${esc(n.qtd||"1")}"></label><label class="f full">Descrição<textarea name="md" rows="3">${esc(n.descricao||"")}</textarea></label>
+   <label class="f">Foto (opcional)<input type="file" name="mf" accept="image/*" capture="environment"></label></div>${n.foto?`<img src="${n.foto}" alt="Foto do item" style="max-width:200px;border-radius:8px;margin-top:8px">`:""}
+   <div class="actions"><button type="button" class="btn sec" id="man-add">+ Adicionar este item ao pedido</button><span class="status" id="man-add-st"></span></div></div>
+   ${manItens.length?`<h4 class="sub">Itens neste pedido</h4>${manItens.map((i,k)=>`<div class="rec" style="display:flex;justify-content:space-between;gap:8px"><span>${k+1}) ${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" ("+i.qtd+")":""} — ${esc(i.local)}${i.foto?" · com foto":""}</span><button type="button" class="lnk-del" data-mrm="${k}">Tirar</button></div>`).join("")}`:""}
+   <fieldset style="margin-top:12px"><legend class="req">Urgência</legend>${chips("mu",["Baixa","Média","Alta"],store.get("manUrg")||"")}</fieldset>
+   <div class="actions"><button type="submit" class="btn" id="man-enviar">Enviar ao Administrativo</button><span class="status" id="man-status"></span></div></form>`;
+}
+function lerItemMan(F){const n=manNovoItem;n.localTipo=(F.querySelector('input[name="ml"]:checked')||{}).value||n.localTipo;n.localDet=F.mldet.value;n.qtd=F.mq.value;n.descricao=F.md.value;
+  if(F.miout)n.itemOutro=F.miout.value;if(F.mpout)n.problemaOutro=F.mpout.value}
+function manDetalhe(r){
+  const p=meuPerfil(),adm=["Administrativo","Coordenador"].includes(p),li=["Líder","Coordenador"].includes(p);
+  let h=`<p><button type="button" class="lnk" data-manvolta="1">‹ Voltar à lista</button></p><h3 class="sub" style="margin-top:0">Pedido ${esc(r.numero)}</h3><p class="hint">${esc(r.terminal)} · Líder ${esc(r.liderNome)} · ${esc(r.criadoEm)} · urgência ${esc(r.urgencia.toLowerCase())}<br><b>${esc(r.situacao)}</b>${r.chamado?" · chamado "+esc(r.chamado):""}</p>
+   ${r.itens.map((i,k)=>`<div class="rec"><b>${k+1}) ${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" · "+i.qtd:""}</b><br>${esc(i.local)}${i.descricao?"<br>"+esc(i.descricao):""}${i.foto?`<br><a href="${esc(i.foto)}" target="_blank" rel="noopener">Ver foto</a>`:""}</div>`).join("")}
+   <h4 class="sub">Caminho do pedido</h4>${caminhoHTML(r.caminho)}`;
+  const F=(id,campos,botoes)=>`<form id="${id}" class="esc-box" novalidate>${campos}<div class="actions">${botoes}<span class="status" id="mand-status"></span></div></form>`;
+  if(adm&&r.estado==="adm"){const txt=emailMan(r);h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Conferir e enviar à sede</h4><label class="f">Texto pronto (pode ajustar)<textarea id="man-email" rows="10">${esc(txt)}</textarea></label>
+     <div class="actions"><a class="btn sec" id="man-mailto" href="mailto:${esc(DOCS.emailSede)}?subject=${encodeURIComponent("Pedido de manutenção nº "+r.numero+" – "+r.terminal)}&body=${encodeURIComponent(txt)}" style="text-decoration:none;display:inline-flex;align-items:center">Abrir no e-mail (${esc(DOCS.emailSede)})</a><button type="button" class="btn sec" id="man-copiar">Copiar texto</button></div>
+     <label class="f" style="margin-top:10px">Nº do chamado da sede <span class="opc">(opcional)</span><input name="chamado" autocomplete="off"></label><label class="f" style="margin-top:10px">Ou devolver ao líder: o que corrigir<input name="texto" autocomplete="off"></label>`,`<button type="submit" class="btn" data-tipo="enviar">Registrar envio à sede</button><button type="submit" class="btn sec" data-tipo="devolver">Devolver ao líder</button>`)}
+  if(adm&&r.estado==="sede")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Quando a sede avisar</h4><div class="grid"><label class="f"><span class="req">Data do serviço</span><input type="date" name="data"></label><label class="f full">O que foi feito<textarea name="texto" rows="3"></textarea></label></div>`,`<button type="submit" class="btn" data-tipo="feito">Marcar como serviço feito</button>`);
+  if(li&&r.estado==="conferir")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Conferência no local</h4><label class="f">Observação<textarea name="texto" rows="3"></textarea></label>`,`<button type="submit" class="btn" data-tipo="ok">Sim, resolvido · encerrar</button><button type="submit" class="btn sec" data-tipo="nao">Não, reabrir</button>`);
+  if(li&&r.estado==="devolvido")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Corrigir e reenviar</h4><label class="f"><span class="req">Correção</span><textarea name="texto" rows="3"></textarea></label>`,`<button type="submit" class="btn" data-tipo="reenviar">Reenviar ao Administrativo</button>`);
+  return h;
+}
+function emailMan(r){return`Prezados,\n\nSolicitamos manutenção no ${r.terminal}:\n\n${r.itens.map((i,k)=>`${k+1}) ${i.categoria} – ${i.item} – ${i.problema}${i.qtd>1?" ("+i.qtd+" unidades)":""}\nLocal: ${i.local}${i.descricao?"\n"+i.descricao:""}${i.foto?"\nFoto: "+i.foto:""}`).join("\n\n")}\n\nUrgência: ${r.urgencia.toLowerCase()}\nAberto por: Líder ${r.liderNome} (${r.liderMat}), em ${r.criadoEm}.\n\nAdministrativo`}
+function manAcomp(){
+  const s=$("#mm-sit")?$("#mm-sit").value:"abertos",te=$("#mm-te")?$("#mm-te").value:"",ca=$("#mm-ca")?$("#mm-ca").value:"";
+  const ls=DOCS.pedidos.filter(r=>(s==="todos"||(s==="abertos"?r.estado!=="encerrado":r.estado==="encerrado"))&&(!te||r.terminal===te)&&(!ca||r.itens.some(i=>i.categoria===ca)));
+  const ab=DOCS.pedidos.filter(r=>r.estado!=="encerrado"),dias=r=>Math.floor((Date.now()-(+r.ts))/864e5);
+  const enc=DOCS.pedidos.filter(r=>r.estado==="encerrado"),media=enc.length?enc.reduce((t,r)=>t+((+r.atualizadoTs)-(+r.ts))/864e5,0)/enc.length:0;
+  const porCat={};DOCS.pedidos.forEach(r=>r.itens.forEach(i=>porCat[i.categoria]=(porCat[i.categoria]||0)+1));const top=Object.entries(porCat).sort((a,b)=>b[1]-a[1])[0];
+  return`<div class="filters"><label class="f">Situação<select id="mm-sit">${[["abertos","Em aberto"],["encerrados","Encerrados"],["todos","Todos"]].map(([k,n])=>`<option value="${k}"${k===s?" selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="f">Terminal<select id="mm-te"><option value="">Todos</option>${TERMINAIS.map(t=>`<option${t===te?" selected":""}>${esc(t)}</option>`).join("")}</select></label>
+   <label class="f">Categoria<select id="mm-ca"><option value="">Todas</option>${[...new Set(DOCS.manItens.map(i=>i.categoria))].map(c=>`<option${c===ca?" selected":""}>${esc(c)}</option>`).join("")}</select></label></div>
+   <div class="kpis">${kpi("em aberto",ab.length)}${kpi("urgência alta em aberto",ab.filter(r=>r.urgencia==="Alta").length)}${kpi("na sede há mais de 7 dias",ab.filter(r=>r.estado==="sede"&&dias(r)>7).length)}${kpi("dias até resolver (média)",media.toFixed(1).replace(".",","))}${top?kpi("categoria com mais pedidos",top[0]):""}</div>
+   <div class="q-wrap"><table class="q"><thead><tr><th>Nº</th><th>Aberto</th><th>Terminal</th><th>Itens</th><th>Urgência</th><th>Situação</th><th>Há</th></tr></thead><tbody>${ls.map(r=>`<tr data-man="${esc(r.id)}" style="cursor:pointer"><td>${esc(r.numero)}</td><td>${esc(r.criadoEm.slice(0,5))}</td><td>${esc(codigo(r.terminal))}</td><td class="mot">${esc(r.itens[0].categoria+" · "+r.itens[0].item+" · "+r.itens[0].problema)}${r.itens.length>1?" + "+(r.itens.length-1):""}</td><td>${esc(r.urgencia)}</td><td class="mot">${esc(r.situacao)}</td><td>${dias(r)?dias(r)+" dias":"hoje"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("#man-corpo").addEventListener("change",async e=>{
+  const t=e.target,F=$("#man-form");
+  if(["mm-sit","mm-te","mm-ca"].includes(t.id))return renderMan();
+  if(!F||!F.contains(t))return;lerItemMan(F);
+  if(t.name==="mc"){manNovoItem.categoria=t.value;manNovoItem.item="";manNovoItem.problema="";renderMan()}
+  if(t.name==="mi"){manNovoItem.item=t.value;manNovoItem.problema="";renderMan()}
+  if(t.name==="mp"){manNovoItem.problema=t.value;renderMan()}
+  if(t.name==="terminal")store.set("manTerm",t.value);
+  if(t.name==="mu")store.set("manUrg",t.value);
+  if(t.name==="mf"&&t.files[0]){try{manNovoItem.foto=await comprimirFoto(t.files[0]);renderMan()}catch(x){}}
+});
+$("#man-corpo").addEventListener("click",async e=>{
+  const t=e.target,a=t.closest("[data-mana]");if(a){manAba=a.dataset.mana;manSel="";docMsg="";renderMan();return}
+  const r=t.closest("[data-man]");if(r){manSel=r.dataset.man;docMsg="";renderMan();window.scrollTo(0,$("#man").offsetTop-60);return}
+  if(t.dataset.manvolta){manSel="";renderMan();return}
+  const rm=t.closest("[data-mrm]");if(rm){manItens.splice(+rm.dataset.mrm,1);renderMan();return}
+  if(t.id==="man-copiar"){try{await navigator.clipboard.writeText($("#man-email").value);t.textContent="Copiado"}catch(x){}}
+  if(t.id==="man-add"){const F=$("#man-form");lerItemMan(F);const n=manNovoItem,st=$("#man-add-st");
+    const item=n.item==="Outro"?(n.itemOutro||"").trim():n.item,prob=n.problema==="Outro"?(n.problemaOutro||"").trim():n.problema;
+    if(!n.localTipo){st.textContent="Escolha o local.";st.className="status err";return}if(!n.categoria||!item||!prob){st.textContent="Escolha categoria, item e problema.";st.className="status err";return}
+    manItens.push({local:n.localTipo+(n.localDet?" · "+n.localDet:""),categoria:n.categoria,item,problema:prob,qtd:+n.qtd||1,descricao:n.descricao||"",foto:n.foto||""});manNovoItem={};renderMan()}
+});
+$("#man-corpo").addEventListener("input",e=>{if(e.target.id==="man-email"){const r=DOCS.pedidos.find(x=>x.id===manSel);if(r)$("#man-mailto").href=`mailto:${DOCS.emailSede}?subject=${encodeURIComponent("Pedido de manutenção nº "+r.numero+" – "+r.terminal)}&body=${encodeURIComponent(e.target.value)}`}});
+$("#man-corpo").addEventListener("submit",async e=>{
+  e.preventDefault();const F=e.target,bt=e.submitter;
+  if(F.id==="man-form"){const st=$("#man-status");st.className="status err";lerItemMan(F);
+    const n=manNovoItem;if(n.categoria&&(n.item||n.problema)){st.textContent="Toque em “Adicionar este item ao pedido” antes de enviar.";return}
+    if(!F.terminal.value){st.textContent="Escolha o terminal.";return}if(!manItens.length){st.textContent="Adicione pelo menos um item.";return}
+    const urg=(F.querySelector('input[name="mu"]:checked')||{}).value;if(!urg){st.textContent="Escolha a urgência.";return}
+    if(!navigator.onLine){st.textContent="Precisa de internet para enviar e receber o número.";return}
+    const id=store.get("manId")||novoId();store.set("manId",id);st.className="status";st.textContent="Enviando…";
+    try{const d=await api("manNovo",{tk:sessao.token,pedido:{id,terminal:F.terminal.value,urgencia:urg,itens:manItens}});manItens=[];manNovoItem={};store.set("manId","");store.set("manUrg","");
+      docMsg=`Pedido nº ${d.pedido.numero} enviado ao Administrativo.`;manAba="pedidos";await carregarDocs(true)}catch(x){st.className="status err";st.textContent=msgErro(x)}}
+  if(F.id==="mand-form"){const st=$("#mand-status");st.className="status";const tp=bt&&bt.dataset.tipo;
+    const b={tk:sessao.token,id:manSel,tipo:tp==="ok"||tp==="nao"?"conferir":tp,ok:tp==="ok",texto:F.texto?F.texto.value:"",chamado:F.chamado?F.chamado.value:"",data:F.data?F.data.value:""};
+    st.textContent="Salvando…";try{const d=await api("manAcao",b);docMsg=`Pedido ${d.pedido.numero}: ${d.pedido.situacao}.`;manSel="";await carregarDocs(true)}catch(x){st.textContent=msgErro(x);st.classList.add("err")}}
+});
+
+/* ===== Admin: departamentos e itens de manutenção ===== */
+let manCat="",manEd=null,depEd=null;
+async function abrirCadDocs(){
+  if(!DOCS)await carregarDocs(true);if(!DOCS)return;
+  depEd=(DOCS.deptos||[]).map(d=>d.slice());manEd=JSON.parse(JSON.stringify(DOCS.manItens||[]));renderCadDocs();
+}
+function renderCadDocs(){
+  const D=$("#cd-deptos"),M=$("#cd-man");if(!D||!manEd)return;
+  D.value=depEd.map(d=>d[0]+" - "+d[1]).join("\n");
+  const cats=[...new Set(manEd.map(i=>i.categoria))];if(!cats.includes(manCat))manCat=cats[0]||"";
+  M.innerHTML=`<div class="chips" style="margin-bottom:10px">${cats.map(c=>`<button type="button" class="chipbtn" data-mcat="${esc(c)}" aria-pressed="${c===manCat}">${esc(c)}</button>`).join("")}<button type="button" class="chipbtn" id="mcat-add">+ categoria</button></div>
+   ${manCat?`<div class="esc-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(manCat)} · ${manEd.filter(i=>i.categoria===manCat).length} itens</b><span><button type="button" class="lnk" id="mcat-ren">Renomear</button> <button type="button" class="lnk-del" id="mcat-del">Excluir categoria</button></span></div>
+   ${manEd.map((i,k)=>i.categoria!==manCat?"":`<div class="rec"><div style="display:flex;justify-content:space-between"><b>${esc(i.item)}</b><button type="button" class="lnk-del" data-mitdel="${k}">Excluir item</button></div><div class="chips" style="margin-top:6px">${i.problemas.map((p,j)=>`<span class="pchip">${esc(p)}<button type="button" aria-label="Excluir ${esc(p)}" data-mpdel="${k}|${j}">×</button></span>`).join("")}<span style="display:inline-flex;gap:4px"><input data-mpnovo="${k}" placeholder="+ problema" style="min-height:34px;width:140px;padding:4px 8px"><button type="button" class="lnk" data-mpadd="${k}">Incluir</button></span></div></div>`).join("")}
+   <div class="grid" style="margin-top:10px"><label class="f">Novo item em ${esc(manCat)}<input id="mit-nome" placeholder="Ex.: Refletor"></label><label class="f">Problemas (separados por vírgula)<input id="mit-probs" placeholder="Queimado, Quebrado"></label></div>
+   <div class="actions"><button type="button" class="btn sec" id="mit-add">Incluir item</button></div></div>`:""}
+   <p class="hint">Excluir não muda os pedidos antigos. A opção “Outro” aparece sempre, sem precisar cadastrar.</p>`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target;if(!t.closest||!t.closest("#cd-man"))return;
+  const c=t.closest("[data-mcat]");if(c){manCat=c.dataset.mcat;renderCadDocs();return}
+  if(t.id==="mcat-add"){const n=prompt("Nome da nova categoria:");if(n&&n.trim()){manCat=n.trim();manEd.push({categoria:manCat,item:"Outro",problemas:["Defeito"]});renderCadDocs()}}
+  if(t.id==="mcat-ren"){const n=prompt("Novo nome para "+manCat+":",manCat);if(n&&n.trim()){manEd.forEach(i=>{if(i.categoria===manCat)i.categoria=n.trim()});manCat=n.trim();renderCadDocs()}}
+  if(t.id==="mcat-del"&&confirm("Excluir a categoria "+manCat+" e todos os itens dela?")){manEd=manEd.filter(i=>i.categoria!==manCat);manCat="";renderCadDocs()}
+  const di=t.closest("[data-mitdel]");if(di&&confirm("Excluir o item "+manEd[+di.dataset.mitdel].item+"?")){manEd.splice(+di.dataset.mitdel,1);renderCadDocs()}
+  const dp=t.closest("[data-mpdel]");if(dp){const [k,j]=dp.dataset.mpdel.split("|").map(Number);manEd[k].problemas.splice(j,1);renderCadDocs()}
+  const ap=t.closest("[data-mpadd]");if(ap){const k=+ap.dataset.mpadd,v=document.querySelector(`[data-mpnovo="${k}"]`).value.trim();if(v){manEd[k].problemas.push(v);renderCadDocs()}}
+  if(t.id==="mit-add"){const n=$("#mit-nome").value.trim();if(!n)return;manEd.push({categoria:manCat,item:n,problemas:$("#mit-probs").value.split(",").map(x=>x.trim()).filter(Boolean)});renderCadDocs()}
+});
+$("#cd-salvar").addEventListener("click",async()=>{
+  const st=$("#cd-status");st.className="status";
+  const deps=$("#cd-deptos").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=/^([^\s-]+)\s*[-–]\s*(.*)$/.exec(l);return m?[m[1],m[2]]:[l,""]});
+  st.textContent="Salvando…";try{await apiAdm("salvarDeptos",{deptos:deps});await apiAdm("salvarManItens",{itens:manEd});st.textContent="Departamentos e itens salvos.";st.classList.add("ok");carregarDocs(true)}
+  catch(x){st.textContent=msgErro(x);st.classList.add("err")}
+});
+
+/* Coordenador e Administrativo não abrem plantão */
+const semPlantao=()=>!!(sessao&&["Coordenador","Administrativo"].includes(sessao.perfil));
+function aplicarSemPlantao(){const s=semPlantao();document.body.classList.toggle("sem-plantao",s);const n=$("#sem-plantao-nota");if(n)n.hidden=!s}
+
 /* ---------- Navegação ---------- */
 function rota(){
   const fora=!sessao;
   $("#view-login").hidden=!fora;document.querySelector(".tabs").hidden=fora;$("#sync").hidden=fora;$("#btn-sair").hidden=fora;
-  if(fora){for(const v of ["registrar","registros","estatisticas","admin"])$("#view-"+v).hidden=true;mostrarLogin();mostrarTrava();return}
+  if(fora){for(const v of VIEWS)$("#view-"+v).hidden=true;mostrarLogin();mostrarTrava();if(store.get("plantaoAparelho"))conferirTravaRemota();return}
   $("#view-login").hidden=true;
-  const h=location.hash.slice(1), r=["registros","estatisticas","admin"].includes(h)?h:"registrar";
-  for(const v of ["registrar","registros","estatisticas","admin"]){
+  const h=location.hash.slice(1), r=VIEWS.slice(1).includes(h)?h:"registrar";
+  for(const v of VIEWS){
     $("#view-"+v).hidden=r!==v;
     if(r===v)$("#nav-"+v).setAttribute("aria-current","page");else $("#nav-"+v).removeAttribute("aria-current");
   }
   if(r==="registros"){renderLista();carregarVistReg()}
   if(r==="estatisticas")renderEstat();
   if(r==="admin"){renderCadastros();renderPlantoes()}
+  if(r==="escala"){renderEsc();carregarEsc()}
+  aplicarSemPlantao();
 }
 
 /* ---------- Estatísticas ---------- */
@@ -1642,7 +2643,7 @@ window.addEventListener("online",sincronizar);
 window.addEventListener("offline",atualizarStatus);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sincronizar()});
 setInterval(sincronizar,60000);
-$("#sync").addEventListener("click",()=>{if(erroSync)alert("Não foi possível falar com a planilha.\n\nMotivo: "+erroSync+"\n\nVou tentar de novo agora.");erroSync="";sincronizar()});
+$("#sync").addEventListener("click",()=>{if(sessao&&!sessao.token&&API_OK){abrirReauth();return}if(erroSync)alert("Não foi possível falar com a planilha.\n\nMotivo: "+erroSync+"\n\nVou tentar de novo agora.");erroSync="";sincronizar()});
 
 /* Instalação e funcionamento sem internet */
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
