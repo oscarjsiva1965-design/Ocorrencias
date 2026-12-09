@@ -337,7 +337,7 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
     </section>
     <section class="panel" aria-labelledby="h-man" id="man" hidden>
       <h2 id="h-man">Pedido de manutenção</h2>
-      <p class="hint">Líder abre o pedido; o Administrativo confere e envia à sede; o líder confere no local.</p>
+      <p class="hint">Qualquer um abre o pedido; o Administrativo confere e envia à sede; o líder confere no local depois do serviço.</p>
       <div id="man-corpo"></div>
     </section>
 
@@ -698,7 +698,7 @@ $("#btn-sair").addEventListener("click",()=>{
 
 /* ---------- Letreiro ---------- */
 let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual]&&!["vistoria","relatorio","manutencao"].includes(tipoAtual))tipoAtual="troca";
-$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false" hidden>Manutenção</button>';
+$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
 $("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);renderForm()});
 
 /* ---------- Formulário ---------- */
@@ -1272,7 +1272,7 @@ $("#ra-form").addEventListener("submit",async e=>{
     if(d.primeiroAcesso){$("#dlg-reauth").close();abrirTroca(sessao.login,se,true);return}
     guardarCred(sessao.login,d);sessao.token=d.token;sessao.nome=d.nome||sessao.nome;store.set("sessao",sessao);
     if(store.get("plantaoAparelho"))gravarTrava();
-    $("#dlg-reauth").close();erroSync="";sincronizar();if(tipoAtual==="vistoria")carregarVist()}
+    $("#dlg-reauth").close();erroSync="";sincronizar();if(tipoAtual==="vistoria")carregarVist();carregarDocs(true);carregarEsc(true)}
   catch(err){st.textContent=msgErro(err);st.classList.add("err")}
 });
 
@@ -1966,7 +1966,7 @@ function renderAvisosEsc(){
     if(out.length)av.push(`<button type="button" class="aviso-esc azul aviso-bt" data-ir="relatorio"><b>${out.length===1?"1 relatório para você":out.length+" relatórios para você"}</b> · toque para abrir</button>`);
     if(pm.length)av.push(`<button type="button" class="aviso-esc azul aviso-bt" data-ir="manutencao"><b>${pm.length===1?"1 pedido de manutenção para você":pm.length+" pedidos de manutenção para você"}</b> · toque para abrir</button>`);}
   B.innerHTML=av.join("");
-  const mb=document.querySelector(".let-man");if(mb)mb.hidden=meuPerfilDoc()==="Agente";
+
 }
 const meuPerfilDoc=()=>(typeof DOCS!=="undefined"&&DOCS&&DOCS.eu&&DOCS.eu.perfil)||(sessao&&sessao.perfil)||"Agente";
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ir]");if(!b)return;tipoAtual=b.dataset.ir;store.set("tipo",tipoAtual);if(tipoAtual==="relatorio"){relAba="comigo";relSel=""}else{manAba="comigo";manSel=""}if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";renderForm();$(tipoAtual==="relatorio"?"#rel":"#man").scrollIntoView({block:"start"})});
@@ -1974,7 +1974,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* --- Tela principal --- */
 function renderEsc(){
   const V=$("#esc-corpo");if(!V)return;
-  if(!ESC){V.innerHTML=`<p class="empty">${escErro?esc(escErro):"Carregando…"}</p>`;return}
+  if(!ESC){V.innerHTML=`<p class="empty">${sessao&&!sessao.token?"Para carregar, confirme sua senha: toque no botão “Confirme sua senha” no topo da tela.":escErro?esc(escErro):"Carregando…"}</p>`;return}
   const abas=[["escala","Escala"],["vol","Voluntários"],["he","Horas extras"]];
   if(souGestor())abas.push(["pres","Presença"],["ferias","Férias"]);
   if(!abas.some(a=>a[0]===escAba))escAba="escala";
@@ -2293,14 +2293,14 @@ async function carregarDocs(forcar){
   renderAvisosEsc();if(tipoAtual==="relatorio")renderRel();if(tipoAtual==="manutencao")renderMan();
 }
 const pendRel=()=>DOCS?DOCS.relatorios.filter(r=>r.podeAgir&&r.estado!=="finalizado"):[];
-const pendMan=()=>{if(!DOCS)return[];const p=meuPerfil(),eu=String(sessao.matricula);return DOCS.pedidos.filter(r=>(["Administrativo","Coordenador"].includes(p)&&r.estado==="adm")||(["Líder","Coordenador"].includes(p)&&(r.estado==="conferir"||(r.estado==="devolvido"&&r.liderMat===eu))))};
+const pendMan=()=>{if(!DOCS)return[];const p=meuPerfil(),eu=String(sessao.matricula);return DOCS.pedidos.filter(r=>(["Administrativo","Coordenador"].includes(p)&&r.estado==="adm")||(["Líder","Coordenador"].includes(p)&&r.estado==="conferir")||(r.estado==="devolvido"&&r.liderMat===eu))};
 function caminhoHTML(c){return`<ol class="cam">${(c||[]).map(p=>`<li><b>${esc(p.o)}</b><br><small>${esc(p.quem)} · ${esc(p.q)}</small>${p.t?`<div class="cam-t">“${esc(p.t)}”</div>`:""}</li>`).join("")}</ol>`}
 const docTabs=(id,abas,atual)=>`<div class="esc-abas" role="group">${abas.map(([k,n])=>`<button type="button" data-${id}="${k}" aria-pressed="${k===atual}">${n}</button>`).join("")}</div>`;
 
 /* ===== Relatório ===== */
 function renderRel(){
   const C=$("#rel-corpo");if(!C)return;
-  if(!DOCS){C.innerHTML=`<p class="empty">${docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
+  if(!DOCS){C.innerHTML=`<p class="empty">${sessao&&!sessao.token?"Para carregar, confirme sua senha: toque no botão “Confirme sua senha” no topo da tela.":docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
   const p=meuPerfil(),abas=[["novo","Novo relatório"],["meus","Meus relatórios"]];
   if(p!=="Agente"){const n=pendRel().length;abas.push(["comigo",`Para mim (${n})`],["todos","Todos"])}
   if(ehAdmCoord())abas.push(["acomp","Acompanhamento"]);
@@ -2405,16 +2405,15 @@ const MAN_LOCAIS=["Plataforma","Banheiro masc.","Banheiro fem.","Sala de apoio",
 let manItens=[],manNovoItem={};
 function renderMan(){
   const C=$("#man-corpo");if(!C)return;
-  if(!DOCS){C.innerHTML=`<p class="empty">${docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
-  const p=meuPerfil(),abre=["Líder","Coordenador"].includes(p),abas=[];
-  if(abre)abas.push(["novo","Novo pedido"]);abas.push(["pedidos","Pedidos"],["comigo",`Para mim (${pendMan().length})`]);if(ehAdmCoord())abas.push(["acomp","Acompanhamento"]);
+  if(!DOCS){C.innerHTML=`<p class="empty">${sessao&&!sessao.token?"Para carregar, confirme sua senha: toque no botão “Confirme sua senha” no topo da tela.":docsErro?esc(docsErro):"Carregando…"}</p>`;carregarDocs();return}
+  const p=meuPerfil(),abas=[["novo","Novo pedido"],["pedidos",p==="Agente"?"Meus pedidos":"Pedidos"],["comigo",`Para mim (${pendMan().length})`]];if(ehAdmCoord())abas.push(["acomp","Acompanhamento"]);
   if(!abas.some(a=>a[0]===manAba))manAba=abas[0][0];
   let h=docTabs("mana",abas,manSel?"":manAba)+(docMsg?`<p class="status ok" style="margin:0 0 10px">${esc(docMsg)}</p>`:"");
   if(manSel){const r=DOCS.pedidos.find(x=>x.id===manSel);if(r){C.innerHTML=h+manDetalhe(r);return}manSel=""}
   if(manAba==="novo")h+=manNovoHTML();
   else if(manAba==="acomp")h+=manAcomp();
   else{const ls=(manAba==="comigo"?pendMan():DOCS.pedidos).slice().sort((a,b)=>(a.estado==="encerrado")-(b.estado==="encerrado")||(["Alta","Média","Baixa"].indexOf(a.urgencia)-["Alta","Média","Baixa"].indexOf(b.urgencia))||(+b.ts)-(+a.ts));
-    h+=ls.length?ls.map(r=>`<button type="button" class="vcard" data-man="${esc(r.id)}"><span class="vtop"><b>${esc(r.numero)}</b><span class="vmeta">${esc(codigo(r.terminal))} · ${esc(r.criadoEm.slice(0,5))} · Líder ${esc(r.liderNome)}</span></span>${r.itens.map(i=>`<span class="vprob">${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" ("+i.qtd+")":""} — ${esc(i.local)}</span>`).join("")}<span class="vmeta">${r.urgencia==="Alta"?'<b style="color:var(--err)">Urgência alta</b> · ':"Urgência "+esc(r.urgencia.toLowerCase())+" · "}${esc(r.situacao)}</span></button>`).join(""):`<p class="empty">Nenhum pedido aqui.</p>`}
+    h+=ls.length?ls.map(r=>`<button type="button" class="vcard" data-man="${esc(r.id)}"><span class="vtop"><b>${esc(r.numero)}</b><span class="vmeta">${esc(codigo(r.terminal))} · ${esc(r.criadoEm.slice(0,5))} · ${esc(r.liderNome)}</span></span>${r.itens.map(i=>`<span class="vprob">${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" ("+i.qtd+")":""} — ${esc(i.local)}</span>`).join("")}<span class="vmeta">${r.urgencia==="Alta"?'<b style="color:var(--err)">Urgência alta</b> · ':"Urgência "+esc(r.urgencia.toLowerCase())+" · "}${esc(r.situacao)}</span></button>`).join(""):`<p class="empty">Nenhum pedido aqui.</p>`}
   C.innerHTML=h;
 }
 function manNovoHTML(){
@@ -2438,7 +2437,7 @@ function lerItemMan(F){const n=manNovoItem;n.localTipo=(F.querySelector('input[n
   if(F.miout)n.itemOutro=F.miout.value;if(F.mpout)n.problemaOutro=F.mpout.value}
 function manDetalhe(r){
   const p=meuPerfil(),adm=["Administrativo","Coordenador"].includes(p),li=["Líder","Coordenador"].includes(p);
-  let h=`<p><button type="button" class="lnk" data-manvolta="1">‹ Voltar à lista</button></p><h3 class="sub" style="margin-top:0">Pedido ${esc(r.numero)}</h3><p class="hint">${esc(r.terminal)} · Líder ${esc(r.liderNome)} · ${esc(r.criadoEm)} · urgência ${esc(r.urgencia.toLowerCase())}<br><b>${esc(r.situacao)}</b>${r.chamado?" · chamado "+esc(r.chamado):""}</p>
+  let h=`<p><button type="button" class="lnk" data-manvolta="1">‹ Voltar à lista</button></p><h3 class="sub" style="margin-top:0">Pedido ${esc(r.numero)}</h3><p class="hint">${esc(r.terminal)} · aberto por ${esc(r.liderNome)} (${esc(r.liderMat)}) · ${esc(r.criadoEm)} · urgência ${esc(r.urgencia.toLowerCase())}<br><b>${esc(r.situacao)}</b>${r.chamado?" · chamado "+esc(r.chamado):""}</p>
    ${r.itens.map((i,k)=>`<div class="rec"><b>${k+1}) ${esc(i.categoria)} · ${esc(i.item)} · ${esc(i.problema)}${i.qtd>1?" · "+i.qtd:""}</b><br>${esc(i.local)}${i.descricao?"<br>"+esc(i.descricao):""}${i.foto?`<br><a href="${esc(i.foto)}" target="_blank" rel="noopener">Ver foto</a>`:""}</div>`).join("")}
    <h4 class="sub">Caminho do pedido</h4>${caminhoHTML(r.caminho)}`;
   const F=(id,campos,botoes)=>`<form id="${id}" class="esc-box" novalidate>${campos}<div class="actions">${botoes}<span class="status" id="mand-status"></span></div></form>`;
@@ -2447,10 +2446,10 @@ function manDetalhe(r){
      <label class="f" style="margin-top:10px">Nº do chamado da sede <span class="opc">(opcional)</span><input name="chamado" autocomplete="off"></label><label class="f" style="margin-top:10px">Ou devolver ao líder: o que corrigir<input name="texto" autocomplete="off"></label>`,`<button type="submit" class="btn" data-tipo="enviar">Registrar envio à sede</button><button type="submit" class="btn sec" data-tipo="devolver">Devolver ao líder</button>`)}
   if(adm&&r.estado==="sede")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Quando a sede avisar</h4><div class="grid"><label class="f"><span class="req">Data do serviço</span><input type="date" name="data"></label><label class="f full">O que foi feito<textarea name="texto" rows="3"></textarea></label></div>`,`<button type="submit" class="btn" data-tipo="feito">Marcar como serviço feito</button>`);
   if(li&&r.estado==="conferir")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Conferência no local</h4><label class="f">Observação<textarea name="texto" rows="3"></textarea></label>`,`<button type="submit" class="btn" data-tipo="ok">Sim, resolvido · encerrar</button><button type="submit" class="btn sec" data-tipo="nao">Não, reabrir</button>`);
-  if(li&&r.estado==="devolvido")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Corrigir e reenviar</h4><label class="f"><span class="req">Correção</span><textarea name="texto" rows="3"></textarea></label>`,`<button type="submit" class="btn" data-tipo="reenviar">Reenviar ao Administrativo</button>`);
+  if((li||r.liderMat===String(sessao.matricula))&&r.estado==="devolvido")h+=F("mand-form",`<h4 class="sub" style="margin-top:0">Corrigir e reenviar</h4><label class="f"><span class="req">Correção</span><textarea name="texto" rows="3"></textarea></label>`,`<button type="submit" class="btn" data-tipo="reenviar">Reenviar ao Administrativo</button>`);
   return h;
 }
-function emailMan(r){return`Prezados,\n\nSolicitamos manutenção no ${r.terminal}:\n\n${r.itens.map((i,k)=>`${k+1}) ${i.categoria} – ${i.item} – ${i.problema}${i.qtd>1?" ("+i.qtd+" unidades)":""}\nLocal: ${i.local}${i.descricao?"\n"+i.descricao:""}${i.foto?"\nFoto: "+i.foto:""}`).join("\n\n")}\n\nUrgência: ${r.urgencia.toLowerCase()}\nAberto por: Líder ${r.liderNome} (${r.liderMat}), em ${r.criadoEm}.\n\nAdministrativo`}
+function emailMan(r){return`Prezados,\n\nSolicitamos manutenção no ${r.terminal}:\n\n${r.itens.map((i,k)=>`${k+1}) ${i.categoria} – ${i.item} – ${i.problema}${i.qtd>1?" ("+i.qtd+" unidades)":""}\nLocal: ${i.local}${i.descricao?"\n"+i.descricao:""}${i.foto?"\nFoto: "+i.foto:""}`).join("\n\n")}\n\nUrgência: ${r.urgencia.toLowerCase()}\nAberto por: ${r.liderNome} (${r.liderMat}), em ${r.criadoEm}.\n\nAdministrativo`}
 function manAcomp(){
   const s=$("#mm-sit")?$("#mm-sit").value:"abertos",te=$("#mm-te")?$("#mm-te").value:"",ca=$("#mm-ca")?$("#mm-ca").value:"";
   const ls=DOCS.pedidos.filter(r=>(s==="todos"||(s==="abertos"?r.estado!=="encerrado":r.estado==="encerrado"))&&(!te||r.terminal===te)&&(!ca||r.itens.some(i=>i.categoria===ca)));
