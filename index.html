@@ -220,7 +220,7 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 .ed-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 #dlg-esc,#dlg-ficha{max-width:760px;width:calc(100% - 24px)}
 .sem-plantao #plantao-sec,.sem-plantao #letreiro button:not(.let-doc),.sem-plantao #painel-form,.sem-plantao #vist{display:none!important}
-.letreiro .let-doc{grid-column:span 1}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
+.letreiro .let-doc{grid-column:span 1}.sem-plantao #letreiro{grid-template-columns:repeat(2,1fr)}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
 ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:8px}.cam-t{margin-top:3px;color:var(--ink);font-style:italic}
 .hist{white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px}
 .pchip{display:inline-flex;align-items:center;gap:2px;padding:0 0 0 10px;min-height:34px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-size:14px}
@@ -359,7 +359,7 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
   <div id="view-escala" hidden>
     <section class="panel">
       <h2>Escala de fim de semana</h2>
-      <p class="hint">Escala, voluntários para hora extra, consulta de horas extras, presença e férias.</p>
+      <p class="hint">Escala, nomes para convocação de hora extra, consulta de horas extras, presença e férias.</p>
       <div class="esc-abas" role="group" aria-label="Partes da escala" id="esc-abas"></div>
       <div id="esc-corpo"></div>
     </section>
@@ -1292,7 +1292,7 @@ function renderAgentes(){
   const q=$("#ag-busca").value.trim().toLowerCase();
   const ls=agentesTab.filter(a=>!q||a.matricula.includes(q)||a.nome.toLowerCase().includes(q)).sort((a,b)=>((b.perfil!=="Agente")-(a.perfil!=="Agente"))||a.nome.localeCompare(b.nome,"pt-BR"));
   const eu=gestor&&gestor.matricula;
-  T.innerHTML=ls.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Matrícula</th><th>Nome</th><th>Senha</th><th>Líder</th><th></th></tr></thead><tbody>${ls.slice(0,150).map(a=>{
+  T.innerHTML=ls.length?`<div class="q-wrap"><table class="q"><thead><tr><th>Matrícula</th><th>Nome</th><th>Senha</th><th>Perfil</th><th></th></tr></thead><tbody>${ls.slice(0,150).map(a=>{
     const protegido=!podeEditar&&a.perfil!=="Agente";
     return`<tr><td><b>${esc(a.matricula)}</b></td><td class="mot">${esc(a.nome||"–")}</td><td>${a.senhaAlterada?"Criada":"<span class=\"pend-tag\">inicial</span>"}</td>
     <td>${podeEditar?`<select data-perfil="${esc(a.matricula)}" aria-label="Perfil de ${esc(a.nome)}" style="min-height:36px;padding:4px 6px">${["Agente","Líder","Administrativo","Coordenador"].map(p=>`<option${p===a.perfil?" selected":""}>${p}</option>`).join("")}</select>`:esc(a.perfil)}</td>
@@ -1975,7 +1975,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function renderEsc(){
   const V=$("#esc-corpo");if(!V)return;
   if(!ESC){V.innerHTML=`<p class="empty">${sessao&&!sessao.token?"Para carregar, confirme sua senha: toque no botão “Confirme sua senha” no topo da tela.":escErro?esc(escErro):"Carregando…"}</p>`;return}
-  const abas=[["escala","Escala"],["vol","Voluntários"],["he","Horas extras"]];
+  const abas=[["escala","Escala"],["vol","Convocação"],["he","Horas extras"]];
   if(souGestor())abas.push(["pres","Presença"],["ferias","Férias"]);
   if(!abas.some(a=>a[0]===escAba))escAba="escala";
   $("#esc-abas").innerHTML=abas.map(([k,n])=>`<button type="button" data-aba="${k}" aria-pressed="${k===escAba}">${n}</button>`).join("");
@@ -2022,13 +2022,10 @@ function htmlVol(){
   const meu=ESC.voluntarios.find(v=>v.matricula===eu&&v.data===escData&&!v.retirado);
   const c=horasNa(eu,escData);
   let h=`<div class="kpis">${kpi("suas horas extras · "+nomeJanela(escData,modoComparar()),fmtH(c.h))}${kpi("fora do seu horário",c.fora+(c.fora===1?" vez":" vezes"))}</div>`;
-  h+=`<form id="vol-form" class="esc-box"><h3 class="sub" style="margin-top:0">Quero fazer hora extra</h3>
+  h+=`<form id="vol-form" class="esc-box"><h3 class="sub" style="margin-top:0">Nomes para convocação</h3>
+   <p class="hint">Coloque seu nome para ser convocado para hora extra no dia escolhido. O escalante decide o terminal, o período e o horário, conforme a necessidade de posto.</p>
    <fieldset><legend class="req">Dia</legend><div class="chips">${dias.map(x=>`<label class="chip"><input type="radio" name="esc-dia" value="${x}"${x===escData?" checked":""}><span>${curtoD(x)}</span></label>`).join("")}</div></fieldset>
-   <fieldset style="margin-top:12px"><legend class="req">Períodos em que pode trabalhar</legend><div class="chips">${PER_ORD.map(p=>`<label class="chip"><input type="checkbox" name="vol-per" value="${p}"${meu?(meu.periodos.split(",").includes(p)?" checked":""):(p===a.periodo?" checked":"")}><span>${p==="Corujão"?"Corujão":p} · ${PER_FDS[p].join("–")}${p===a.periodo?" · o seu":""}</span></label>`).join("")}</div></fieldset>
-   <p class="notice" id="vol-aviso" hidden style="margin:10px 0 0"></p>
-   <fieldset style="margin-top:12px"><legend>Aceita trabalhar em outro terminal?</legend><div class="chips">${[["meu","Só no meu"],["perto","Perto do meu"],["qualquer","Qualquer um"]].map(([k,n])=>`<label class="chip"><input type="radio" name="vol-aceita" value="${k}"${(meu?meu.aceita:"perto")===k?" checked":""}><span>${n}</span></label>`).join("")}</div></fieldset>
-   <div class="actions"><button type="submit" class="btn">${meu?"Atualizar":"Colocar meu nome como voluntário"}</button>${meu?'<button type="button" class="btn sec" id="vol-retirar">Tirar meu nome</button>':""}<span class="status" id="vol-status"></span></div>
-   <p class="hint" style="margin:8px 0 0">O app tenta colocar você no seu terminal e no seu horário${a.local?` (${esc(nomeLocal(codigo(a.local)))}${a.periodo?" · "+esc(a.periodo):""})`:""}.</p></form>`;
+   <div class="actions">${meu?'<span class="status ok">Seu nome está na lista deste dia.</span><button type="button" class="btn sec" id="vol-retirar">Tirar meu nome</button>':'<button type="submit" class="btn">Colocar meu nome para convocação</button>'}<span class="status" id="vol-status"></span></div></form>`;
   if(souEscalante())h+=htmlVolLista();
   return h;
 }
@@ -2038,10 +2035,10 @@ function htmlVolLista(){
   const heEq=dia.he?dia.he.split(","):[];
   const naoOf=ESC.agentes.filter(a=>(!heEq.length||heEq.includes(a.escala))&&a.escala&&!vs.some(v=>v.matricula===a.matricula)&&!emFerias(a.matricula,iso)).length;
   const rec=ESC.escala.filter(r=>r.presenca==="Recusou"&&r.data>=janela(iso,modoComparar())[0]&&r.data<=iso);
-  let h=`<h3 class="sub">Voluntários · ${curtoD(iso)} <span class="muted" style="font-weight:400">(${vs.length})</span></h3><p class="hint">Ordem justa: menos horas extras primeiro (${nomeJanela(iso,modoComparar())}); empate, matrícula mais antiga.</p>`;
-  h+=ord.length?`<div class="q-wrap"><table class="q"><thead><tr><th>#</th><th>Voluntário</th><th>Escala</th><th>Habitual</th><th>Períodos</th><th>Horas</th><th>Desloc.</th></tr></thead><tbody>${ord.map(({m,c},i)=>{const a=agPor(m)||{},v=vs.find(x=>x.matricula===m);const normalDia=dia.normal&&a.escala===dia.normal;
-    return`<tr${normalDia?' class="pend"':""}><td>${i+1}</td><td class="mot"><b>${esc(a.nome||v.nome)}</b> · ${esc(m)}${a.perfil==="Líder"?" · líder":""}${normalDia?"<br><small>equipe normal do dia</small>":""}</td><td>${esc(a.escala||"–")}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td>${esc(v.periodos.split(",").join(", "))}</td><td>${fmtH(c.h)}</td><td>${c.fora}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">Ninguém se ofereceu ainda para este dia.</p>`;
-  h+=`<p class="hint"><b>Não se ofereceram:</b> ${naoOf}${heEq.length?" (das escalas "+esc(heEq.join(" e "))+")":""}${rec.length?` · <b>Recusaram depois de escalados:</b> ${rec.map(r=>esc(r.nome)+" ("+curtoD(r.data)+")").join(", ")} · as horas contam como feitas`:""}</p>`;
+  let h=`<h3 class="sub">Nomes para convocação · ${curtoD(iso)} <span class="muted" style="font-weight:400">(${vs.length})</span></h3><p class="hint">O app sugere, e você decide terminal, período e horário. Ordem justa: menos horas extras primeiro (${nomeJanela(iso,modoComparar())}); empate, matrícula mais antiga.</p>`;
+  h+=ord.length?`<div class="q-wrap"><table class="q"><thead><tr><th>#</th><th>Nome</th><th>Escala</th><th>Habitual</th><th>Horas</th><th>Desloc.</th></tr></thead><tbody>${ord.map(({m,c},i)=>{const a=agPor(m)||{},v=vs.find(x=>x.matricula===m);const normalDia=dia.normal&&a.escala===dia.normal;
+    return`<tr${normalDia?' class="pend"':""}><td>${i+1}</td><td class="mot"><b>${esc(a.nome||v.nome)}</b> · ${esc(m)}${a.perfil==="Líder"?" · líder":""}${normalDia?"<br><small>equipe normal do dia</small>":""}</td><td>${esc(a.escala||"–")}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td>${fmtH(c.h)}</td><td>${c.fora}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">Ninguém colocou o nome ainda para este dia.</p>`;
+  h+=`<p class="hint"><b>Não colocaram o nome:</b> ${naoOf}${heEq.length?" (das escalas "+esc(heEq.join(" e "))+")":""}${rec.length?` · <b>Recusaram depois de escalados:</b> ${rec.map(r=>esc(r.nome)+" ("+curtoD(r.data)+")").join(", ")} · as horas contam como feitas`:""}</p>`;
   h+=`<div class="actions"><button type="button" class="btn" id="vol-distribuir"${ord.length?"":" disabled"}>Distribuir automaticamente</button></div><div id="vol-sugestao"></div>`;
   return h;
 }
@@ -2057,7 +2054,7 @@ function distribuir(iso){
   const por=(fn,motivo,cls)=>{for(const {m,c} of fila){if(usado.has(m))continue;const a=agPor(m)||{},v=vs.find(x=>x.matricula===m),pers=v.periodos.split(",");const r=fn(a,v,pers,c);if(r){usado.add(m);vaga[chave(r[0],r[1])]--;out.push({m,nome:a.nome||v.nome,local:r[0],periodo:r[1],motivo:typeof motivo==="function"?motivo(a,r,c):motivo,cls})}}};
   const livre=(c,p)=>vaga[chave(c,p)]>0;
   por((a,v,pers)=>{const c=codigo(a.local);return a.periodo&&pers.includes(a.periodo)&&livre(c,a.periodo)?[c,a.periodo]:null},"no seu local e horário","ok");
-  por((a,v,pers)=>{if(v.aceita==="meu"||!a.periodo||!pers.includes(a.periodo))return null;const c=codigo(a.local);const alt=Object.keys(vaga).map(k=>k.split("|")).find(([cc,pp])=>pp===a.periodo&&vaga[cc+"|"+pp]>0&&(v.aceita==="qualquer"||perto(c,cc)));return alt||null},(a,r)=>`terminal ${perto(codigo(a.local),r[0])?"próximo":"diferente"} (${codigo(a.local)} → ${r[0]})`,"azul");
+  por((a,v,pers)=>{if(v.aceita==="meu"||!a.periodo||!pers.includes(a.periodo))return null;const c=codigo(a.local);const ks=Object.keys(vaga).map(k=>k.split("|")).filter(([cc,pp])=>pp===a.periodo&&vaga[cc+"|"+pp]>0&&(v.aceita==="qualquer"||perto(c,cc)));return ks.find(([cc])=>perto(c,cc))||ks[0]||null},(a,r)=>`terminal ${perto(codigo(a.local),r[0])?"próximo":"diferente"} (${codigo(a.local)} → ${r[0]})`,"azul");
   fila=fila.slice().sort((x,y)=>x.c.fora-y.c.fora||x.c.h-y.c.h||Number(x.m)-Number(y.m));
   por((a,v,pers)=>{const c=codigo(a.local);for(const p of PER_ORD){if(!pers.includes(p)||p===a.periodo)continue;const alt=Object.keys(vaga).map(k=>k.split("|")).find(([cc,pp])=>pp===p&&vaga[cc+"|"+pp]>0&&(cc===c||(v.aceita!=="meu"&&(v.aceita==="qualquer"||perto(c,cc)))));if(alt)return alt}return null},(a,r,c)=>`horário diferente · ${c.fora+1}º deslocamento no período`,"laranja");
   const faltam=Object.entries(vaga).filter(([,n])=>n>0).map(([k,n])=>({local:k.split("|")[0],periodo:k.split("|")[1],n}));
@@ -2079,7 +2076,7 @@ function htmlHE(){
    <p class="hint">${esc(nomeJanela(ini,modo))} · ${fmtData(ini)} a ${fmtData(fim)}. Contam como feitas: horas trabalhadas, recusas depois de escalado e faltas sem justificativa. Afastado não conta. O contador recomeça a cada 6 meses; o histórico fica guardado.</p>
    <div class="kpis">${kpi("horas extras",fmtH(tot))}${kpi("média por pessoa",fmtH(lista.length?tot/lista.length:0))}${kpi("deslocamentos de horário",lista.reduce((s,x)=>s+x.c.fora,0))}</div>
    <div class="actions" style="margin:0 0 10px"><button type="button" class="btn sec" id="he-xlsx">Baixar planilha (Excel)</button></div>
-   <div class="q-wrap"><table class="q"><thead><tr><th>Funcionário</th><th>Escala</th><th>Habitual</th><th>Horas</th><th>Fora do horário</th><th>Outro terminal</th><th>Se ofereceu</th><th>Recusas</th><th>Faltas</th></tr></thead><tbody>${lista.map(({a,c})=>`<tr><td class="mot"><b>${esc(a.nome)}</b> · ${esc(a.matricula)}${a.perfil==="Líder"?" · líder":""}</td><td>${esc(a.escala)}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td><b>${fmtH(c.h)}</b></td><td>${c.fora}</td><td>${c.outro}</td><td>${c.vol} de ${fds.size}</td><td>${c.recusas}</td><td>${c.faltas}</td></tr>`).join("")}</tbody></table></div>`;
+   <div class="q-wrap"><table class="q"><thead><tr><th>Funcionário</th><th>Escala</th><th>Habitual</th><th>Horas</th><th>Fora do horário</th><th>Outro terminal</th><th>Colocou o nome</th><th>Recusas</th><th>Faltas</th></tr></thead><tbody>${lista.map(({a,c})=>`<tr><td class="mot"><b>${esc(a.nome)}</b> · ${esc(a.matricula)}${a.perfil==="Líder"?" · líder":""}</td><td>${esc(a.escala)}</td><td>${esc(a.local?codigo(a.local):"–")} · ${esc(a.periodo||"–")}</td><td><b>${fmtH(c.h)}</b></td><td>${c.fora}</td><td>${c.outro}</td><td>${c.vol} de ${fds.size}</td><td>${c.recusas}</td><td>${c.faltas}</td></tr>`).join("")}</tbody></table></div>`;
   return h;
 }
 ["#he-modo","#he-ref","#he-eq","#he-te"].forEach(s=>document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches(s))renderEscKeep()}));
@@ -2146,8 +2143,7 @@ document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#f
 const escSt=(id,txt,ok)=>{const s=$(id);if(s){s.className="status "+(ok?"ok":"err");s.textContent=txt}};
 $("#esc-corpo").addEventListener("submit",async e=>{
   e.preventDefault();const F=e.target;
-  if(F.id==="vol-form"){const pers=[...F.querySelectorAll('input[name="vol-per"]:checked')].map(x=>x.value);if(!pers.length)return escSt("#vol-status","Marque pelo menos um período.");
-    escSt("#vol-status","Enviando…",true);try{await api("voluntario",{tk:sessao.token,data:escData,periodos:pers,aceita:(F.querySelector('input[name="vol-aceita"]:checked')||{}).value});escMsg="Seu nome está na lista de voluntários de "+curtoD(escData)+".";await carregarEsc(true)}catch(x){escSt("#vol-status",msgErro(x))}}
+  if(F.id==="vol-form"){escSt("#vol-status","Enviando…",true);try{await api("voluntario",{tk:sessao.token,data:escData,periodos:PER_ORD,aceita:"qualquer"});escMsg="Seu nome está na lista para convocação de "+curtoD(escData)+".";await carregarEsc(true)}catch(x){escSt("#vol-status",msgErro(x))}}
   if(F.id==="fe-form"){const m=$("#fe-mat").value,d=+((F.querySelector('input[name="fe-dias"]:checked')||{}).value||0),s=$("#fe-saida").value;
     if(!m)return escSt("#fe-status","Escolha o agente da lista.");if(!d)return escSt("#fe-status","Escolha os dias.");if(!s)return escSt("#fe-status","Escolha a data de saída.");
     escSt("#fe-status","Salvando…",true);try{const r=await api("feriasSalvar",{tk:sessao.token,ferias:{id:$("#fe-id").value,matricula:m,dias:d,saida:s}});escMsg=`Férias lançadas: ${r.ferias.nome} sai ${fmtData(r.ferias.saida)} e volta ${fmtData(r.ferias.retorno)}.`;await carregarEsc(true)}catch(x){escSt("#fe-status",msgErro(x))}}
@@ -2175,7 +2171,7 @@ let sugestao=null;
 function mostrarSugestao(){
   sugestao=distribuir(escData);const S=$("#vol-sugestao");
   const {out,faltam,sobra}=sugestao;
-  S.innerHTML=`<div class="esc-box" style="margin-top:12px"><h3 class="sub" style="margin-top:0">Sugestão do app · confira antes de salvar</h3>${out.length?out.map((o,i)=>`<label class="sug ${o.cls}"><input type="checkbox" data-sug="${i}" checked> <span><b>${esc(nomeLocal(o.local))} · ${esc(o.periodo)}</b> ${PER_FDS[o.periodo].join("–")}<br>${esc(o.nome)} (${esc(o.m)}) · <i>${esc(o.motivo)}</i></span></label>`).join(""):'<p class="hint">Nenhum voluntário cabe nas vagas abertas.</p>'}
+  S.innerHTML=`<div class="esc-box" style="margin-top:12px"><h3 class="sub" style="margin-top:0">Sugestão do app · confira antes de salvar</h3>${out.length?out.map((o,i)=>`<label class="sug ${o.cls}"><input type="checkbox" data-sug="${i}" checked> <span><b>${esc(nomeLocal(o.local))} · ${esc(o.periodo)}</b> ${PER_FDS[o.periodo].join("–")}<br>${esc(o.nome)} (${esc(o.m)}) · <i>${esc(o.motivo)}</i></span></label>`).join(""):'<p class="hint">Ninguém da lista cabe nas vagas abertas.</p>'}
    ${faltam.length?`<p class="notice" style="margin-top:10px"><b>Continuam sem agente:</b> ${faltam.map(f=>esc(codigo(f.local))+" "+esc(f.periodo)+(f.n>1?" ("+f.n+")":"")).join(", ")}</p>`:""}
    ${sobra.length?`<p class="hint">Sem vaga para: ${sobra.map(a=>esc(a.nome||a.matricula)).join(", ")}</p>`:""}
    ${out.length?'<div class="actions"><button type="button" class="btn" id="sug-salvar">Salvar na escala</button><span class="status" id="sug-status"></span></div>':""}</div>`;
@@ -2185,7 +2181,7 @@ async function salvarSugestao(){
   const grupos={};for(const o of marc)(grupos[o.local+"|"+o.periodo]=grupos[o.local+"|"+o.periodo]||[]).push(o);
   escSt("#sug-status","Salvando…",true);
   try{for(const [k,os] of Object.entries(grupos)){const [c,p]=k.split("|");await api("escalaSalvar",{tk:sessao.token,data:escData,periodo:p,local:c,itens:os.map(o=>({matricula:o.m,tipo:"HE"}))})}
-    escMsg=`${marc.length} ${marc.length===1?"voluntário escalado":"voluntários escalados"} em hora extra.`;sugestao=null;escAba="escala";await carregarEsc(true)}
+    escMsg=`${marc.length} ${marc.length===1?"convocado escalado":"convocados escalados"} em hora extra.`;sugestao=null;escAba="escala";await carregarEsc(true)}
   catch(x){escSt("#sug-status",msgErro(x));await carregarEsc(true)}
 }
 /* --- Editor de um período (montar e corrigir) --- */
@@ -2212,7 +2208,7 @@ function edInfo(){
     let t=`Escala ${esc(a.escala||"–")} · habitual ${esc(a.local?codigo(a.local):"–")} ${esc(a.periodo||"")} · ${fmtH(c.h)} de hora extra em ${esc(nomeJanela(escData,modoComparar()))} · ${c.fora} ${c.fora===1?"deslocamento":"deslocamentos"}`;
     if(tp==="HE"){const vs=ESC.voluntarios.filter(v=>v.data===escData&&!v.retirado&&v.matricula!==m&&(agPor(v.matricula)||{}).escala===a.escala&&!escDoDia(escData).some(r=>r.matricula===v.matricula));
       const melhor=ordemJusta(vs.map(v=>v.matricula),escData).find(x=>x.c.h<c.h||(x.c.h===c.h&&Number(x.m)<Number(m)));
-      if(melhor){const b=agPor(melhor.m)||{};t+=`<br><span class="aviso-esc amarelo" style="display:block;margin-top:6px"><b>Atenção (não é proibido):</b> na mesma escala (${esc(a.escala)}), <b>${esc(b.nome)} (${esc(melhor.m)})</b> tem ${fmtH(melhor.c.h)} e é voluntário para este dia.${melhor.c.h===c.h?" Mesmas horas: a matrícula dele é mais antiga.":""}</span>`;fs.dataset.melhor=b.nome+" "+melhor.m+" com "+fmtH(melhor.c.h)}else delete fs.dataset.melhor}
+      if(melhor){const b=agPor(melhor.m)||{};t+=`<br><span class="aviso-esc amarelo" style="display:block;margin-top:6px"><b>Atenção (não é proibido):</b> na mesma escala (${esc(a.escala)}), <b>${esc(b.nome)} (${esc(melhor.m)})</b> tem ${fmtH(melhor.c.h)} e colocou o nome para convocação neste dia.${melhor.c.h===c.h?" Mesmas horas: a matrícula dele é mais antiga.":""}</span>`;fs.dataset.melhor=b.nome+" "+melhor.m+" com "+fmtH(melhor.c.h)}else delete fs.dataset.melhor}
     else delete fs.dataset.melhor;
     if(a.periodo&&a.periodo!==editor.p)t+=`<br><small>Fora do horário habitual (${esc(a.periodo)}).</small>`;
     P.innerHTML=t});
@@ -2270,7 +2266,7 @@ function planilhaFDS(){
   baixarBlob(xlsxBlob(abas),`escala-fim-de-semana-${dias.map(d=>fmtData(d).slice(0,5).replace("/","-")).join("-e-")}.xlsx`);
 }
 function abaHE(ini,fim,nome){
-  const L=[[{v:"HORAS EXTRAS · "+nome.toUpperCase(),s:"titulo"},"","","","","","","",""],[{v:"Funcionário",s:"cab"},{v:"Matr.",s:"cab"},{v:"Escala",s:"cab"},{v:"Horas",s:"cab"},{v:"Fora do horário",s:"cab"},{v:"Outro terminal",s:"cab"},{v:"Se ofereceu (dias)",s:"cab"},{v:"Recusas",s:"cab"},{v:"Faltas",s:"cab"}]];
+  const L=[[{v:"HORAS EXTRAS · "+nome.toUpperCase(),s:"titulo"},"","","","","","","",""],[{v:"Funcionário",s:"cab"},{v:"Matr.",s:"cab"},{v:"Escala",s:"cab"},{v:"Horas",s:"cab"},{v:"Fora do horário",s:"cab"},{v:"Outro terminal",s:"cab"},{v:"Colocou o nome (dias)",s:"cab"},{v:"Recusas",s:"cab"},{v:"Faltas",s:"cab"}]];
   ESC.agentes.filter(a=>a.escala).map(a=>({a,c:contaHE(a.matricula,ini,fim)})).sort((x,y)=>y.c.h-x.c.h||Number(x.a.matricula)-Number(y.a.matricula)).forEach(({a,c})=>L.push([a.nome,{v:Number(a.matricula)||a.matricula,s:"num"},a.escala,{v:Math.round(c.h*10)/10,s:"num"},{v:c.fora,s:"num"},{v:c.outro,s:"num"},{v:c.vol,s:"num"},{v:c.recusas,s:"num"},{v:c.faltas,s:"num"}]));
   return{nome:"Horas extras",larguras:[24,9,8,9,14,14,16,9,8],linhas:L,mesclar:["A1:I1"]};
 }
