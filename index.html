@@ -174,7 +174,48 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .mat-l+.mat-l{margin-top:10px}
 .mt{display:block;white-space:nowrap}.mt.ruim{color:var(--err);font-weight:700;white-space:normal}
 /* Vistoria */
-.letreiro .let-vist{grid-column:1/-1}
+.letreiro .let-vist{grid-column:span 1}@media (max-width:520px){.letreiro .let-vist{grid-column:1/-1}}
+/* Escala mensal */
+.em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.em-card{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.em-cab{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:var(--navy);color:#fff;font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.em-cab:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.em-env{font:700 11px/1 "Barlow",sans-serif;padding:4px 8px;border-radius:999px;background:#FFF1C2;color:#7A5300;white-space:nowrap}.em-env.ok{background:#DDF3E5;color:#1E6B3A}
+.em-per{padding:6px 12px 8px;border-top:1px solid var(--line)}.em-per>b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.em-nome{display:inline-block;margin:2px 8px 2px 0;font-size:14px;line-height:1.3}.em-nome small{color:var(--muted);font-size:11px}
+.em-nome.fer{background:#FFE9A8;color:#4A3500;border-radius:4px;padding:0 4px}.em-nome.mov{background:#DCE8F8;color:#0A2A52;border-radius:4px;padding:0 4px}.em-nome.lid{font-weight:600}
+.em-nome.fer small,.em-nome.mov small{color:inherit}
+.em-tit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}.em-tit h3{margin:0;font:700 19px/1.2 "Barlow Condensed",sans-serif}
+.em-dest{margin:6px 0 0;padding-left:18px}.em-dest li{margin:2px 0}
+table.q tr.em-fer td{background:rgba(255,194,26,.18)}
+.em-linha{margin:8px 0 0;padding-left:20px}.em-linha li{margin:0 0 6px}
+.em-ed-f{border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;background:var(--surface-2)}
+/* Quantitativo de informações */
+.inf-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.inf-est{font:700 12px/1 "Barlow",sans-serif;padding:5px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.inf-est.ok{background:#DDF3E5;color:#1E6B3A;border-color:#9CCFB0}.inf-est.err{background:#FDECEA;color:#B42318;border-color:#F1B5AE}.inf-est.alt{background:#FFF1C2;color:#7A5300;border-color:#F2C94C}.inf-est.fer{background:#E8F0FA;color:#0A2A52;border-color:#A9C3E6}
+.cont{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.cont{grid-template-columns:repeat(4,1fr)}}
+.cont-t{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}
+.cont-n{font-weight:700;font-size:15px}.cont-v{font:700 44px/1 "Barlow Condensed",sans-serif}
+.cont-mais{min-height:64px;border-radius:10px;border:0;background:var(--navy);color:#fff;font:700 28px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+.cont-mais:active{transform:scale(.97)}
+.cont-l{display:flex;gap:6px}.cont-l button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px "Barlow",sans-serif;cursor:pointer}
+.inf-tot{margin:12px 0 0;font-size:16px}.inf-tot b{font:700 26px "Barlow Condensed",sans-serif}
+/* Corujão */
+.coru-l{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface);overflow:hidden}
+.coru-l.falta{border-color:#F1B5AE}
+.coru-cab{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px}
+.coru-cab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.coru-cab span{flex:1;display:flex;flex-direction:column;line-height:1.25}.coru-cab small{color:var(--muted);font-size:13px}.coru-l.falta .coru-cab small{color:var(--err)}
+.coru-n{background:var(--sign);color:var(--sign-ink);font:700 20px/1 "Barlow Condensed",sans-serif;border-radius:6px;padding:7px 8px;min-width:50px;text-align:center}
+.coru-tot{font:700 22px/1 "Barlow Condensed",sans-serif}.coru-l.falta .coru-tot{color:var(--err)}
+.coru-b{padding:4px 12px 12px;border-top:1px solid var(--line)}
+table.coru-t td{white-space:nowrap}table.coru-t input{min-height:38px;padding:6px 7px}.coru-emb{border-color:var(--amber)!important;border-width:2px!important}
+.coru-h{display:flex;gap:10px;align-items:center;margin:6px 0}.coru-h label{min-width:84px}.coru-h input[name^="aitp"]{max-width:200px}
+.coru-fech{margin-top:16px}.coru-uso{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.coru-gm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.coru-gm input{max-width:170px}
+
 .vist-let{margin:8px 0 14px}
 .vist-let button{flex-direction:column;font-size:20px}
 .vist-let small{display:block;font:600 13px/1.2 "Barlow",sans-serif;margin-top:3px;text-shadow:none}
@@ -219,7 +260,8 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 .pres-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface)}
 .ed-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 #dlg-esc,#dlg-ficha{max-width:760px;width:calc(100% - 24px)}
-.sem-plantao #plantao-sec,.sem-plantao #letreiro button:not(.let-doc),.sem-plantao #painel-form,.sem-plantao #vist{display:none!important}
+.sem-plantao #plantao-sec,.sem-plantao #letreiro button:not(.let-doc):not(.let-info),.sem-plantao #painel-form,.sem-plantao #vist,.sem-plantao #coru{display:none!important}
+.sem-plantao #letreiro .let-info{grid-column:1/-1}
 .letreiro .let-doc{grid-column:span 1}.sem-plantao #letreiro{grid-template-columns:repeat(2,1fr)}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
 ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:8px}.cam-t{margin-top:3px;color:var(--ink);font-style:italic}
 .hist{white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px}
@@ -341,6 +383,17 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
       <div id="man-corpo"></div>
     </section>
 
+    <section class="panel" aria-labelledby="h-info" id="info" hidden>
+      <h2 id="h-info">Quantitativo de informações</h2>
+      <p class="hint">Toque em +1 a cada informação dada. No fim do período, feche o seu lançamento: a soma do terminal é atualizada na hora.</p>
+      <div id="info-corpo"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-coru" id="coru" hidden>
+      <h2 id="h-coru">Corujão</h2>
+      <p class="hint">Formulário da madrugada. O nome vem do plantão; os horários das viagens já vêm da programação de cada linha. Fica guardado no aparelho até você fechar.</p>
+      <div id="coru-corpo"></div>
+    </section>
+
     <section class="panel" aria-labelledby="h-form" id="painel-form">
       <h2 id="h-form"></h2>
       <p class="hint" id="form-hint"></p>
@@ -358,8 +411,8 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
   <!-- ===== ESCALA, HORAS EXTRAS E FÉRIAS ===== -->
   <div id="view-escala" hidden>
     <section class="panel">
-      <h2>Escala de fim de semana</h2>
-      <p class="hint">Escala, nomes para convocação de hora extra, consulta de horas extras, presença e férias.</p>
+      <h2>Escalas</h2>
+      <p class="hint">Escala mensal por terminal e período, escala de fim de semana, nomes para convocação de hora extra, horas extras, presença e férias.</p>
       <div class="esc-abas" role="group" aria-label="Partes da escala" id="esc-abas"></div>
       <div id="esc-corpo"></div>
     </section>
@@ -635,10 +688,12 @@ TIPOS.fechamento={nome:"Fechamento de plantão",tag:"FECHAMENTO",dica:"",campos:
   {k:"materiais",l:"Materiais",t:"area"},
   {k:"materiaisNaoOk",l:"Materiais com problema",t:"area"},
   {k:"observacao",l:"Observação",t:"area"}]};
+TIPOS.corujao={nome:"Corujão",tag:"CORUJÃO",dica:"",campos:[{k:"descricao",l:"Resumo",t:"area",full:1},{k:"total",l:"Passageiros",t:"num"},{k:"agente",l:"Agente",t:"text"},{k:"observacao",l:"Observação",t:"area"}]};
+TIPOS.informacoes={nome:"Quantitativo de informações",tag:"INFORMAÇÕES",dica:"",campos:[{k:"periodo",l:"Período",t:"text"},{k:"horarios",l:"Horários",t:"num"},{k:"itinerarios",l:"Itinerários",t:"num"},{k:"logradouros",l:"Logradouros",t:"num"},{k:"diversas",l:"Diversas",t:"num"},{k:"total",l:"Total",t:"num"}]};
 TIPOS.abertura={nome:"Abertura de plantão",tag:"ABERTURA",dica:"",campos:[{k:"agente",l:"Agente",t:"text"},{k:"aparelho",l:"Aparelho",t:"text"}]};
 const ORDEM=["alteracao","irregular","troca","reserva","extra","outra"];
 /* Tipos que aparecem em Registros e Estatísticas (o fechamento não fica no letreiro; a abertura só aparece em Admin → Plantões) */
-const ORDEM_REG=[...ORDEM,"fechamento"];
+const ORDEM_REG=[...ORDEM,"corujao","fechamento"];
 /* Registros antigos de "Viagens não realizadas" marcados como extra passam para o formulário Viagens extras. */
 function separarExtra(r){if(r&&NOME_CORRIGIDO[r.terminal])r={...r,terminal:NOME_CORRIGIDO[r.terminal]};if(r&&r.tipo==="alteracao"&&/^Extra/.test((r.dados||{}).tipoViagem||""))return{...r,tipo:"extra",tipoNome:"Viagens extras"};if(r&&r.tipo==="alteracao"&&r.tipoNome!=="Viagens não realizadas")return{...r,tipoNome:"Viagens não realizadas"};return r}
 
@@ -700,15 +755,16 @@ $("#btn-confirmar-plantao").addEventListener("click",()=>{
 });
 $("#btn-alterar-plantao").addEventListener("click",()=>{mostrarResumo(false);$("#c-terminal").focus()});
 /* Sair: com plantão aberto, primeiro o agente preenche o fechamento (rendição e materiais) */
-$("#btn-sair").addEventListener("click",()=>{
+$("#btn-sair").addEventListener("click",async()=>{
+  if(!(await conferirInfoAoSair()))return;
   if(plantaoAberto&&plantaoAbertoEm){abrirFechamento();return}
   if(!confirm("Sair? Quem for render entra com o próprio login e senha."))return;
   encerrarSessao("Sessão encerrada. Pronto para a próxima rendição.");
 });
 
 /* ---------- Letreiro ---------- */
-let tipoAtual=store.get("tipo");if(!TIPOS[tipoAtual]&&!["vistoria","relatorio","manutencao"].includes(tipoAtual))tipoAtual="troca";
-$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
+let tipoAtual=store.get("tipo");if(!ORDEM.includes(tipoAtual)&&!["vistoria","relatorio","manutencao","informacoes","corujao"].includes(tipoAtual))tipoAtual="troca";
+$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="informacoes" class="let-info" aria-pressed="false">Informações</button><button type="button" data-k="corujao" class="let-cor" aria-pressed="false">Corujão</button><button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
 $("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);renderForm()});
 
 /* ---------- Formulário ---------- */
@@ -777,6 +833,8 @@ function calcDiferenca(e){
   $("#f-diferenca").value=d;
 }
 function renderForm(manter){
+  const ehX=tipoAtual==="informacoes"||tipoAtual==="corujao";$("#info").hidden=tipoAtual!=="informacoes";$("#coru").hidden=tipoAtual!=="corujao";
+  if(ehX){$("#painel-form").hidden=true;$("#vist").hidden=true;$("#rel").hidden=true;$("#man").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="informacoes"){renderInfo();if(ehGestorSess()||semPlantao())carregarEM(hoje().slice(0,7))}else{renderCoru();if(!EMC[mesHoje()])carregarEM(mesHoje())}return}
   const ehD=tipoAtual==="relatorio"||tipoAtual==="manutencao";$("#rel").hidden=tipoAtual!=="relatorio";$("#man").hidden=tipoAtual!=="manutencao";
   if(ehD){$("#painel-form").hidden=true;$("#vist").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="relatorio"){renderRel();atualizarRelForm()}else renderMan();carregarDocs();return}
   const ehV=tipoAtual==="vistoria";$("#painel-form").hidden=ehV;$("#vist").hidden=!ehV;
@@ -842,6 +900,7 @@ setInterval(()=>{if(gestor&&Date.now()-gestor.uso>ADM_PARADO)sairGestor("Saída 
 document.addEventListener("pointerdown",gestorUso,{passive:true});document.addEventListener("keydown",gestorUso);
 let plantaoRegs=[],vadm=null;
 const VIEWS=["registrar","escala","registros","estatisticas","admin"];
+let infoRegs=[];
 let servidor=[], fila=[], registros=[], carregou=false, sincronizando=false, erroSync="", ultimaSync=0;
 
 function atualizarRegistros(){
@@ -849,7 +908,9 @@ function atualizarRegistros(){
   for(const r of fila)m.set(r.id,{...r,pendente:true});
   const todos=[...m.values()].map(separarExtra).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
   plantaoRegs=todos.filter(r=>r.tipo==="abertura"||r.tipo==="fechamento");
-  registros=todos.filter(r=>r.tipo!=="abertura");
+  registros=todos.filter(r=>r.tipo!=="abertura"&&r.tipo!=="informacoes");
+  infoRegs=todos.filter(r=>r.tipo==="informacoes");
+  if(typeof renderInfo==="function"&&tipoAtual==="informacoes"&&!$("#view-registrar").hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#info input,#info select")))renderInfo();
   renderLista();renderEstat();atualizarStatus();renderPlantoes();
   if(store.get("plantaoAparelho"))conferirTravaRemota();
 }
@@ -961,6 +1022,7 @@ function renderLista(){
     const linhas=[["Matrícula",r.matricula],["Tempo",r.tempo],...T.campos.filter(f=>f.k!=="data").map(f=>[f.l,r.dados&&r.dados[f.k]])].filter(([,x])=>x!==undefined&&x!=="");
     return`<article class="rec"><div class="rec-h"><span class="tag">${esc(T.tag)}</span><strong>${esc(r.terminal)} · ${esc(fmtData(r.data))}</strong>${r.pendente?'<span class="pend-tag">aguardando envio</span>':""}<span class="when">registrado ${esc(quando)}${r.editadoEm?" (editado)":""}</span></div>
     <dl>${linhas.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+    ${r.tipo==="corujao"?`<button type="button" class="lnk coru-reg-xls" data-id="${esc(r.id)}" style="margin-top:8px">Baixar o relatório do Corujão (planilha)</button>`:""}
     ${podeEditar&&!r.pendente?`<div class="acoes"><button class="edit" data-id="${esc(r.id)}">Editar registro</button><button class="del" data-id="${esc(r.id)}">Apagar registro</button></div>`:""}</article>`;
   };
   const lin=$("#f-lin").value,ter=$("#f-terminal").value;
@@ -1686,7 +1748,7 @@ function atualizarFech(){
 $("#fp-form").addEventListener("input",e=>{if(/^[qn]\d+$/.test(e.target.name)){const v=e.target.value.replace(/\D/g,"");if(v!==e.target.value)e.target.value=v}atualizarFech()});
 $("#fp-form").addEventListener("change",atualizarFech);
 $("#fp-cancelar").addEventListener("click",fecharPainelFech);
-$("#btn-fechar-plantao").addEventListener("click",abrirFechamento);
+$("#btn-fechar-plantao").addEventListener("click",async()=>{if(await conferirInfoAoSair())abrirFechamento()});
 function encerrarSessao(msg){
   fecharPainelFech();
   $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
@@ -1926,7 +1988,7 @@ function janela(iso,modo){const [y,m]=iso.split("-").map(Number);let a=m,b=m;if(
   const ini=`${y}-${String(a).padStart(2,"0")}-01`,fim=isoD(new Date(y,b,0,12));return[ini,fim]}
 const nomeJanela=(iso,modo)=>{const [y,m]=iso.split("-").map(Number);if(modo==="mes")return MESES[m-1]+" de "+y;if(modo==="bimestre"){const a=m%2?m:m-1;return MESES[a-1]+" e "+MESES[a]+" de "+y}return(m<=6?"1º":"2º")+" semestre de "+y};
 
-let ESC=null,escAt=0,escCarregando=false,escErro="",escAba=store.get("escAba")||"escala",escData="",escMsg="";
+let ESC=null,escAt=0,escCarregando=false,escErro="",escAba=store.get("escAba2")||"mensal",escData="",escMsg="";
 banco.get("esc").then(v=>{if(v&&!ESC){ESC=v;renderAvisosEsc();if(!$("#view-escala").hidden)renderEsc()}});
 const souEscalante=()=>!!(ESC&&ESC.eu&&ESC.eu.escalante),souGestor=()=>!!(ESC&&ESC.eu&&ESC.eu.gestor);
 const agPor=m=>ESC&&ESC.agentes.find(a=>a.matricula===String(m));
@@ -1987,16 +2049,17 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function renderEsc(){
   const V=$("#esc-corpo");if(!V)return;
   if(!ESC){V.innerHTML=`<p class="empty">${sessao&&!sessao.token?"Para carregar, confirme sua senha: toque no botão “Confirme sua senha” no topo da tela.":escErro?esc(escErro):"Carregando…"}</p>`;return}
-  const abas=[["escala","Escala"],["vol","Convocação"],["he","Horas extras"]];
+  const abas=[["mensal","Escala mensal"],["escala","Fim de semana"],["vol","Convocação"],["he","Horas extras"]];
   if(souGestor())abas.push(["pres","Presença"],["ferias","Férias"]);
-  if(!abas.some(a=>a[0]===escAba))escAba="escala";
+  if(!abas.some(a=>a[0]===escAba))escAba="mensal";
   $("#esc-abas").innerHTML=abas.map(([k,n])=>`<button type="button" data-aba="${k}" aria-pressed="${k===escAba}">${n}</button>`).join("");
   if(!escData){const [s,d]=proxFDS();escData=new Date().getDay()===0?d:s}
-  const f={escala:htmlEscala,vol:htmlVol,he:htmlHE,pres:htmlPres,ferias:htmlFerias}[escAba];
+  if(escAba==="mensal"&&!EMC[emMes])carregarEM(emMes);
+  const f={mensal:htmlMensal,escala:htmlEscala,vol:htmlVol,he:htmlHE,pres:htmlPres,ferias:htmlFerias}[escAba];
   V.innerHTML=(escMsg?`<p class="status ok" style="margin:0 0 10px">${esc(escMsg)}</p>`:"")+(escErro?`<p class="notice">${esc(escErro)}</p>`:"")+f();
   if(escAba==="ferias")atualizarFeriasForm();
 }
-$("#esc-abas").addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(!b)return;escAba=b.dataset.aba;store.set("escAba",escAba);escMsg="";renderEsc()});
+$("#esc-abas").addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(!b)return;escAba=b.dataset.aba;store.set("escAba2",escAba);escMsg="";renderEsc()});
 const seletorDia=()=>{const [s,d]=proxFDS();return`<div class="filters" style="align-items:end"><div class="chips" style="grid-column:1/-1">${[s,d,somaD(s,7),somaD(d,7)].map(x=>`<label class="chip"><input type="radio" name="esc-dia" value="${x}"${x===escData?" checked":""}><span>${curtoD(x)}</span></label>`).join("")}</div><label class="f">Outro dia (feriado)<input type="date" id="esc-outro" value="${escData}"></label></div>`};
 document.addEventListener("change",e=>{if(e.target.name==="esc-dia"||e.target.id==="esc-outro"){escData=e.target.value;escMsg="";renderEsc()}});
 
@@ -2548,6 +2611,484 @@ const semPlantao=()=>!!(sessao&&["Coordenador","Administrativo"].includes(sessao
 function aplicarSemPlantao(){const s=semPlantao();document.body.classList.toggle("sem-plantao",s);const n=$("#sem-plantao-nota");if(n)n.hidden=!s}
 
 /* ---------- Navegação ---------- */
+/* =====================================================================
+   ESCALA MENSAL (por terminal e período; o líder edita, todos consultam)
+   ===================================================================== */
+const EM_TERMS=[...TERMINAIS.map(t=>codigo(t)).filter(c=>/^T\d\d$/.test(c)).sort(),"ADM","AFA"];
+const emNomeT=c=>c==="ADM"?"Administrativo":c==="AFA"?"Afastados":nomeLocal(c);
+const EM_PERS=["1º","2º","3º","Corujão",""],emPerNome=p=>p?(p==="Corujão"?"Corujão":p+" período"):"Sem período";
+const mesHoje=()=>hoje().slice(0,7);
+const mesSoma=(m,n)=>{const [y,mm]=m.split("-").map(Number),d=new Date(y,mm-1+n,1,12);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const fimMes=m=>somaD(mesSoma(m,1)+"-01",-1);
+const nomeMes=m=>{const [y,mm]=m.split("-").map(Number);return MESES[mm-1]+" de "+y};
+const EMC={};let emMes=store.get("emMes")||mesHoje(),emTerm=store.get("emTerm")||"",emBusca="",emCarr=false,emErro="",emEd=null,emMsg="";
+if(!/^\d{4}-\d{2}$/.test(emMes)||emMes<mesSoma(mesHoje(),-3))emMes=mesHoje();
+async function carregarEM(mes,forcar){
+  mes=mes||emMes;const c=EMC[mes];
+  if(!sessao||!sessao.token||!API_OK)return c;
+  if(!forcar&&c&&Date.now()-c._at<60000)return c;
+  if(!c){const v=await banco.get("em_"+mes);if(v&&!EMC[mes])EMC[mes]=Object.assign(v,{_at:0})}
+  if(!navigator.onLine){emErro=EMC[mes]?"":"Sem internet.";return EMC[mes]}
+  if(emCarr)return EMC[mes];
+  emCarr=true;const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API_URL+"?acao=escMes&mes="+mes+"&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{signal:ctl.signal,redirect:"follow"});const d=await r.json();
+    if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});
+    d._at=Date.now();EMC[mes]=d;emErro="";banco.set("em_"+mes,d)}
+  catch(e){emErro=tokenRecusado(e)?"Confirme sua senha no aviso do topo.":msgErro(e)}
+  finally{clearTimeout(t);emCarr=false}
+  if(escAba==="mensal"&&!$("#view-escala").hidden)renderEsc();
+  if(tipoAtual==="informacoes"&&!$("#view-registrar").hidden)renderInfo();
+  return EMC[mes];
+}
+/* Linhas do mês com início e fim calculados: a linha termina no dia anterior à próxima mudança do agente */
+function emLinhas(D,mes){
+  if(!D)return[];const ls=D.linhas.filter(x=>x.mes===mes).map(x=>({...x})),fm=fimMes(mes),ini=mes+"-01";
+  const por={};ls.filter(x=>x.funcao!=="Líder").forEach(x=>(por[x.matricula]=por[x.matricula]||[]).push(x));
+  for(const m in por){const v=por[m].sort((a,b)=>String(a.desde||"").localeCompare(String(b.desde||"")));
+    v.forEach((x,i)=>{x.ini=x.desde||ini;x.fim=v[i+1]?somaD(v[i+1].desde||ini,-1):fm;x.antes=v[i-1]||null;x.depois=v[i+1]||null})}
+  ls.forEach(x=>{if(!x.ini){x.ini=ini;x.fim=fm}});
+  return ls;
+}
+const emFer=(D,m)=>D?D.ferias.filter(f=>f.matricula===String(m)):[];
+const emFerNa=(D,x)=>emFer(D,x.matricula).some(f=>!(f.ultimo<x.ini||f.saida>x.fim));
+const emPodeT=(D,t)=>!!(D&&D.eu&&D.eu.gestor&&(!D.eu.terminais||D.eu.terminais.includes(t)||t==="ADM"||t==="AFA"));
+const emSitu=(D,x)=>{const s=[];
+  if(x.antes)s.push(`veio de ${x.antes.terminal} em ${fmtData(x.ini).slice(0,5)}`);
+  if(x.depois)s.push(`vai para ${x.depois.terminal} em ${fmtData(x.depois.ini).slice(0,5)}`);
+  for(const f of emFer(D,x.matricula))if(!(f.ultimo<x.ini||f.saida>x.fim))s.push(`férias ${fmtData(f.saida).slice(0,5)} a ${fmtData(f.ultimo).slice(0,5)}`);
+  if(x.obs)s.push(x.obs);return s};
+const emHor=x=>x.entrada&&x.saida?x.entrada+"–"+x.saida:"";
+const emOrd=(a,b)=>(a.funcao==="Líder")-(b.funcao==="Líder")||a.nome.localeCompare(b.nome,"pt-BR");
+function htmlMensal(){
+  const D=EMC[emMes];
+  const topo=`<div class="filters em-filtros"><label class="f">Mês<input type="month" id="em-mes" value="${emMes}"></label>
+    <label class="f">Terminal<select id="em-term"><option value="">Quem está onde (todos)</option>${EM_TERMS.map(c=>`<option value="${c}"${c===emTerm?" selected":""}>${esc(emNomeT(c))}</option>`).join("")}</select></label>
+    <label class="f">Buscar nome ou matrícula<input id="em-busca" value="${esc(emBusca)}" placeholder="Ex.: Maia ou 4352" autocomplete="off"></label></div>`;
+  if(!D)return topo+`<p class="empty">${emErro?esc(emErro):"Carregando a escala de "+esc(nomeMes(emMes))+"…"}</p>`;
+  const ls=emLinhas(D,emMes),gest=!!(D.eu&&D.eu.gestor);
+  const fer=D.feriados.length?`<div class="aviso-esc amarelo"><b>Feriados de ${esc(nomeMes(emMes))}:</b> ${D.feriados.map(f=>`${curtoD(f.data)}${f.nome?" · "+esc(f.nome):""}`).join(" — ")}</div>`:"";
+  let h=topo+(emMsg?`<p class="status ok" style="margin:0 0 10px">${esc(emMsg)}</p>`:"")+(emErro?`<p class="notice">${esc(emErro)}</p>`:"")+fer;
+  if(!ls.length){
+    h+=`<p class="empty">A escala de ${esc(nomeMes(emMes))} ainda não foi aberta.</p>`;
+    if(gest)h+=`<button type="button" class="btn" id="em-abrir">Abrir a escala de ${esc(nomeMes(emMes))}</button><p class="hint" style="margin-top:8px">Ela vem preenchida com o mês anterior (ou com o cadastro, se for o primeiro mês). Quem estiver de férias ou afastado aparece em destaque.</p><span class="status" id="em-st"></span>`;
+    return h;
+  }
+  if(emEd)return h+htmlEmEditor(D,ls);
+  const q=emBusca.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  if(q)return h+htmlEmBusca(D,ls,q);
+  if(!emTerm)return h+htmlEmTodos(D,ls)+`<div class="actions"><button type="button" class="btn sec" id="em-xls">Baixar a escala do mês (planilha)</button></div>`;
+  return h+htmlEmTerm(D,ls,emTerm);
+}
+function htmlEmTodos(D,ls){
+  const card=t=>{const r=ls.filter(x=>x.terminal===t);if(!r.length)return"";
+    const pers=EM_PERS.filter(p=>r.some(x=>x.periodo===p)),e=D.envios.find(x=>x.terminal===t);
+    return`<article class="em-card"><button type="button" class="em-cab" data-emt="${t}"><span>${esc(emNomeT(t))}</span>${t.startsWith("T")?`<span class="em-env${e?" ok":""}">${e?"Enviada":"Rascunho"}</span>`:""}</button>
+      ${pers.map(p=>`<div class="em-per"><b>${esc(emPerNome(p))}</b>${r.filter(x=>x.periodo===p).sort(emOrd).map(x=>{const s=emSitu(D,x),fe=emFerNa(D,x);
+        return`<span class="em-nome${fe?" fer":""}${x.antes||x.depois?" mov":""}${x.funcao==="Líder"?" lid":""}" title="${esc(s.join(" · "))}">${esc(x.nome)}${x.funcao==="Líder"?" <small>líder</small>":x.funcao==="Informações"?" <small>inf.</small>":""}${x.antes?` <small>desde ${fmtData(x.ini).slice(0,5)}</small>`:""}${x.depois?` <small>até ${fmtData(x.fim).slice(0,5)}</small>`:""}${fe?" <small>férias</small>":""}</span>`}).join("")}</div>`).join("")}</article>`};
+  return`<p class="hint">Toque no nome do terminal para ver os detalhes${D.eu&&D.eu.gestor?" e editar":""}. <span class="em-nome fer">férias</span> <span class="em-nome mov">mudou de terminal no mês</span></p><div class="em-grid">${EM_TERMS.map(card).join("")}</div>`;
+}
+function htmlEmTerm(D,ls,t){
+  const r=ls.filter(x=>x.terminal===t),pode=emPodeT(D,t),e=D.envios.find(x=>x.terminal===t),dest=[];
+  for(const x of r){for(const f of emFer(D,x.matricula))if(!(f.ultimo<x.ini||f.saida>x.fim))dest.push(`<li><b>${esc(x.nome)}</b> · ${esc(x.matricula)} · férias de ${fmtData(f.saida)} a ${fmtData(f.ultimo)} · volta ${fmtData(f.retorno)}</li>`);
+    if(x.antes)dest.push(`<li><b>${esc(x.nome)}</b> veio de ${esc(emNomeT(x.antes.terminal))} · aqui a partir de ${fmtData(x.ini)}</li>`);
+    if(x.depois)dest.push(`<li><b>${esc(x.nome)}</b> foi para ${esc(emNomeT(x.depois.terminal))} em ${fmtData(x.depois.ini)} · aqui até ${fmtData(x.fim)}</li>`)}
+  const pers=EM_PERS.filter(p=>r.some(x=>x.periodo===p)||(pode&&p&&t.startsWith("T")&&p!=="Corujão"));
+  let h=`<div class="em-tit"><h3>${esc(emNomeT(t))} · ${esc(nomeMes(emMes))}</h3>${t.startsWith("T")?`<span class="em-env${e?" ok":""}">${e?"Enviada por "+esc(e.por)+" em "+esc(e.em):"Rascunho"}</span>`:""}</div>`;
+  if(dest.length)h+=`<div class="aviso-esc azul"><b>Em destaque</b><ul class="em-dest">${dest.join("")}</ul></div>`;
+  for(const p of pers){const g=r.filter(x=>x.periodo===p).sort(emOrd);
+    h+=`<h3 class="q-tit">${esc(emPerNome(p))} <span>${g.length}</span></h3><div class="q-wrap"><table class="q em-t"><thead><tr><th>Nome</th><th>Matr.</th><th>Pref.</th><th>Esc.</th><th>Horário</th><th>Situação</th>${pode?"<th></th>":""}</tr></thead><tbody>`+
+      g.map(x=>`<tr${emFerNa(D,x)?' class="em-fer"':""}><td><b>${esc(x.nome)}</b>${x.funcao!=="Agente"?` <small>${esc(x.funcao==="Líder"?"líder":"informações")}</small>`:""}</td><td>${esc(x.matricula)}</td><td>${esc(x.prefixo)}</td><td>${esc(x.escala)}</td><td>${esc(emHor(x))}</td><td class="mot">${esc(emSitu(D,x).join(" · "))}</td>${pode?`<td><button type="button" class="edit em-ed" data-id="${esc(x.id)}">Editar</button></td>`:""}</tr>`).join("")+`</tbody></table></div>`+
+      (pode?`<button type="button" class="lnk em-novo" data-per="${esc(p)}" style="margin:6px 0 4px">+ Incluir agente no ${esc(emPerNome(p))}</button>`:"")}
+  h+=`<div class="actions"><button type="button" class="btn sec" id="em-xls">Baixar planilha deste terminal</button>${pode&&t.startsWith("T")?`<button type="button" class="btn" id="em-enviar">${e?"Enviar de novo ao coordenador":"Enviar ao coordenador"}</button>`:""}<button type="button" class="lnk" id="em-voltar">Ver todos os terminais</button><span class="status" id="em-st"></span></div>`;
+  return h;
+}
+function htmlEmBusca(D,ls,q){
+  const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const mats=[...new Set([...ls,...D.agentes].filter(x=>nrm(x.nome).includes(q)||String(x.matricula).startsWith(q)).map(x=>String(x.matricula)))].slice(0,30);
+  if(!mats.length)return`<p class="empty">Ninguém encontrado com “${esc(emBusca)}”.</p>`;
+  return mats.map(m=>{const r=ls.filter(x=>x.matricula===m).sort((a,b)=>a.ini.localeCompare(b.ini)||(a.funcao==="Líder")-(b.funcao==="Líder")),a=D.agentes.find(x=>x.matricula===m)||r[0]||{},fe=emFer(D,m);
+    return`<article class="rec"><div class="rec-h"><strong>${esc(a.nome)} · ${esc(m)}</strong>${a.prefixo?`<span class="when">prefixo ${esc(a.prefixo)}${a.escala?" · escala "+esc(a.escala):""}</span>`:""}</div>
+      ${r.length?`<ol class="em-linha">${r.map(x=>`<li><b>${esc(emNomeT(x.terminal))}</b> · ${esc(emPerNome(x.periodo))}${x.funcao!=="Agente"?" · "+esc(x.funcao):""}${emHor(x)?" · "+esc(emHor(x)):""}<br><small>${x.funcao==="Líder"?"o mês todo":fmtData(x.ini)+" a "+fmtData(x.fim)}</small> <button type="button" class="lnk em-ir" data-t="${esc(x.terminal)}">ver terminal</button></li>`).join("")}</ol>`:`<p class="hint" style="margin:6px 0 0">Não está na escala de ${esc(nomeMes(emMes))}.</p>`}
+      ${fe.map(f=>`<div class="aviso-esc verde" style="margin:8px 0 0">Férias de ${fmtData(f.saida)} a ${fmtData(f.ultimo)} · volta ${fmtData(f.retorno)}</div>`).join("")}</article>`}).join("");
+}
+function htmlEmEditor(D,ls){
+  const x=emEd.id?ls.find(r=>r.id===emEd.id):null,v=x||emEd,termsOk=EM_TERMS.filter(t=>emPodeT(D,t));
+  const ag=D.agentes.filter(a=>a.perfil!=="Coordenador").sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  return`<form id="em-form" class="em-ed-f" novalidate><h3 class="q-tit">${x?"Editar "+esc(x.nome):"Incluir agente"} · ${esc(nomeMes(emMes))}</h3>
+    <div class="grid">
+    <label class="f full"><span class="req">Agente</span><input name="ag" list="em-ags" value="${v.matricula?esc((D.agentes.find(a=>a.matricula===v.matricula)||{nome:v.nome}).nome+" · "+v.matricula):""}" ${x?"readonly":""} placeholder="Nome ou matrícula" autocomplete="off"><datalist id="em-ags">${ag.map(a=>`<option value="${esc(a.nome+" · "+a.matricula)}">`).join("")}</datalist></label>
+    <label class="f"><span class="req">Terminal</span><select name="terminal">${termsOk.map(t=>`<option value="${t}"${t===(v.terminal||emTerm)?" selected":""}>${esc(emNomeT(t))}</option>`).join("")}</select></label>
+    <label class="f">Período<select name="periodo">${EM_PERS.map(p=>`<option value="${esc(p)}"${p===(v.periodo??"")?" selected":""}>${esc(emPerNome(p))}</option>`).join("")}</select></label>
+    <label class="f">Função<select name="funcao">${["Agente","Informações","Líder"].map(p=>`<option${p===(v.funcao||"Agente")?" selected":""}>${p}</option>`).join("")}</select></label>
+    <label class="f">Entrada<input type="time" name="entrada" value="${esc(v.entrada||"")}"></label>
+    <label class="f">Saída<input type="time" name="saida" value="${esc(v.saida||"")}"></label>
+    <label class="f"><span>Neste terminal a partir de <span class="opc">(vazio = desde o dia 1)</span></span><input type="date" name="desde" min="${emMes}-01" max="${fimMes(emMes)}" value="${esc(v.desde||"")}"></label>
+    <label class="f full">Observação <span class="opc">(opcional)</span><input name="obs" maxlength="200" value="${esc(v.obs||"")}"></label>
+    <label class="full" style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" name="substituir" style="width:auto;min-height:0;margin-top:4px"><span>A escala anterior estava errada: ele fica <b>aqui o mês todo</b> (tira do outro terminal)</span></label>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Mudou de terminal no meio do mês? Inclua o agente aqui com a data de início. No terminal antigo ele sai sozinho no dia anterior, e os dois terminais mostram a mudança.</p>
+    <div class="actions"><button type="submit" class="btn">Salvar</button>${x?`<button type="button" class="btn sec" id="em-tirar">Tirar deste terminal</button>`:""}<button type="button" class="btn sec" id="em-cancelar">Cancelar</button><span class="status" id="em-st"></span></div></form>`;
+}
+document.addEventListener("change",e=>{
+  if(e.target.id==="em-mes"&&/^\d{4}-\d{2}$/.test(e.target.value)){emMes=e.target.value;store.set("emMes",emMes);emMsg="";emEd=null;renderEsc();carregarEM(emMes)}
+  if(e.target.id==="em-term"){emTerm=e.target.value;store.set("emTerm",emTerm);emMsg="";emEd=null;renderEsc()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="em-busca"){emBusca=e.target.value;emEd=null;renderEscKeep()}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("#em-abrir,#em-xls,#em-enviar,#em-voltar,#em-cancelar,#em-tirar,.em-cab,.em-ed,.em-novo,.em-ir");if(!b)return;
+  const D=EMC[emMes],topo=()=>$("#esc-corpo").scrollIntoView({block:"start"});
+  if(b.classList.contains("em-cab")||b.classList.contains("em-ir")){emTerm=b.dataset.emt||b.dataset.t;emBusca="";store.set("emTerm",emTerm);emMsg="";renderEsc();topo();return}
+  if(b.id==="em-voltar"){emTerm="";store.set("emTerm","");emMsg="";renderEsc();return}
+  if(b.id==="em-cancelar"){emEd=null;renderEsc();return}
+  if(b.classList.contains("em-ed")){emEd={id:b.dataset.id};emMsg="";renderEsc();topo();return}
+  if(b.classList.contains("em-novo")){emEd={terminal:emTerm,periodo:b.dataset.per,funcao:"Agente",entrada:"",saida:""};emMsg="";renderEsc();topo();return}
+  if(b.id==="em-xls"){planilhaEM(emTerm);return}
+  const st=t=>{const s=$("#em-st");if(s){s.className="status";s.textContent=t}};
+  try{
+    if(b.id==="em-abrir"){b.disabled=true;st("Abrindo…");const r=await api("escMesAbrir",{tk:sessao.token,mes:emMes});emMsg=r.ja?"A escala já estava aberta.":`Escala de ${nomeMes(emMes)} aberta com ${r.linhas} linhas. Confira os destaques e edite o que mudou.`;await carregarEM(emMes,true);renderEsc();return}
+    if(b.id==="em-enviar"){b.disabled=true;st("Enviando…");await api("escMesEnviar",{tk:sessao.token,mes:emMes,terminal:emTerm});emMsg=`Escala de ${emNomeT(emTerm)} enviada ao coordenador.`;await carregarEM(emMes,true);renderEsc();return}
+    if(b.id==="em-tirar"){const x=emLinhas(D,emMes).find(r=>r.id===emEd.id);if(!x||!confirm(`Tirar ${x.nome} de ${emNomeT(x.terminal)} (${emPerNome(x.periodo)})?`))return;
+      b.disabled=true;await api("escMesSalvar",{tk:sessao.token,mes:emMes,item:{id:x.id},remover:true});emEd=null;emMsg=`${x.nome} saiu de ${emNomeT(x.terminal)}.`;await carregarEM(emMes,true);renderEsc();return}
+  }catch(er){b.disabled=false;const s=$("#em-st");if(s){s.className="status err";s.textContent=tokenRecusado(er)?"Confirme sua senha no aviso do topo.":msgErro(er)}}
+});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="em-form")return;e.preventDefault();
+  const F=e.target,D=EMC[emMes],s=$("#em-st");s.className="status";
+  const m=(/·\s*(\d+)\s*$/.exec(F.ag.value)||/^\s*(\d+)\s*$/.exec(F.ag.value)||[])[1];
+  const err=t=>{s.className="status err";s.textContent=t};
+  if(!m||!D.agentes.some(a=>a.matricula===m))return err("Escolha o agente da lista.");
+  const item={id:emEd.id||"",terminal:F.terminal.value,periodo:F.periodo.value,funcao:F.funcao.value,matricula:m,entrada:F.entrada.value,saida:F.saida.value,desde:F.desde.value,obs:F.obs.value.trim()};
+  if((item.entrada&&!item.saida)||(!item.entrada&&item.saida))return err("Preencha entrada e saída, ou deixe as duas vazias.");
+  s.textContent="Salvando…";F.querySelector('button[type="submit"]').disabled=true;
+  try{const r=await api("escMesSalvar",{tk:sessao.token,mes:emMes,item,substituir:F.substituir.checked});
+    emEd=null;emMsg=`${r.linha.nome} salvo em ${emNomeT(r.linha.terminal)}${r.linha.desde?" a partir de "+fmtData(r.linha.desde):""}.`;emTerm=r.linha.terminal;store.set("emTerm",emTerm);
+    await carregarEM(emMes,true);renderEsc()}
+  catch(er){F.querySelector('button[type="submit"]').disabled=false;err(tokenRecusado(er)?"Confirme sua senha no aviso do topo.":msgErro(er))}
+});
+function planilhaEM(t){
+  const D=EMC[emMes];if(!D)return;const ls=emLinhas(D,emMes),ts=t?[t]:EM_TERMS.filter(c=>ls.some(x=>x.terminal===c));
+  const abas=ts.map(c=>{const r=ls.filter(x=>x.terminal===c),L=[],M=[];
+    L.push([{v:`ESCALA MENSAL · ${nomeMes(emMes).toUpperCase()} · ${emNomeT(c).toUpperCase()}`,s:"titulo"}]);M.push("A1:H1");
+    L.push([{v:"DEPTO. DE FISCALIZAÇÃO E OPERAÇÃO DE TERMINAIS - DOFR",s:"cab"}]);M.push("A2:H2");
+    if(D.feriados.length){L.push([{v:"Feriados: "+D.feriados.map(f=>fmtData(f.data)+(f.nome?" "+f.nome:"")).join(" · "),s:"esp"}]);M.push(`A${L.length}:H${L.length}`)}
+    for(const p of EM_PERS){const g=r.filter(x=>x.periodo===p).sort(emOrd);if(!g.length)continue;
+      L.push([]);L.push(Array.from({length:8},(_,i)=>({v:i?"":emPerNome(p).toUpperCase(),s:"faixa"})));
+      L.push(["Nome","Matrícula","Prefixo","Escala","Entrada","Saída","Função","Situação"].map(v=>({v,s:"dia"})));
+      g.forEach(x=>{const st=emFerNa(D,x)?"heEsp":x.antes||x.depois?"he":"normal";
+        L.push([{v:x.nome,s:st},{v:Number(x.matricula)||x.matricula,s:"num"},{v:Number(x.prefixo)||x.prefixo,s:"num"},x.escala,x.entrada,x.saida,x.funcao,{v:emSitu(D,x).join(" · "),s:st}])})}
+    return{nome:c+" "+emNomeT(c).replace(/^T\d\d · /,""),linhas:L,mesclar:M,larguras:[24,11,10,8,9,9,13,52]}});
+  baixarBlob(xlsxBlob(abas),`escala-mensal-${emMes}${t?"-"+t:""}.xlsx`);
+}
+
+/* =====================================================================
+   QUANTITATIVO DE INFORMAÇÕES (cada agente fecha o próprio lançamento por período)
+   ===================================================================== */
+const INF_TIPOS=[["horarios","Horários"],["itinerarios","Itinerários"],["logradouros","Logradouros"],["diversas","Diversas"]];
+const INF_PERS=["1º","2º","3º","Corujão"];
+let infoPer="",infoAba="lancar",infoDia="",infoTerm="",infoMes="",infoMsg="";
+const perAgora=()=>{const h=new Date().getHours();return h<5?"Corujão":h<11?"1º":h<17?"2º":h<23?"3º":"Corujão"};
+const ehGestorSess=()=>!!(sessao&&["Líder","Coordenador"].includes(sessao.perfil));
+const perTxt=p=>p==="Corujão"?"Corujão":p+" período";
+const infoChave=(m,d,p)=>`info:${m}:${d}:${p}`;
+function infoRasc(m,d,p){const v=store.get(infoChave(m,d,p));return v&&typeof v==="object"?v:{horarios:0,itinerarios:0,logradouros:0,diversas:0,fechado:null}}
+const infoTot=v=>INF_TIPOS.reduce((s,[k])=>s+(Number(v[k])||0),0);
+const infoMudou=v=>infoTot(v)>0&&(!v.fechado||INF_TIPOS.some(([k])=>Number(v[k])!==Number(v.fechado[k])));
+/* Lançamentos válidos: o último de cada agente no dia, terminal e período */
+function infoValidos(f){const m=new Map();for(const r of infoRegs.filter(f).sort((a,b)=>(a.ts||a.criadoEm||0)-(b.ts||b.criadoEm||0)))m.set(r.matricula+"|"+r.data+"|"+r.terminal+"|"+(r.dados||{}).periodo,r);return[...m.values()]}
+const infoSoma=rs=>{const o={horarios:0,itinerarios:0,logradouros:0,diversas:0,total:0};for(const r of rs)for(const [k] of INF_TIPOS)o[k]+=Number((r.dados||{})[k])||0;o.total=INF_TIPOS.reduce((s,[k])=>s+o[k],0);return o};
+function infoAbertos(){if(!sessao)return[];const out=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("info:"+sessao.matricula+":"))continue;const p=k.split(":"),v=store.get(k);if(v&&infoMudou(v))out.push({data:p[2],periodo:p[3],v})}}catch(e){}
+  return out}
+function renderInfo(){
+  const B=$("#info-corpo");if(!B)return;
+  const gest=ehGestorSess(),sp=semPlantao(),abas=[["lancar","Meu lançamento"]];
+  if(gest||sp)abas.push(["pend","Lançamentos do dia"],["mes","Resumo do mês"]);
+  if(sp&&infoAba==="lancar")infoAba="pend";if(!abas.some(a=>a[0]===infoAba))infoAba="lancar";
+  const f={lancar:htmlInfoLancar,pend:htmlInfoPend,mes:htmlInfoMes}[infoAba];
+  B.innerHTML=(abas.length>1?docTabs("infaba",abas,infoAba):"")+(infoMsg?`<p class="status ok" style="margin:0 0 10px">${esc(infoMsg)}</p>`:"")+f();
+}
+function htmlInfoLancar(){
+  const p=lerPlantao(),d=hoje();if(!infoPer)infoPer=perAgora();
+  if(!plantaoAberto||!p.terminal)return`<p class="notice">Abra o plantão para lançar suas informações.</p>`;
+  const v=infoRasc(sessao.matricula,d,infoPer),tot=infoTot(v);
+  const s=infoSoma(infoValidos(r=>r.data===d&&r.terminal===p.terminal)),meu=infoValidos(r=>r.data===d&&r.terminal===p.terminal&&String(r.matricula)===String(sessao.matricula));
+  const est=v.fechado?(infoMudou(v)?`<span class="inf-est alt">Alterado depois de fechar · feche de novo</span>`:`<span class="inf-est ok">Fechado às ${esc(v.fechado.hora)}</span>`):tot?`<span class="inf-est">Aberto · não esqueça de fechar</span>`:"";
+  return`<div class="inf-top"><div><b>${esc(fmtData(d))}</b> · ${esc(p.terminal)}</div>${est}</div>
+    <div class="f" style="margin:8px 0 12px"><span>Período</span><div class="chips">${INF_PERS.map(x=>`<label class="chip"><input type="radio" name="inf-per" value="${x}"${x===infoPer?" checked":""}><span>${perTxt(x)}</span></label>`).join("")}</div></div>
+    <div class="cont">${INF_TIPOS.map(([k,n])=>`<div class="cont-t"><span class="cont-n">${n}</span><b class="cont-v">${Number(v[k])||0}</b><button type="button" class="cont-mais" data-k="${k}" aria-label="Mais uma informação de ${n}">+1</button><div class="cont-l"><button type="button" class="cont-menos" data-k="${k}" aria-label="Tirar uma de ${n}">−1</button><button type="button" class="cont-dig" data-k="${k}">Digitar</button></div></div>`).join("")}</div>
+    <div class="inf-tot">Meu total no ${perTxt(infoPer)}: <b>${tot}</b></div>
+    <div class="actions"><button type="button" class="btn" id="inf-fechar"${!infoMudou(v)?" disabled":""}>Fechar meu lançamento do período</button><span class="status" id="inf-st"></span></div>
+    <h3 class="q-tit">Soma do terminal hoje <span>${s.total}</span></h3>
+    <div class="kpis">${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>
+    <p class="hint">A soma aumenta a cada lançamento fechado no terminal${meu.length?` · seus lançamentos de hoje: ${meu.map(r=>`${(r.dados||{}).periodo} = ${(r.dados||{}).total}`).join(", ")}`:""}.</p>`;
+}
+/* Quem deveria lançar: escala mensal do terminal naquele dia (fim de semana: a escala de fim de semana, se houver) */
+function infoEsperados(D,dia,t){
+  const out=[],c=codigo(t),fds=ESC&&ESC.escala?ESC.escala.filter(r=>r.data===dia&&codigo(r.local)===c):[];
+  if(fds.length){for(const r of fds)out.push({matricula:String(r.matricula),nome:r.nome,periodo:r.periodo,afast:r.presenca==="Afastado"||r.presenca==="Faltou"});return out}
+  for(const x of emLinhas(D,dia.slice(0,7)).filter(x=>x.terminal===c&&x.funcao!=="Líder"&&x.ini<=dia&&x.fim>=dia&&INF_PERS.includes(x.periodo)))
+    out.push({matricula:x.matricula,nome:x.nome,periodo:x.periodo,ferias:emFer(D,x.matricula).some(f=>dia>=f.saida&&dia<=f.ultimo)});
+  return out;
+}
+const PER_FIM={"Corujão":"05:15","1º":"11:00","2º":"17:00","3º":"23:00"};
+const selTerm=()=>`<label class="f">Terminal<select id="inf-term">${TERMINAIS.map(t=>`<option${t===infoTerm?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+function htmlInfoPend(){
+  if(!infoDia)infoDia=hoje();if(!infoTerm)infoTerm=lerPlantao().terminal||TERMINAIS[0];
+  const D=EMC[infoDia.slice(0,7)];if(!D)carregarEM(infoDia.slice(0,7));
+  const vs=infoValidos(r=>r.data===infoDia&&r.terminal===infoTerm),s=infoSoma(vs);
+  let h=`<div class="filters"><label class="f">Dia<input type="date" id="inf-dia" value="${infoDia}"></label>${selTerm()}</div><div class="kpis">${kpi("Total do dia",s.total)}${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>`;
+  if(!D)return h+`<p class="empty">${emErro?esc(emErro):"Carregando a escala do mês…"}</p>`;
+  const esp=infoEsperados(D,infoDia,infoTerm),agora=new Date(),hj=hoje(),hm=String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0"),lin=[];
+  for(const p of INF_PERS){const ge=esp.filter(x=>x.periodo===p),gl=vs.filter(r=>(r.dados||{}).periodo===p);if(!ge.length&&!gl.length)continue;
+    const passou=infoDia<hj||(infoDia===hj&&p!=="Corujão"&&hm>=PER_FIM[p]);
+    const mats=[...new Set([...ge.map(x=>x.matricula),...gl.map(r=>String(r.matricula))])];
+    lin.push(`<h3 class="q-tit">${perTxt(p)} <span>${infoSoma(gl).total}</span></h3><div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Situação</th>${INF_TIPOS.map(([,n])=>`<th>${n.slice(0,4)}.</th>`).join("")}<th>Total</th></tr></thead><tbody>`+
+      mats.map(m=>{const e=ge.find(x=>x.matricula===m),r=gl.find(x=>String(x.matricula)===m),nome=e?e.nome:((D.agentes.find(a=>a.matricula===m)||{}).nome||(r&&r.dados&&r.dados.agente)||m);
+        const sit=r?`<span class="inf-est ok">LANÇOU</span>`:e&&e.ferias?`<span class="inf-est fer">FÉRIAS</span>`:e&&e.afast?`<span class="inf-est fer">AFASTADO/FALTOU</span>`:passou?`<span class="inf-est err">NÃO LANÇOU</span>`:`<span class="inf-est">AGUARDANDO</span>`;
+        return`<tr${!r&&passou&&!(e&&(e.ferias||e.afast))?' class="pend"':""}><td><b>${esc(nome)}</b> · ${esc(m)}${!e?" <small>(fora da escala)</small>":""}</td><td>${sit}</td>${INF_TIPOS.map(([k])=>`<td>${r?esc((r.dados||{})[k]||0):"–"}</td>`).join("")}<td><b>${r?esc((r.dados||{}).total||0):"–"}</b></td></tr>`}).join("")+`</tbody></table></div>`)}
+  return h+(lin.length?lin.join(""):`<p class="empty">Ninguém escalado nem lançado neste dia e terminal.</p>`)+`<p class="hint">Só o líder e o coordenador veem esta tela. Quem está de férias não conta como pendente.</p>`;
+}
+function infoMesDados(mes,t){const dias=[],fm=fimMes(mes);for(let d=mes+"-01";d<=fm;d=somaD(d,1)){const vs=infoValidos(r=>r.data===d&&r.terminal===t),por={};for(const p of INF_PERS)por[p]=infoSoma(vs.filter(r=>(r.dados||{}).periodo===p));dias.push({d,por,tot:infoSoma(vs)})}return dias}
+function htmlInfoMes(){
+  if(!infoMes)infoMes=hoje().slice(0,7);if(!infoTerm)infoTerm=lerPlantao().terminal||TERMINAIS[0];
+  const dias=infoMesDados(infoMes,infoTerm),g=infoSoma([]);for(const x of dias)for(const k of [...INF_TIPOS.map(t=>t[0]),"total"])g[k]+=x.tot[k];
+  return`<div class="filters"><label class="f">Mês<input type="month" id="inf-mes" value="${infoMes}"></label>${selTerm()}</div><div class="kpis">${kpi("Total do mês",g.total)}${INF_TIPOS.map(([k,n])=>kpi(n,g[k])).join("")}</div><div class="q-wrap"><table class="q"><thead><tr><th>Dia</th>${INF_TIPOS.map(([,n])=>`<th>${n.slice(0,4)}.</th>`).join("")}<th>Total</th></tr></thead><tbody>${dias.filter(x=>x.tot.total).map(x=>`<tr><td>${esc(curtoD(x.d))}</td>${INF_TIPOS.map(([k])=>`<td>${x.tot[k]}</td>`).join("")}<td><b>${x.tot.total}</b></td></tr>`).join("")||`<tr><td colspan="6">Nenhum lançamento neste mês.</td></tr>`}</tbody></table></div>
+    <div class="actions"><button type="button" class="btn" id="inf-xls">Baixar o formulário do mês (planilha)</button></div>`;
+}
+function planilhaInfo(){
+  const dias=infoMesDados(infoMes,infoTerm),L=[],M=[],nT=INF_TIPOS.length,W=1+INF_PERS.length*nT+nT+1;
+  const lastCol=(()=>{let n=W,s="";while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s})();
+  L.push([{v:"QUANTITATIVO DE INFORMAÇÕES · "+infoTerm.toUpperCase()+" · "+nomeMes(infoMes).toUpperCase(),s:"titulo"}]);M.push("A1:"+lastCol+"1");
+  L.push([{v:"DEPTO. DE FISCALIZAÇÃO E OPERAÇÃO DE TERMINAIS - DOFR",s:"cab"}]);M.push("A2:"+lastCol+"2");
+  const r1=[{v:"Dia",s:"dia"}];for(const p of INF_PERS){r1.push({v:perTxt(p).toUpperCase(),s:"faixa"});for(let i=1;i<nT;i++)r1.push({v:"",s:"faixa"})}r1.push({v:"TOTAL DO DIA",s:"faixa"});for(let i=1;i<=nT;i++)r1.push({v:"",s:"faixa"});L.push(r1);
+  const r2=[{v:"",s:"dia"}];for(let i=0;i<=INF_PERS.length;i++)for(const [,n] of INF_TIPOS)r2.push({v:n,s:"dia"});r2.push({v:"Total",s:"dia"});L.push(r2);
+  const g=Array(W-1).fill(0);
+  for(const x of dias){const row=[{v:fmtData(x.d).slice(0,5)+" "+diaSemana(x.d).slice(0,3).toLowerCase(),s:"normal"}];let j=0;
+    for(const p of INF_PERS)for(const [k] of INF_TIPOS){row.push({v:x.por[p][k],s:"num"});g[j++]+=x.por[p][k]}
+    for(const [k] of INF_TIPOS){row.push({v:x.tot[k],s:"grupo"});g[j++]+=x.tot[k]}row.push({v:x.tot.total,s:"grupo"});g[j++]+=x.tot.total;L.push(row)}
+  L.push([{v:"TOTAL GERAL",s:"faixa"},...g.map(v=>({v,s:"faixa"}))]);
+  baixarBlob(xlsxBlob([{nome:codigo(infoTerm)+" "+nomeMes(infoMes),linhas:L,mesclar:M,larguras:[12,...Array(W-1).fill(9)]}]),`informacoes-${codigo(infoTerm)}-${infoMes}.xlsx`);
+}
+async function fecharInfo(d,p,v){
+  const pl=lerPlantao(),agora=new Date();
+  const dados={periodo:p,agente:sessao.nome||"",horarios:Number(v.horarios)||0,itinerarios:Number(v.itinerarios)||0,logradouros:Number(v.logradouros)||0,diversas:Number(v.diversas)||0};dados.total=infoTot(dados);
+  const doc={id:novoId(),tipo:"informacoes",tipoNome:"Quantitativo de informações",criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:pl.matricula||sessao.matricula,terminal:pl.terminal,tempo:pl.tempo,data:d,diaSemana:DIAS[new Date(d+"T12:00:00").getDay()],plantaoAbertoEm,dados};
+  fila.push(doc);await banco.set("fila",fila);
+  v.fechado={...dados,hora:agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})};store.set(infoChave(sessao.matricula,d,p),v);
+  atualizarRegistros();sincronizar();return doc;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest(".cont-mais,.cont-menos,.cont-dig,#inf-fechar,#inf-xls,[data-infaba]");if(!b)return;
+  if(b.dataset.infaba){infoAba=b.dataset.infaba;infoMsg="";renderInfo();return}
+  if(b.id==="inf-xls"){planilhaInfo();return}
+  const d=hoje(),v=infoRasc(sessao.matricula,d,infoPer),k=b.dataset.k;
+  if(b.classList.contains("cont-mais"))v[k]=(Number(v[k])||0)+1;
+  if(b.classList.contains("cont-menos"))v[k]=Math.max(0,(Number(v[k])||0)-1);
+  if(b.classList.contains("cont-dig")){const n=prompt("Quantidade de "+INF_TIPOS.find(t=>t[0]===k)[1]+":",v[k]||0);if(n===null)return;const x=parseInt(String(n).replace(/\D/g,""),10);if(isNaN(x)||x>99999)return;v[k]=x}
+  if(b.id==="inf-fechar"){if(!infoMudou(v))return;b.disabled=true;await fecharInfo(d,infoPer,v);infoMsg=`Lançamento do ${perTxt(infoPer)} fechado: ${infoTot(v)} informações.`;renderInfo();return}
+  infoMsg="";store.set(infoChave(sessao.matricula,d,infoPer),v);renderInfo();
+});
+document.addEventListener("change",e=>{
+  if(e.target.name==="inf-per"){infoPer=e.target.value;infoMsg="";renderInfo()}
+  if(e.target.id==="inf-dia"&&e.target.value){infoDia=e.target.value;renderInfo()}
+  if(e.target.id==="inf-mes"&&e.target.value){infoMes=e.target.value;renderInfo()}
+  if(e.target.id==="inf-term"){infoTerm=e.target.value;renderInfo()}
+});
+/* Ao sair ou fechar o plantão: avisa se há informações sem fechar */
+async function conferirInfoAoSair(){
+  const ab=infoAbertos();if(!ab.length)return true;
+  const txt=ab.map(x=>`${fmtData(x.data).slice(0,5)} · ${perTxt(x.periodo)}: ${infoTot(x.v)} informações`).join("\n");
+  if(!confirm(`Você ainda não fechou suas informações:\n${txt}\n\nOK = fechar agora e continuar\nCancelar = voltar e conferir`)){tipoAtual="informacoes";store.set("tipo",tipoAtual);if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";renderForm();$("#info").scrollIntoView({block:"start"});return false}
+  for(const x of ab)await fecharInfo(x.data,x.periodo,x.v);
+  return true;
+}
+
+/* =====================================================================
+   CORUJÃO (formulário da madrugada · T04 Mercado, ou T01 Central quando a operação muda)
+   ===================================================================== */
+const CORU_LINHAS=[["179","Jardim São Domingos"],["199","Vida Nova"],["289","Itajaí IV"],["299","Nova Aparecida"],["309","Parque Cidade"],["339","Cidade Universitária"],["399","Joaquim Egídio"],["489","Parque Jambeiro"]];
+const CORU_PROG=["00:50","02:20","03:40","05:00"],CORU_BXC=["00:00","01:30","03:00","04:20"];
+const CORU_TERMS=["T04 - Terminal Mercado","T01 - Terminal Central"];
+let coruAbre="",coruPainel=null,coruMsg="";
+const coruChave=()=>"coru:"+(sessao&&sessao.matricula);
+function coruNovo(){const pref=store.get("coruPref")||{},pl=lerPlantao();
+  return{data:hoje(),terminal:CORU_TERMS.includes(pl.terminal)?pl.terminal:CORU_TERMS[0],linhas:CORU_LINHAS.map(([n,nome])=>({n,nome,empresa:(pref[n]||{}).empresa||"",prefixo:(pref[n]||{}).prefixo||"",falta:false,
+    viagens:CORU_PROG.map(p=>({prog:p,ch:"",sa:"",bc:"",cb:"",pref:"",falta:false,extra:false}))})),
+    reserva:{empresa:"",prefixo:"",onde:"",operou:"",usos:[]},lider:"",gm:[],obs:"",trocas:[],fechado:null}}
+function coruGet(){const c=store.get(coruChave());return c&&c.linhas?c:coruNovo()}
+function coruSet(c){store.set(coruChave(),c)}
+const nInt=v=>Number(String(v||"").replace(/\D/g,""))||0;
+const coruTotLinha=l=>l.viagens.reduce((s,v)=>s+(v.falta?0:nInt(v.bc)+nInt(v.cb)),0);
+const coruTotal=c=>c.linhas.reduce((s,l)=>s+coruTotLinha(l),0);
+const coruEmFalta=l=>l.falta||(l.viagens.length&&l.viagens.filter(v=>!v.extra).every(v=>v.falta));
+const coruFrota=c=>c.linhas.filter(l=>!coruEmFalta(l)).length;
+function liderOpcoes(){const src=(EMC[mesHoje()]&&EMC[mesHoje()].agentes)||(ESC&&ESC.agentes)||[];return src.filter(a=>a.perfil==="Líder").sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"))}
+const optEmp=sel=>`<option value=""></option>${EMPRESAS.map(x=>`<option${x===sel?" selected":""}>${x}</option>`).join("")}`;
+function renderCoru(){
+  const B=$("#coru-corpo");if(!B)return;
+  if(!plantaoAberto){B.innerHTML=`<p class="notice">Abra o plantão para preencher o Corujão.</p>`;return}
+  const c=coruGet(),tot=coruTotal(c),falt=c.linhas.filter(coruEmFalta).length;
+  if(c.fechado){B.innerHTML=`<div class="aviso-esc verde"><b>Corujão de ${esc(fmtData(c.data))} fechado às ${esc(c.fechado)}.</b> Total de ${tot} passageiros.</div><div class="actions"><button type="button" class="btn" id="coru-xls">Baixar o relatório (planilha)</button><button type="button" class="btn sec" id="coru-nova">Começar nova madrugada</button></div>`;return}
+  let h=(coruMsg?`<p class="status ok" style="margin:0 0 10px">${esc(coruMsg)}</p>`:"")+`<div class="f" style="margin-bottom:10px"><span>Terminal</span><div class="chips">${CORU_TERMS.map(t=>`<label class="chip"><input type="radio" name="coru-term" value="${esc(t)}"${t===c.terminal?" checked":""}><span>${esc(t.replace(" - Terminal "," "))}</span></label>`).join("")}</div></div>
+    <div class="kpis">${kpi("Passageiros",tot)}${kpi("Frota",coruFrota(c)+(c.reserva.operou==="Sim"?" + 1 res.":""))}${kpi("Linhas em falta",falt)}</div>`;
+  h+=c.linhas.map((l,i)=>{const ab=coruAbre===l.n,fa=coruEmFalta(l);
+    return`<article class="coru-l${ab?" aberta":""}${fa?" falta":""}"><button type="button" class="coru-cab" data-l="${i}"><b class="coru-n">${esc(l.n)}</b><span><b>${esc(l.nome)}</b><small>${fa?"FALTA · "+l.viagens.filter(v=>v.falta).length+" viagens não realizadas":(l.prefixo?"Prefixo "+esc(l.prefixo):"Sem prefixo")+" · "+l.viagens.filter(v=>v.sa).length+" de "+l.viagens.length+" viagens"}</small></span><b class="coru-tot">${fa?"FALTA":coruTotLinha(l)}</b></button>
+    ${ab?coruCorpo(c,l,i):""}</article>`}).join("");
+  B.innerHTML=h+coruFechamentoHTML(c);
+}
+function coruCorpo(c,l,i){
+  if(coruPainel&&coruPainel.l===i)return coruPainelHTML(c,l,i);
+  return`<div class="coru-b"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label class="f">Prefixo<input data-cf="prefixo" data-l="${i}" inputmode="numeric" value="${esc(l.prefixo)}"></label><label class="f">Empresa<select data-cf="empresa" data-l="${i}">${optEmp(l.empresa)}</select></label></div>
+    <div class="q-wrap"><table class="q coru-t"><thead><tr><th>Viagem</th><th>Chegada</th><th>Saída</th><th>B×C</th><th>C×B</th></tr></thead><tbody>${l.viagens.map((v,j)=>{const ult=j===l.viagens.length-1;
+      if(v.falta)return`<tr class="pend"><td>${j+1}ª <small>${esc(v.prog)}</small></td><td colspan="4"><b style="color:var(--err)">FALTA</b>${v.aitp?" · AITP "+esc(v.aitp):""} <button type="button" class="lnk coru-desf" data-l="${i}" data-v="${j}">desfazer</button></td></tr>`;
+      return`<tr><td>${j+1}ª ${v.extra?`<input data-vf="prog" data-l="${i}" data-v="${j}" type="time" value="${esc(v.prog)}" style="min-width:92px"><small>extra</small>`:`<small>prog. ${esc(v.prog)}</small>`}${v.pref?`<br><small>pref. ${esc(v.pref)}</small>`:""}</td><td><input data-vf="ch" data-l="${i}" data-v="${j}" type="time" value="${esc(v.ch)}"></td><td><input data-vf="sa" data-l="${i}" data-v="${j}" type="time" value="${esc(v.sa)}"></td><td><input data-vf="bc" data-l="${i}" data-v="${j}" inputmode="numeric" value="${esc(v.bc)}" style="max-width:70px"></td><td><input data-vf="cb" data-l="${i}" data-v="${j}" inputmode="numeric" value="${esc(v.cb)}" style="max-width:70px" ${ult?'class="coru-emb" title="Embarcados no terminal"':""}></td></tr>`}).join("")}</tbody></table></div>
+    <p class="hint" style="margin:6px 0">Na última viagem, a coluna C×B é o número de <b>embarcados no terminal</b>.</p>
+    <div class="actions" style="margin-top:4px"><button type="button" class="lnk coru-extra" data-l="${i}">+ Viagem extra (evento especial)</button><button type="button" class="btn sec coru-falta" data-l="${i}">Marcar falta</button><button type="button" class="btn sec coru-troca" data-l="${i}">Registrar troca</button></div></div>`;
+}
+function coruPainelHTML(c,l,i){
+  const nr=l.viagens.map((v,j)=>({v,j})).filter(x=>!x.v.falta);
+  if(coruPainel.tipo==="falta")return`<form class="coru-b" id="coru-pf"><h3 class="q-tit">Viagens não realizadas · linha ${esc(l.n)}</h3><div class="grid">
+    <label class="f"><span class="req">Prefixo</span><input name="prefixo" inputmode="numeric" value="${esc(l.prefixo)}"></label>
+    <label class="f"><span class="req">Empresa</span><select name="empresa">${optEmp(l.empresa)}</select></label></div>
+    <p class="f" style="margin:12px 0 4px">Horários que não foram feitos <span class="opc">(vêm da programação do carro)</span></p>
+    ${nr.map(({v,j})=>`<div class="coru-h"><label><input type="checkbox" name="h" value="${j}" checked style="width:auto;min-height:0"> <b>${esc(v.prog)}</b></label><input name="aitp${j}" placeholder="Nº do AITP (opcional)" maxlength="10" autocomplete="off" style="text-transform:uppercase"></div>`).join("")}
+    <label class="f" style="margin-top:10px">Motivo<textarea name="motivo" rows="2">Não compareceu</textarea></label>
+    <p class="hint" style="margin:8px 0 0">Registrado por ${esc(sessao.nome||"")} · Mat. ${esc(sessao.matricula)} (do plantão). Cada horário vira um registro em Viagens não realizadas.</p>
+    <div class="actions"><button type="submit" class="btn">Salvar viagens não realizadas</button><button type="button" class="btn sec coru-pcanc">Cancelar</button><span class="status" id="coru-pst"></span></div></form>`;
+  return`<form class="coru-b" id="coru-pf"><h3 class="q-tit">Troca · linha ${esc(l.n)}</h3><div class="grid">
+    <label class="f"><span class="req">Horário</span><select name="h">${nr.map(({v,j})=>`<option value="${j}">${esc(v.prog)}</option>`).join("")}</select></label>
+    <label class="f"><span class="req">Empresa</span><select name="empresa">${optEmp(l.empresa)}</select></label>
+    <label class="f"><span class="req">Sai prefixo</span><input name="sai" inputmode="numeric" value="${esc(l.prefixo)}"></label>
+    <label class="f"><span class="req">Entra prefixo</span><input name="entra" inputmode="numeric"></label>
+    <label class="f">Origem do carro<input name="origem" placeholder="Ex.: garagem, cooperativa"></label>
+    <label class="f"><span class="req">Motivo</span><select name="motivo">${TIPOS.troca.campos.find(f=>f.k==="motivo").o.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
+    <label class="f full">Detalhe <span class="opc">(se for “Outra”)</span><input name="outro"></label></div>
+    <div class="actions"><button type="submit" class="btn">Salvar troca</button><button type="button" class="btn sec coru-pcanc">Cancelar</button><span class="status" id="coru-pst"></span></div></form>`;
+}
+function coruFechamentoHTML(c){
+  const r=c.reserva,lids=liderOpcoes(),usos=r.usos.length?r.usos:[{linha:"",horarios:[]}];
+  return`<section class="coru-fech"><h3 class="q-tit">Fechamento</h3>
+    <fieldset class="mat"><legend>Veículo reserva</legend><div class="grid">
+      <label class="f">Empresa<select data-rf="empresa">${optEmp(r.empresa)}</select></label>
+      <label class="f">Prefixo<input data-rf="prefixo" inputmode="numeric" value="${esc(r.prefixo)}"></label></div>
+      <div class="f" style="margin-top:10px"><span>Onde ficou</span><div class="chips">${["Garagem","Terminal"].map(x=>`<label class="chip"><input type="radio" name="coru-onde" value="${x}"${r.onde===x?" checked":""}><span>${x}</span></label>`).join("")}</div></div>
+      <div class="f" style="margin-top:10px"><span>Operou?</span><div class="chips">${["Sim","Não"].map(x=>`<label class="chip"><input type="radio" name="coru-op" value="${x}"${r.operou===x?" checked":""}><span>${x}</span></label>`).join("")}</div></div>
+      ${r.operou==="Sim"?usos.map((u,k)=>{const L=c.linhas.find(l=>l.n===u.linha);return`<div class="coru-uso"><label class="f">Onde a reserva operou<select data-uso="${k}"><option value="">Escolha a linha</option>${c.linhas.map(l=>`<option value="${l.n}"${l.n===u.linha?" selected":""}>${esc(l.n+" · "+l.nome)}</option>`).join("")}</select></label>
+        ${L?`<div class="f" style="margin-top:6px"><span>Horários <span class="opc">(da programação da linha)</span></span><div class="chips">${L.viagens.map(v=>`<label class="chip"><input type="checkbox" data-usoh="${k}" value="${esc(v.prog)}"${u.horarios.includes(v.prog)?" checked":""}><span>${esc(v.prog)}</span></label>`).join("")}</div></div>`:""}</div>`}).join("")+`<button type="button" class="lnk" id="coru-uso-mais">+ Outra linha</button>`:""}
+    </fieldset>
+    <p class="hint">Total da frota em operação: <b>${coruFrota(c)} veículos${r.operou==="Sim"?" + 1 reserva":""}</b> (calculado).</p>
+    <fieldset class="mat"><legend>Equipe da madrugada</legend>
+      <p style="margin:0 0 8px">Efetivo (do plantão): <b>${esc(sessao.nome||"")}</b> · Mat. ${esc(sessao.matricula)}</p>
+      <label class="f">Líder responsável (encarregado)<input data-cg="lider" list="coru-lids" value="${esc(c.lider)}" placeholder="Nome do líder"><datalist id="coru-lids">${lids.map(a=>`<option value="${esc(a.nome+" · "+a.prefixo)}">`).join("")}</datalist></label>
+      <div class="f" style="margin-top:10px"><span>Presença da GM / PM</span></div>
+      ${c.gm.map((g,k)=>`<div class="coru-gm"><div class="chips">${["GM","PM"].map(x=>`<label class="chip"><input type="radio" name="coru-gm${k}" data-gm="${k}" value="${x}"${g.orgao===x?" checked":""}><span>${x}</span></label>`).join("")}</div><input type="time" data-gmf="hora" data-gm="${k}" value="${esc(g.hora)}"><input data-gmf="prefixo" data-gm="${k}" placeholder="Prefixo da viatura" value="${esc(g.prefixo)}"><button type="button" class="lnk-del coru-gm-del" data-gm="${k}">Tirar</button></div>`).join("")}
+      <button type="button" class="lnk" id="coru-gm-mais">+ ${c.gm.length?"Outra passagem":"Registrar passagem da GM/PM"}</button>
+    </fieldset>
+    <label class="f">Observações <span class="opc">(opcional)</span><textarea data-cg="obs" rows="3">${esc(c.obs)}</textarea></label>
+    <div class="actions"><button type="button" class="btn" id="coru-fechar">Fechar formulário do Corujão</button><button type="button" class="btn sec" id="coru-xls">Ver relatório (planilha)</button><span class="status" id="coru-st"></span></div></section>`;
+}
+function coruReg(tipo,dados,c){const pl=lerPlantao(),agora=new Date();
+  return{id:novoId(),tipo,tipoNome:TIPOS[tipo].nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:pl.matricula||sessao.matricula,terminal:c.terminal,tempo:pl.tempo,data:c.data,diaSemana:DIAS[new Date(c.data+"T12:00:00").getDay()],plantaoAbertoEm,dados}}
+const coruAt=(fn,rend=true)=>{const c=coruGet();fn(c);coruSet(c);if(rend)renderCoru();return c};
+const coruGuardaPref=l=>{const pref=store.get("coruPref")||{};pref[l.n]={prefixo:l.prefixo,empresa:l.empresa};store.set("coruPref",pref)};
+document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest("#coru"))return;
+  if(t.dataset.vf){const v=t.dataset.vf;let val=t.value;if(v==="bc"||v==="cb"){val=val.replace(/\D/g,"").slice(0,4);if(val!==t.value)t.value=val}
+    const c=coruAt(c=>{c.linhas[t.dataset.l].viagens[t.dataset.v][v]=val},false),art=t.closest(".coru-l");if(art)art.querySelector(".coru-tot").textContent=coruTotLinha(c.linhas[t.dataset.l]);
+    const k=$("#coru .kpis .kpi b");if(k)k.textContent=coruTotal(c);return}
+  if(t.dataset.cf){let val=t.value;if(t.dataset.cf==="prefixo"){val=val.replace(/\D/g,"");if(val!==t.value)t.value=val}const c=coruAt(c=>{c.linhas[t.dataset.l][t.dataset.cf]=val},false);coruGuardaPref(c.linhas[t.dataset.l]);return}
+  if(t.dataset.rf){coruAt(c=>{c.reserva[t.dataset.rf]=t.dataset.rf==="prefixo"?t.value.replace(/\D/g,""):t.value},false);return}
+  if(t.dataset.cg){coruAt(c=>{c[t.dataset.cg]=t.value},false);return}
+  if(t.dataset.gmf){coruAt(c=>{c.gm[t.dataset.gm][t.dataset.gmf]=t.value},false);return}
+});
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#coru"))return;
+  if(t.name==="coru-term")coruAt(c=>{c.terminal=t.value});
+  else if(t.name==="coru-onde")coruAt(c=>{c.reserva.onde=t.value},false);
+  else if(t.name==="coru-op")coruAt(c=>{c.reserva.operou=t.value;if(t.value!=="Sim")c.reserva.usos=[]});
+  else if(t.dataset.uso!==undefined)coruAt(c=>{const u=c.reserva.usos;while(u.length<=t.dataset.uso)u.push({linha:"",horarios:[]});u[t.dataset.uso]={linha:t.value,horarios:[]}});
+  else if(t.dataset.usoh!==undefined)coruAt(c=>{const u=c.reserva.usos[t.dataset.usoh];if(!u)return;u.horarios=t.checked?[...new Set([...u.horarios,t.value])]:u.horarios.filter(x=>x!==t.value)},false);
+  else if(t.dataset.gm!==undefined&&t.type==="radio")coruAt(c=>{c.gm[t.dataset.gm].orgao=t.value},false);
+  else if(t.dataset.cf==="empresa")coruGuardaPref(coruGet().linhas[t.dataset.l]);
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest("#coru .coru-cab,#coru .coru-extra,#coru .coru-falta,#coru .coru-troca,#coru .coru-pcanc,#coru .coru-desf,#coru-uso-mais,#coru-gm-mais,#coru .coru-gm-del,#coru-fechar,#coru-xls,#coru-nova");if(!b)return;
+  if(b.classList.contains("coru-cab")){const n=coruGet().linhas[b.dataset.l].n;coruAbre=coruAbre===n?"":n;coruPainel=null;coruMsg="";renderCoru();return}
+  if(b.classList.contains("coru-extra")){coruAt(c=>{c.linhas[b.dataset.l].viagens.push({prog:"",ch:"",sa:"",bc:"",cb:"",pref:"",falta:false,extra:true})});return}
+  if(b.classList.contains("coru-falta")||b.classList.contains("coru-troca")){coruPainel={l:+b.dataset.l,tipo:b.classList.contains("coru-falta")?"falta":"troca"};renderCoru();return}
+  if(b.classList.contains("coru-pcanc")){coruPainel=null;renderCoru();return}
+  if(b.classList.contains("coru-desf")){coruAt(c=>{const v=c.linhas[b.dataset.l].viagens[b.dataset.v];v.falta=false;v.aitp=""},false);coruMsg="Viagem voltou para o formulário. O registro de viagem não realizada já enviado continua em Registros (o administrador corrige lá).";renderCoru();return}
+  if(b.id==="coru-uso-mais"){coruAt(c=>{if(!c.reserva.usos.length)c.reserva.usos.push({linha:"",horarios:[]});c.reserva.usos.push({linha:"",horarios:[]})});return}
+  if(b.id==="coru-gm-mais"){coruAt(c=>{c.gm.push({orgao:"GM",hora:"",prefixo:""})});return}
+  if(b.classList.contains("coru-gm-del")){coruAt(c=>{c.gm.splice(+b.dataset.gm,1)});return}
+  if(b.id==="coru-xls"){planilhaCoru(coruGet());return}
+  if(b.id==="coru-nova"){if(!confirm("Começar uma nova madrugada? O formulário anterior já foi enviado."))return;coruSet(coruNovo());coruAbre="";coruMsg="";renderCoru();return}
+  if(b.id==="coru-fechar"){
+    const c=coruGet(),st=$("#coru-st"),err=t=>{st.className="status err";st.textContent=t};st.className="status";
+    const semPref=c.linhas.filter(l=>!coruEmFalta(l)&&!l.prefixo);if(semPref.length)return err("Informe o prefixo da linha "+semPref.map(l=>l.n).join(", ")+" (ou marque a falta).");
+    const semEmp=c.linhas.filter(l=>!coruEmFalta(l)&&!l.empresa);if(semEmp.length)return err("Informe a empresa da linha "+semEmp.map(l=>l.n).join(", ")+".");
+    if(c.reserva.prefixo&&!c.reserva.operou)return err("Informe se o veículo reserva operou.");
+    if(c.reserva.operou==="Sim"&&!c.reserva.usos.some(u=>u.linha&&u.horarios.length))return err("Diga em que linha e horários a reserva operou.");
+    if(c.gm.some(g=>!g.hora))return err("Informe o horário da passagem da GM/PM.");
+    if(!confirm(`Fechar o Corujão de ${fmtData(c.data)} com ${coruTotal(c)} passageiros? Depois de fechado ele é enviado e não muda mais.`))return;
+    const falt=c.linhas.filter(coruEmFalta).map(l=>l.n);
+    const desc=`Passageiros ${coruTotal(c)} · Frota ${coruFrota(c)}${c.reserva.operou==="Sim"?" + 1 reserva ("+[c.reserva.empresa,c.reserva.prefixo].filter(Boolean).join(" ")+")":""}`+(falt.length?` · Linha em falta: ${falt.join(", ")}`:"")+(c.lider?` · Líder: ${c.lider}`:"")+(c.gm.length?` · GM/PM: ${c.gm.map(g=>g.orgao+" "+g.hora).join(", ")}`:"");
+    c.fechado=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});c.agente=sessao.nome||"";c.matricula=sessao.matricula;c.tempo=lerPlantao().tempo;
+    fila.push(coruReg("corujao",{descricao:desc,total:coruTotal(c),observacao:c.obs,agente:sessao.nome||"",corujao:JSON.stringify(c)},c));await banco.set("fila",fila);
+    coruSet(c);coruAbre="";atualizarRegistros();renderCoru();sincronizar();return}
+});
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="coru-pf")return;e.preventDefault();
+  const F=e.target,st=$("#coru-pst"),err=t=>{st.className="status err";st.textContent=t};st.className="status";
+  const c=coruGet(),l=c.linhas[coruPainel.l],linhaNome=l.n+" - "+l.nome;
+  if(coruPainel.tipo==="falta"){
+    const hs=[...F.querySelectorAll('input[name="h"]:checked')].map(x=>+x.value);
+    if(!F.prefixo.value.trim())return err("Informe o prefixo.");if(!F.empresa.value)return err("Escolha a empresa.");if(!hs.length)return err("Marque pelo menos um horário.");
+    for(const j of hs){const a=F["aitp"+j].value.trim().toUpperCase();if(a&&!/^[A-Z]\d{9}$/.test(a))return err(`AITP de ${l.viagens[j].prog}: uma letra e 9 números (ex.: A123456789).`)}
+    for(const j of hs){const v=l.viagens[j],a=F["aitp"+j].value.trim().toUpperCase();
+      fila.push(coruReg("alteracao",{linha:linhaNome,empresa:F.empresa.value,data:c.data,horario:v.prog,prefixo:F.prefixo.value.trim(),aitp:a?"Sim":"Não",aitpNumero:a,motivo:F.motivo.value.trim()||"Não compareceu",tipoViagem:"Não realizada"},c));
+      v.falta=true;v.aitp=a;v.ch=v.sa=v.bc=v.cb=""}
+    l.prefixo=F.prefixo.value.trim();l.empresa=F.empresa.value;coruMsg=`${hs.length} ${hs.length===1?"viagem não realizada registrada":"viagens não realizadas registradas"} na linha ${l.n}.`;
+  }else{
+    const j=+F.h.value,sai=F.sai.value.trim(),ent=F.entra.value.trim();
+    if(!F.empresa.value)return err("Escolha a empresa.");if(!/^\d+$/.test(sai)||!/^\d+$/.test(ent))return err("Informe os prefixos (só números).");
+    const mot=F.motivo.value==="Outra"&&F.outro.value.trim()?"Outra: "+F.outro.value.trim():F.motivo.value;
+    fila.push(coruReg("troca",{empresa:F.empresa.value,data:c.data,linha:linhaNome,horario:l.viagens[j].prog,saiPrefixo:sai,entraPrefixo:ent,origem:F.origem.value.trim(),local:c.terminal,motivo:mot},c));
+    for(let k=j;k<l.viagens.length;k++)l.viagens[k].pref=ent;
+    c.trocas.push({linha:l.n,horario:l.viagens[j].prog,sai,entra:ent,origem:F.origem.value.trim(),motivo:mot});coruMsg=`Troca registrada na linha ${l.n}: sai ${sai}, entra ${ent} às ${l.viagens[j].prog}.`;
+  }
+  await banco.set("fila",fila);coruSet(c);coruPainel=null;atualizarRegistros();renderCoru();sincronizar();
+});
+function planilhaCoru(c){
+  const L=[],M=[],nT=t=>t.replace(/^T\d\d - Terminal /,"");
+  L.push([{v:"FORMULÁRIO DE INFORMAÇÕES DO SISTEMA CORUJÃO",s:"titulo"}]);M.push("A1:J1");
+  L.push([{v:"DEPTO. DE FISCALIZAÇÃO E OPERAÇÃO DE TERMINAIS - DOFR",s:"cab"}]);M.push("A2:J2");
+  L.push([{v:"Terminal",s:"dia"},{v:nT(c.terminal),s:"normal"},{v:"Data",s:"dia"},{v:fmtData(c.data),s:"normal"},{v:"Dia da semana",s:"dia"},{v:diaSemana(c.data),s:"normal"},{v:"Tempo",s:"dia"},{v:c.tempo||lerPlantao().tempo||"",s:"normal"}]);
+  L.push([]);L.push(["Linha","Prefixo","Viagem","Prog.","Chegada","Saída","Pass. B×C","Pass. C×B","Embarc. terminal","Total da linha"].map(v=>({v,s:"faixa"})));
+  for(const l of c.linhas){const tot=coruTotLinha(l),fa=coruEmFalta(l),ini=L.length+1;
+    l.viagens.forEach((v,j)=>{const ult=j===l.viagens.length-1;
+      L.push([j?"":{v:Number(l.n),s:"grupo"},{v:v.pref?v.pref+(c.reserva.prefixo&&v.pref===c.reserva.prefixo?" (res.)":""):(j?"":l.prefixo),s:"num"},(j+1)+"ª"+(v.extra?" extra":""),v.prog,
+        v.falta?"—":v.ch,v.falta?"—":v.sa,v.falta?{v:"FALTA",s:"esp"}:{v:nInt(v.bc),s:"num"},v.falta?"—":ult?"":{v:nInt(v.cb),s:"num"},v.falta?"—":ult?{v:nInt(v.cb),s:"num"}:"",j?"":{v:fa?0:tot,s:"grupo"}])});
+    if(l.viagens.length>1){M.push(`A${ini}:A${ini+l.viagens.length-1}`);M.push(`J${ini}:J${ini+l.viagens.length-1}`)}}
+  L.push([{v:"TOTAL DE PASSAGEIROS",s:"faixa"},"","","","","","","","",{v:coruTotal(c),s:"faixa"}]);M.push(`A${L.length}:I${L.length}`);
+  L.push([]);
+  const linha=(a,b)=>{L.push([{v:a,s:"dia"},{v:b,s:"normal"}]);M.push(`B${L.length}:J${L.length}`)};
+  linha("Horários programados",`Centro × bairro: ${CORU_PROG.join(" · ")} — Bairro × centro: ${CORU_BXC.join(" · ")}`);
+  const r=c.reserva;linha("Veículo reserva",r.prefixo?`${[r.empresa,r.prefixo].filter(Boolean).join(" ")}${r.onde?" · ficou na "+r.onde.toLowerCase():""} · operou: ${(r.operou||"–").toLowerCase()}${r.operou==="Sim"?" · "+r.usos.filter(u=>u.linha).map(u=>"linha "+u.linha+" "+u.horarios.join(" e ")).join("; "):""}`:"Sem reserva");
+  linha("Total da frota em operação",`${coruFrota(c)} veículos${r.operou==="Sim"?" + 1 reserva":""}`);
+  linha("Efetivo",`${c.agente||sessao.nome||""} · Mat. ${c.matricula||sessao.matricula}`);
+  linha("Líder (encarregado)",c.lider||"–");
+  linha("Presença GM/PM",c.gm.length?c.gm.map(g=>`${g.orgao} ${g.hora}${g.prefixo?" · viatura "+g.prefixo:""}`).join("; "):"não registrada");
+  if(c.obs)linha("Observações",c.obs);
+  const nr=[];c.linhas.forEach(l=>l.viagens.forEach(v=>{if(v.falta)nr.push([l.n,l.prefixo,v.prog,"Falta",v.aitp||"",c.matricula||sessao.matricula])}));
+  if(nr.length){L.push([]);L.push([{v:"VIAGENS NÃO REALIZADAS",s:"titulo"}]);M.push(`A${L.length}:J${L.length}`);L.push(["Linha","Prefixo","Horário","Tipo","Nº AITP","Matrícula"].map(v=>({v,s:"dia"})));nr.forEach(x=>L.push(x))}
+  if(c.trocas.length){L.push([]);L.push([{v:"TROCAS REALIZADAS",s:"titulo"}]);M.push(`A${L.length}:J${L.length}`);L.push(["Linha","Horário","Sai","Entra","Origem","Motivo"].map(v=>({v,s:"dia"})));c.trocas.forEach(t=>L.push([t.linha,t.horario,t.sai,t.entra,t.origem,t.motivo]))}
+  baixarBlob(xlsxBlob([{nome:"Corujão "+fmtData(c.data).replace(/\//g,"-"),linhas:L,mesclar:M,larguras:[16,12,10,8,10,10,11,11,14,14]}]),`corujao-${c.data}.xlsx`);
+}
+/* Registros: baixar a planilha de um Corujão já enviado */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".coru-reg-xls");if(!b)return;const r=registros.find(x=>x.id===b.dataset.id);if(!r)return;
+  try{const c=JSON.parse((r.dados||{}).corujao||"null");if(c&&c.linhas)planilhaCoru(c)}catch(er){alert("Não foi possível abrir os dados desse Corujão.")}});
+
 function rota(){
   const fora=!sessao;
   $("#view-login").hidden=!fora;document.querySelector(".tabs").hidden=fora;$("#sync").hidden=fora;$("#btn-sair").hidden=fora;
