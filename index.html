@@ -658,6 +658,16 @@ $("#c-tempo").innerHTML=TEMPO.map(t=>`<label class="chip"><input type="radio" na
 /* O plantão vive só enquanto o app está aberto: matrícula e tempo não ficam guardados no aparelho. Só o terminal é lembrado. */
 try{localStorage.removeItem("plantao");localStorage.removeItem("plantaoConfirmado")}catch(e){}
 let plantaoAberto=false, plantaoAbertoEm=null;
+/* Prefixo anterior: o último prefixo lançado neste plantão, guardado separado para cada formulário
+   (viagens não realizadas, viagens extras, horários irregulares e vistoria) */
+const PREF_ANT=["alteracao","extra","irregular"];
+let ultPref=(()=>{try{const o=JSON.parse(sessionStorage.getItem("ultPref"));return o&&typeof o==="object"?o:{}}catch(e){return{}}})();
+function guardarPref(tipo,p){p=String(p||"");if(!/^\d+$/.test(p))return;ultPref[tipo]=p;try{sessionStorage.setItem("ultPref",JSON.stringify(ultPref))}catch(e){}}
+function limparPref(){ultPref={};try{sessionStorage.removeItem("ultPref")}catch(e){}}
+function botaoPref(tipo){const v=ultPref[tipo];return v?`<button type="button" class="lnk usar-pref" data-pref="${esc(v)}" style="align-self:flex-start;min-height:36px">Usar prefixo anterior (${esc(v)})</button>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest(".usar-pref");if(!b)return;e.preventDefault();
+  const box=b.closest("label")||b.parentElement,i=box&&box.querySelector('input[name="prefixo"]');if(!i)return;
+  i.value=b.dataset.pref;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()});
 const termAparelho=NOME_ANTIGO[store.get("terminalAparelho")]||store.get("terminalAparelho");
 if(termAparelho&&TERMINAIS.includes(termAparelho))$("#c-terminal").value=termAparelho;
 const DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
@@ -713,7 +723,7 @@ function campoHTML(f){
   const term=$("#c-terminal").value;
   switch(f.t){
    case"text":return`<label class="f ${cls}" data-k="${f.k}">${lab}<input id="${id}" name="${f.k}" autocomplete="off"></label>`;
-   case"num":return`<label class="f ${cls}" data-k="${f.k}">${lab}<input id="${id}" name="${f.k}" inputmode="numeric" ${f.k==="diferenca"?'type="number"':'pattern="[0-9]*"'} autocomplete="off"></label>`;
+   case"num":return`<label class="f ${cls}" data-k="${f.k}">${lab}<input id="${id}" name="${f.k}" inputmode="numeric" ${f.k==="diferenca"?'type="number"':'pattern="[0-9]*"'} autocomplete="off">${f.k==="prefixo"&&PREF_ANT.includes(tipoAtual)?botaoPref(tipoAtual):""}</label>`;
    case"date":return`<label class="f ${cls}" data-k="${f.k}">${lab}<input type="date" id="${id}" name="${f.k}" value="${hoje()}"></label>`;
    case"time":return`<label class="f ${cls}" data-k="${f.k}">${lab}<input type="time" id="${id}" name="${f.k}"></label>`;
    case"aitp":return`<label class="f" data-k="${f.k}">${lab}<input id="${id}" name="${f.k}" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex.: A123456789"><span style="font-weight:400;font-size:12px;color:var(--muted)">1 letra e 9 números</span></label>`;
@@ -912,6 +922,7 @@ $("#form").addEventListener("submit",async e=>{
   const doc={id:novoId(),tipo:tipoAtual,tipoNome:T.nome,criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
     matricula:p.matricula,terminal:p.terminal,tempo:p.tempo,data,diaSemana:DIAS[new Date(data+"T12:00:00").getDay()],plantaoAbertoEm,dados};
   fila.push(doc);await banco.set("fila",fila);
+  if(PREF_ANT.includes(tipoAtual)&&dados.prefixo)guardarPref(tipoAtual,dados.prefixo);
   renderForm();
   $("#status").className="status ok";
   $("#status").textContent=navigator.onLine&&API_OK?"Ocorrência registrada. Enviando…":"Ocorrência guardada no aparelho. Será enviada quando houver internet.";
@@ -1435,7 +1446,7 @@ function renderVForm(){
    <label class="f full"><span class="req">Linha</span><select name="linha"><option value="">${term?"Selecione a linha…":"Selecione a linha (todos os terminais)…"}</option>${opcoesLinha(term)}<option value="__outra">Outra linha (digitar)</option></select></label>
    <label class="f full" id="vf-ltxt" hidden>Digite a linha<input name="linhaTxt" autocomplete="off"></label>
    <label class="f"><span class="req">Operadora</span><select name="operadora"><option value="">Selecione…</option>${EMPRESAS.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>
-   <label class="f"><span class="req">Prefixo</span><input name="prefixo" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+   <label class="f"><span class="req">Prefixo</span><input name="prefixo" inputmode="numeric" pattern="[0-9]*" autocomplete="off">${botaoPref("vistoria")}</label>
    <fieldset class="full"><legend class="req">Tipo do veículo</legend><div class="chips">${["Convencional","Alternativo"].map(o=>`<label class="chip"><input type="radio" name="tipoVeiculo" value="${o}"><span>${o}</span></label>`).join("")}</div></fieldset>
    <div class="full" id="vf-pref" hidden></div>
    <label class="f full"><span class="req">Problema</span><select name="problema"></select></label>
@@ -1518,6 +1529,7 @@ async function enviarProblema(){
   const btn=$("#vf-salvar");btn.disabled=true;st.textContent=vistFoto?"Enviando (com foto)…":"Enviando…";
   try{const d=await api("vistoriaRegistrar",{tk:sessao.token,caso});
     vist.pendentes=[...vist.pendentes.filter(c=>c.id!==d.caso.id),d.caso];await banco.set("vist",vist);
+    guardarPref("vistoria",d.caso.prefixo);
     vistFoto="";vistMsg=`Registrado: prefixo ${d.caso.prefixo}, ${d.caso.problema} (Grau ${d.caso.grau}). ${+d.caso.grau===3?"Retorno até "+brD(d.caso.dataRetorno)+".":"Veículo afastado."} Ele está em Veículos pendentes.`;
     renderVist(true);window.scrollTo(0,$("#vist").offsetTop-70);
   }catch(x){btn.disabled=false;err("Não foi possível registrar. "+msgErro(x))}
@@ -1678,7 +1690,7 @@ $("#btn-fechar-plantao").addEventListener("click",abrirFechamento);
 function encerrarSessao(msg){
   fecharPainelFech();
   $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
-  plantaoAbertoEm=null;sessao=null;try{localStorage.removeItem("sessao")}catch(e){}sairGestor("");
+  plantaoAbertoEm=null;sessao=null;limparPref();try{localStorage.removeItem("sessao")}catch(e){}sairGestor("");
   mostrarResumo(false);renderForm();
   if(location.hash&&location.hash!=="#registrar")location.hash="#registrar";
   window.scrollTo(0,0);rota();
