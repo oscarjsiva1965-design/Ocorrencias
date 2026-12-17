@@ -261,7 +261,27 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 .ed-l{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
 #dlg-esc,#dlg-ficha{max-width:760px;width:calc(100% - 24px)}
 .sem-plantao #plantao-sec,.sem-plantao #letreiro button:not(.let-doc):not(.let-info),.sem-plantao #painel-form,.sem-plantao #vist,.sem-plantao #coru{display:none!important}
-.sem-plantao #letreiro .let-info{grid-column:1/-1}
+.sem-plantao #letreiro .let-info,.sem-plantao #letreiro .let-ass{grid-column:1/-1}
+.letreiro .let-ass{grid-column:1/-1!important;background:#E8418C;color:#fff;font-size:24px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 0 #A81F5E}
+.letreiro .let-ass:hover{background:#F0559B}
+.letreiro .let-ass[aria-pressed="true"]{background:#B81E66;color:#fff;text-shadow:none;box-shadow:inset 0 0 0 3px #FFD1E6}
+.as-dl{margin:6px 0 0!important}.as-relato{white-space:pre-wrap;background:var(--surface-2);border-left:4px solid #6B2C91;padding:8px 10px;margin:10px 0;border-radius:4px}
+.as-log{border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:14px}.as-log p{margin:4px 0}
+.as-acomp{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+#ass fieldset.mat{margin-top:12px}
+.as-ctl{display:grid;gap:6px}.as-ctl label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:15px}
+.as-ctl input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none}.as-ctl small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.as-ctl label:has(input:checked){background:#EAF6EE;border-color:#9CCFB0}
+.as-prazos{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.as-prazos summary{cursor:pointer;font-weight:600}
+.as-caso .rec-h>span{display:flex;gap:6px;flex-wrap:wrap}
+.as-guia-tela{position:fixed;inset:0;z-index:1000;background:rgba(20,8,30,.55);display:flex;align-items:center;justify-content:center;padding:10px}
+.as-guia-tela[hidden]{display:none}
+.as-guia-box{background:#fff;border-radius:14px;border-top:8px solid #E8418C;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);color:#1d1a22}
+.as-guia-box h2{margin:0 0 8px;font:700 21px/1.15 "Barlow Condensed",sans-serif;color:#B81E66}
+.as-guia-box ol{margin:0;padding-left:22px}.as-guia-box li{margin:0 0 5px;font-size:14.5px;line-height:1.3}
+.as-guia-ok{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:13px;border-radius:10px;text-align:center;background:#E8418C;color:#fff;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
+.as-guia-ok:focus-visible{outline:3px solid #0A2A52;outline-offset:2px}
+@media (max-height:700px){.as-guia-box li{font-size:13.5px;margin-bottom:3px}.as-guia-box h2{font-size:19px}}
 .letreiro .let-doc{grid-column:span 1}.sem-plantao #letreiro{grid-template-columns:repeat(2,1fr)}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
 ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:8px}.cam-t{margin-top:3px;color:var(--ink);font-style:italic}
 .hist{white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px}
@@ -387,6 +407,27 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
       <h2 id="h-info">Quantitativo de informações</h2>
       <p class="hint">Toque em +1 a cada informação dada. No fim do período, feche o seu lançamento: a soma do terminal é atualizada na hora.</p>
       <div id="info-corpo"></div>
+    </section>
+<div id="as-guia" class="as-guia-tela" role="dialog" aria-modal="true" aria-labelledby="as-guia-t" hidden><div class="as-guia-box">
+  <h2 id="as-guia-t">Antes de registrar: acolha a vítima</h2>
+  <ol>
+   <li><b>Mantenha a calma</b> e se apresente como agente da EMDEC.</li>
+   <li><b>Leve a vítima a um lugar seguro e reservado</b>, longe do suspeito.</li>
+   <li><b>Escute e acredite.</b> Não julgue e não culpe a vítima.</li>
+   <li><b>Não peça para repetir o relato.</b> Pergunte só o necessário.</li>
+   <li><b>Pergunte do que ela precisa</b> e respeite a decisão dela.</li>
+   <li><b>Criança ou adolescente:</b> nunca deixe sozinha. Acione o Conselho Tutelar.</li>
+   <li><b>Não confronte o suspeito.</b> Acione a GM (153) ou a PM (190).</li>
+   <li><b>Preserve as provas:</b> testemunhas, linha, prefixo e imagens das câmeras.</li>
+   <li><b>Não exponha a vítima:</b> sem fotos e sem comentários.</li>
+   <li><b>Apoio:</b> Ligue 180 (mulher) e Disque 100 (direitos humanos).</li>
+  </ol>
+  <button type="button" class="as-guia-ok" id="as-guia-ok">Entendi, registrar o caso</button>
+ </div></div>
+    <section class="panel" aria-labelledby="h-ass" id="ass" hidden>
+      <h2 id="h-ass">Assédio</h2>
+      <p class="hint">Casos de assédio no terminal ou nos ônibus, flagrados pelo agente ou denunciados pela vítima ou por terceiros.</p>
+      <div id="ass-corpo"></div>
     </section>
     <section class="panel" aria-labelledby="h-coru" id="coru" hidden>
       <h2 id="h-coru">Corujão</h2>
@@ -763,9 +804,9 @@ $("#btn-sair").addEventListener("click",async()=>{
 });
 
 /* ---------- Letreiro ---------- */
-let tipoAtual=store.get("tipo");if(!ORDEM.includes(tipoAtual)&&!["vistoria","relatorio","manutencao","informacoes","corujao"].includes(tipoAtual))tipoAtual="troca";
-$("#letreiro").innerHTML=ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="informacoes" class="let-info" aria-pressed="false">Informações</button><button type="button" data-k="corujao" class="let-cor" aria-pressed="false">Corujão</button><button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
-$("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);renderForm()});
+let tipoAtual=store.get("tipo");if(!ORDEM.includes(tipoAtual)&&!["vistoria","relatorio","manutencao","informacoes","corujao","assedio"].includes(tipoAtual))tipoAtual="troca";
+$("#letreiro").innerHTML='<button type="button" data-k="assedio" class="let-doc let-ass" aria-pressed="false">Assédio</button>'+ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="informacoes" class="let-info" aria-pressed="false">Informações</button><button type="button" data-k="corujao" class="let-cor" aria-pressed="false">Corujão</button><button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
+$("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);if(tipoAtual==="assedio")asGuiaOk=false;renderForm()});
 
 /* ---------- Formulário ---------- */
 
@@ -833,8 +874,8 @@ function calcDiferenca(e){
   $("#f-diferenca").value=d;
 }
 function renderForm(manter){
-  const ehX=tipoAtual==="informacoes"||tipoAtual==="corujao";$("#info").hidden=tipoAtual!=="informacoes";$("#coru").hidden=tipoAtual!=="corujao";
-  if(ehX){$("#painel-form").hidden=true;$("#vist").hidden=true;$("#rel").hidden=true;$("#man").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="informacoes"){renderInfo();if(ehGestorSess()||semPlantao())carregarEM(hoje().slice(0,7))}else{renderCoru();if(!EMC[mesHoje()])carregarEM(mesHoje())}return}
+  const ehX=tipoAtual==="informacoes"||tipoAtual==="corujao"||tipoAtual==="assedio";$("#info").hidden=tipoAtual!=="informacoes";$("#coru").hidden=tipoAtual!=="corujao";$("#ass").hidden=tipoAtual!=="assedio";
+  if(ehX){$("#painel-form").hidden=true;$("#vist").hidden=true;$("#rel").hidden=true;$("#man").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="assedio"){renderAss();return}if(tipoAtual==="informacoes"){renderInfo();if(ehGestorSess()||semPlantao())carregarEM(hoje().slice(0,7))}else{renderCoru();if(!EMC[mesHoje()])carregarEM(mesHoje())}return}
   const ehD=tipoAtual==="relatorio"||tipoAtual==="manutencao";$("#rel").hidden=tipoAtual!=="relatorio";$("#man").hidden=tipoAtual!=="manutencao";
   if(ehD){$("#painel-form").hidden=true;$("#vist").hidden=true;document.querySelectorAll("#letreiro button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===tipoAtual));if(tipoAtual==="relatorio"){renderRel();atualizarRelForm()}else renderMan();carregarDocs();return}
   const ehV=tipoAtual==="vistoria";$("#painel-form").hidden=ehV;$("#vist").hidden=!ehV;
@@ -906,7 +947,7 @@ let servidor=[], fila=[], registros=[], carregou=false, sincronizando=false, err
 function atualizarRegistros(){
   const m=new Map(servidor.map(r=>[r.id,r]));
   for(const r of fila)m.set(r.id,{...r,pendente:true});
-  const todos=[...m.values()].map(separarExtra).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
+  const todos=[...m.values()].filter(r=>r.tipo!=="assedio").map(separarExtra).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0));
   plantaoRegs=todos.filter(r=>r.tipo==="abertura"||r.tipo==="fechamento");
   registros=todos.filter(r=>r.tipo!=="abertura"&&r.tipo!=="informacoes");
   infoRegs=todos.filter(r=>r.tipo==="informacoes");
@@ -955,7 +996,7 @@ async function sincronizar(){
     while(fila.length){
       const lote=fila.slice(0,40),r=await api("registrar",{registros:lote,tk:sessao.token}),ok=new Set(r.ids);
       const enviados=lote.filter(x=>ok.has(x.id));
-      servidor=[...enviados,...servidor.filter(x=>!ok.has(x.id))];
+      servidor=[...enviados.filter(x=>x.tipo!=="assedio"),...servidor.filter(x=>!ok.has(x.id))];
       fila=fila.filter(x=>!ok.has(x.id));await banco.set("fila",fila);
       if(!enviados.length)break;
     }
@@ -1749,7 +1790,7 @@ $("#fp-form").addEventListener("input",e=>{if(/^[qn]\d+$/.test(e.target.name)){c
 $("#fp-form").addEventListener("change",atualizarFech);
 $("#fp-cancelar").addEventListener("click",fecharPainelFech);
 $("#btn-fechar-plantao").addEventListener("click",async()=>{if(await conferirInfoAoSair())abrirFechamento()});
-function encerrarSessao(msg){
+function encerrarSessao(msg){asGuiaOk=false;{const g=document.getElementById("as-guia");if(g){g.hidden=true;document.body.style.overflow=""}}
   fecharPainelFech();
   $("#c-matricula").value="";document.querySelectorAll('input[name="c-tempo"]').forEach(r=>r.checked=false);
   plantaoAbertoEm=null;sessao=null;limparPref();try{localStorage.removeItem("sessao")}catch(e){}sairGestor("");
@@ -3089,6 +3130,338 @@ function planilhaCoru(c){
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".coru-reg-xls");if(!b)return;const r=registros.find(x=>x.id===b.dataset.id);if(!r)return;
   try{const c=JSON.parse((r.dados||{}).corujao||"null");if(c&&c.linhas)planilhaCoru(c)}catch(er){alert("Não foi possível abrir os dados desse Corujão.")}});
 
+/* =====================================================================
+   ASSÉDIO (o agente envia; depois de enviado só líderes e o coordenador veem e acompanham)
+   ===================================================================== */
+const AS_ORIGEM=["Flagrado pelo agente","Denúncia da vítima","Denúncia de terceiro"];
+const AS_TERCEIRO=["Passageiro / testemunha","Motorista ou empresa","GM, PM ou segurança","Outro"];
+const AS_TIPOS=["Toque / importunação sexual","Assédio verbal / cantada","Ato obsceno / exposição","Filmagem ou foto sem consentimento","Perseguição","Outro"];
+const AS_LOCAL=["Plataforma / baia","Dentro do ônibus","Entrada / catraca","Banheiro","Outro local do terminal"];
+const AS_VITIMA=["Mulher","Homem","Criança ou adolescente","Não informado"];
+const AS_IDADE=["Até 11 anos","12 a 17 anos","18 a 29 anos","30 a 59 anos","60 anos ou mais","Não informado"];
+const AS_PAREN=["Mãe","Pai","Avó / avô","Amigo(a)","Outro"];
+const AS_ACION=["GM","PM","Conselho Tutelar"];
+const AS_SUSP=["Detido pela GM / PM","Fugiu","Permaneceu no local","Não identificado"];
+const AS_PROV=["Acolheu / acompanhou a vítima","Comunicou motorista ou empresa","Pediu para guardar as imagens das câmeras","Vítima vai registrar BO"];
+const AS_SITU=["Aberto","Em acompanhamento","Encerrado"];
+let asGuiaOk=false,asAba="novo",asMsg="",asCasos=null,asErro="",asFiltro="abertos",asTerm="",asCarr=false,asTest=1;
+const chipsAs=(nome,ops,tipo="radio",sel=[])=>`<div class="chips">${ops.map(o=>`<label class="chip"><input type="${tipo}" name="${nome}" value="${esc(o)}"${sel.includes(o)?" checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+function renderAss(){
+  const B=$("#ass-corpo");if(!B)return;
+  const gest=ehGestorSess(),sp=semPlantao(),abas=[["novo","Registrar caso"]];
+  if(gest||sp)abas.push(["casos","Casos e acompanhamento"]);
+  if(!abas.some(a=>a[0]===asAba))asAba="novo";
+  if(asAba==="novo"&&sessao&&sessao.perfil==="Administrativo"){B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+`<p class="notice">Casos de assédio são registrados pelos agentes, líderes e pelo coordenador.</p>`;return}
+  const guia=asAba==="novo"&&!asGuiaOk;
+  if(guia){B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+`<p class="notice">Leia o guia de acolhimento para abrir o formulário.</p><button type="button" class="btn" id="as-guia-ver">Abrir o guia</button>`;abrirGuiaAss();return}
+  B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+(asMsg?`<p class="status ok" style="margin:0 0 10px">${esc(asMsg)}</p>`:"")+(asAba==="novo"?htmlAsNovo():htmlAsCasos());
+  if(asAba==="casos"&&!asCasos&&!asCarr)carregarAss();
+}
+const asTestHTML=i=>`<div class="grid as-test" data-i="${i}"><label class="f">Nome da testemunha<input name="testNome${i}" maxlength="80" autocomplete="off"></label><label class="f">Telefone<input name="testTel${i}" inputmode="tel" maxlength="20" autocomplete="off"></label></div>`;
+function htmlAsNovo(){
+  const p=plantaoAberto?lerPlantao():{},semP=!p.terminal;asTest=1;
+  return`
+
+  <form id="as-form" novalidate>
+   <fieldset class="mat"><legend>Como o caso chegou</legend>
+    ${chipsAs("origem",AS_ORIGEM)}
+    <div id="as-terc" hidden><div class="f" style="margin-top:10px"><span>Quem denunciou</span>${chipsAs("terceiro",AS_TERCEIRO)}</div></div>
+   </fieldset>
+   <fieldset class="mat"><legend>Quando e onde</legend><div class="grid">
+    <label class="f"><span class="req">Data do fato</span><input type="date" name="data" value="${hoje()}" max="${hoje()}"></label>
+    <label class="f"><span class="req">Horário do fato</span><input type="time" name="hora"></label>
+    ${semP?`<label class="f full"><span class="req">Terminal</span><select name="terminal" id="as-terminal"><option value=""></option>${TERMINAIS.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label>`:`<label class="f full">Terminal<input value="${esc(p.terminal)}" readonly></label>`}
+    <label class="f"><span class="req">Onde</span><select name="local"><option value=""></option>${AS_LOCAL.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>
+    <label class="f">Linha <span class="opc">(se foi no ônibus)</span><input name="linha" list="as-linhas" autocomplete="off"></label>
+    <label class="f">Sentido<select name="sentido"><option value=""></option><option>Bairro → Centro</option><option>Centro → Bairro</option><option>Não se aplica</option></select></label>
+    <label class="f">Prefixo <span class="opc">(se souber)</span><input name="prefixo" inputmode="numeric" maxlength="6"></label>
+    <label class="f">Concessionária ou cooperativa<select name="empresa"><option value=""></option>${EMPRESAS.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
+   </div><datalist id="as-linhas">${[...new Set((p.terminal?(LINHAS[p.terminal]||[]):Object.values(LINHAS).flat()).flatMap(g=>g[1]))].map(l=>`<option value="${esc(l)}">`).join("")}</datalist></fieldset>
+   <fieldset class="mat"><legend>O que aconteceu</legend>
+    <div class="f"><span class="req">Tipo <span class="opc">(pode marcar mais de um)</span></span>${chipsAs("tipos",AS_TIPOS,"checkbox")}</div>
+    <label class="f" style="margin-top:10px"><span class="req">Relato</span><textarea name="relato" rows="4" maxlength="2000" placeholder="Conte o que aconteceu, com as palavras da vítima ou do denunciante."></textarea></label>
+   </fieldset>
+   <fieldset class="mat"><legend>Vítima</legend>
+    <div class="f"><span class="req">Perfil</span>${chipsAs("vitimaPerfil",AS_VITIMA)}</div>
+    <label class="f" style="margin-top:10px">Idade aproximada<select name="vitimaIdade"><option value=""></option>${AS_IDADE.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>
+    <div id="as-menor" hidden>
+     <div class="f" style="margin-top:10px"><span class="req">Estava com acompanhante?</span>${chipsAs("acompanhante",["Sim","Não"])}</div>
+     <div id="as-acomp-dados" hidden><div class="grid" style="margin-top:10px">
+      <label class="f"><span class="req">Nome do acompanhante</span><input name="acompNome" maxlength="80" autocomplete="off"></label>
+      <label class="f">Telefone<input name="acompTelefone" inputmode="tel" maxlength="20" autocomplete="off"></label></div>
+      <div class="f" style="margin-top:10px"><span class="req">Grau de parentesco</span>${chipsAs("acompParentesco",AS_PAREN)}</div>
+      <label class="f" id="as-paren-outro" hidden style="margin-top:8px">Qual?<input name="acompParentescoOutro" maxlength="40"></label></div>
+    </div>
+    <div class="f" style="margin-top:10px"><span class="req">A vítima autoriza registrar nome e telefone para contato?</span>${chipsAs("vitimaAutoriza",["Sim","Não"])}</div>
+    <div class="grid" id="as-contato" hidden style="margin-top:10px"><label class="f">Nome<input name="vitimaNome" maxlength="80" autocomplete="off"></label><label class="f">Telefone<input name="vitimaTelefone" inputmode="tel" maxlength="20" autocomplete="off"></label></div>
+   </fieldset>
+   <fieldset class="mat"><legend>Testemunhas</legend>
+    <div class="f"><span class="req">Houve testemunhas?</span>${chipsAs("temTestemunha",["Sim","Não"])}</div>
+    <div id="as-tests" hidden><div id="as-test-lista">${asTestHTML(0)}</div><button type="button" class="lnk" id="as-test-mais" style="margin-top:6px">+ Outra testemunha</button></div>
+   </fieldset>
+   <fieldset class="mat"><legend>Acionamentos</legend>
+    <div class="f"><span class="req">Acionou o Botão Bela?</span>${chipsAs("botaoBela",["Sim","Não","Não sabe"])}</div>
+    <p class="hint" style="margin:4px 0 10px">O Botão Bela avisa a GM. Se ela acionou, a GM já pode estar a caminho.</p>
+    <div class="f"><span>Quem foi acionado <span class="opc">(marque todos)</span></span>${chipsAs("acion",[...AS_ACION,"Ninguém"],"checkbox")}</div>
+    ${AS_ACION.map((o,i)=>`<div class="as-acion" data-o="${esc(o)}" hidden><p class="q-tit" style="margin:12px 0 4px;font-size:15px">${esc(o)}</p><div class="grid">
+      <label class="f"><span class="req">Nº da viatura</span><input name="acViat${i}" maxlength="20" autocomplete="off"></label>
+      <label class="f"><span class="req">Responsável</span><input name="acResp${i}" maxlength="80" autocomplete="off" placeholder="${o==="Conselho Tutelar"?"Nome do conselheiro(a)":"Nome / graduação"}"></label></div></div>`).join("")}
+   </fieldset>
+   <fieldset class="mat"><legend>Suspeito</legend>
+    <div class="f"><span class="req">Situação</span>${chipsAs("suspeitoSituacao",AS_SUSP)}</div>
+    <div class="f" style="margin-top:10px"><span class="req">Possui dados do suspeito?</span>${chipsAs("suspeitoDados",["Sim","Não"])}</div>
+    <div id="as-susp-dados" hidden><div class="grid" style="margin-top:10px">
+     <label class="f">Nome<input name="suspeitoNome" maxlength="80" autocomplete="off"></label>
+     <label class="f">Documento <span class="opc">(RG ou CPF)</span><input name="suspeitoDocumento" maxlength="20" autocomplete="off"></label>
+     <label class="f full">Outros dados <span class="opc">(telefone, endereço, apelido)</span><input name="suspeitoOutros" maxlength="200" autocomplete="off"></label></div></div>
+    <label class="f" style="margin-top:10px">Descrição <span class="opc">(roupa, altura, cabelo, o que carregava)</span><textarea name="suspeitoDescricao" rows="2" maxlength="500"></textarea></label>
+   </fieldset>
+   <fieldset class="mat"><legend>Providências</legend>
+    ${chipsAs("providencias",AS_PROV,"checkbox")}
+    <label class="f" style="margin-top:10px">Nº do BO ou da ocorrência <span class="opc">(opcional)</span><input name="bo" maxlength="40" autocomplete="off"></label>
+   </fieldset>
+   <p class="hint">Registrado por ${esc(sessao.nome||"")} · Mat. ${esc(sessao.matricula)}.</p>
+   <div class="actions"><button type="submit" class="btn">Enviar caso</button><span class="status" id="as-st"></span></div>
+  </form>`;
+}
+async function carregarAss(){
+  if(!sessao||!sessao.token||!API_OK)return;
+  if(!navigator.onLine){asErro="Sem internet. Os casos só aparecem com conexão.";renderAss();return}
+  asCarr=true;
+  try{const r=await fetch(API_URL+"?acao=assedio&tk="+encodeURIComponent(sessao.token)+"&t="+Date.now(),{redirect:"follow"});const d=await r.json();
+    if(!d.ok)throw Object.assign(new Error(d.erro||"Erro na planilha."),{servidor:true});asCasos=d.casos;asErro=""}
+  catch(e){asErro=tokenRecusado(e)?"Confirme sua senha no aviso do topo.":msgErro(e)}
+  asCarr=false;if(tipoAtual==="assedio"&&asAba==="casos")renderAss();
+}
+const asFiltrados=()=>(asCasos||[]).filter(c=>(asFiltro==="todos"||c.situacao!=="Encerrado")&&(!asTerm||c.terminal===asTerm));
+function htmlAsCasos(){
+  if(!asCasos)return`<p class="empty">${asErro?esc(asErro):"Carregando os casos…"}</p>`;
+  const fil=asFiltrados(),terms=[...new Set(asCasos.map(c=>c.terminal))].sort(),n=s=>asCasos.filter(c=>c.situacao===s).length;
+  return`<div class="kpis">${kpi("Abertos",n("Aberto"))}${kpi("Em acompanhamento",n("Em acompanhamento"))}${kpi("Encerrados",n("Encerrado"))}${kpi("Com prazo vencido",asCasos.filter(c=>asVencidos(c)).length)}</div>
+   <div class="filters"><label class="f">Mostrar<select id="as-fil"><option value="abertos"${asFiltro==="abertos"?" selected":""}>Abertos e em acompanhamento</option><option value="todos"${asFiltro==="todos"?" selected":""}>Todos</option></select></label>
+   <label class="f">Terminal<select id="as-term"><option value="">Todos</option>${terms.map(t=>`<option${t===asTerm?" selected":""}>${esc(t)}</option>`).join("")}</select></label></div>
+   ${asErro?`<p class="notice">${esc(asErro)}</p>`:""}
+   ${fil.length?fil.map(htmlAsCaso).join(""):`<p class="empty">Nenhum caso ${asFiltro==="abertos"?"em aberto":""}${asTerm?" neste terminal":""}.</p>`}
+   <div class="actions"><button type="button" class="btn sec" id="as-pdf"${fil.length?"":" disabled"}>Baixar PDF dos casos (${fil.length})</button><button type="button" class="btn sec" id="as-xls">Baixar planilha dos casos</button><button type="button" class="lnk" id="as-atual">Atualizar</button></div>`;
+}
+/* Campos do caso, na ordem em que aparecem na tela, no PDF e na planilha */
+function asCampos(c){
+  const menor=c.vitimaPerfil==="Criança ou adolescente";
+  return[["Terminal",c.terminal],["Onde",[c.local,c.linha&&"linha "+c.linha,c.sentido,c.prefixo&&"prefixo "+c.prefixo,c.empresa].filter(Boolean).join(" · ")],
+    ["Tipo",c.tipos],["Como soube",c.origem],["Vítima",[c.vitimaPerfil,c.vitimaIdade].filter(Boolean).join(" · ")],
+    ...(menor?[["Acompanhante",c.acompanhante==="Sim"?[c.acompNome,c.acompParentesco,c.acompTelefone].filter(Boolean).join(" · "):"Sem acompanhante"]]:[]),
+    ["Contato da vítima",c.vitimaAutoriza==="Sim"?[c.vitimaNome,c.vitimaTelefone].filter(Boolean).join(" · "):"Não autorizou"],
+    ["Testemunhas",c.testemunhas||"Não houve"],["Botão Bela",c.botaoBela],["Acionamentos",c.acionamentos||"Ninguém foi acionado"],
+    ["Suspeito",c.suspeitoSituacao],["Dados do suspeito",c.suspeitoDados==="Sim"?[c.suspeitoNome,c.suspeitoDocumento&&"doc. "+c.suspeitoDocumento,c.suspeitoOutros].filter(Boolean).join(" · "):"Sem dados"],
+    ["Descrição do suspeito",c.suspeitoDescricao],["Providências",c.providencias],["BO / ocorrência",c.bo],["Registrado por",`${c.agente} · Mat. ${c.matricula} · ${c.registradoEm}`]].filter(x=>x[1]);
+}
+/* Acompanhamento do caso: controle das providências, prazos referenciais e conclusão administrativa */
+const AS_CTL=[["acolhimento","Acolhimento e orientação realizados"],["bela","Vítima orientada sobre o Botão Bela"],["seguranca","Órgão de segurança pública acionado"],["imagens","Preservação das imagens solicitada"],["preservacao","Confirmação da preservação recebida"],["operadora","Operadora notificada"],["retorno","Retorno da apuração recebido"],["analise","Análise administrativa realizada"]];
+const asCtl=c=>{try{return JSON.parse(c.controle||"{}")||{}}catch(e){return{}}};
+const asDataReg=c=>{const m=/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/.exec(c.registradoEm||"");return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]):new Date(c.data+"T12:00:00")};
+const asUteis=(d,n)=>{const x=new Date(d);let k=0;while(k<n){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)k++}return x};
+const asDM=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+function asLogDatas(c){return String(c.acompanhamento||"").split("\n").map(l=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/.exec(l);return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]):null}).filter(Boolean)}
+/* Prazos referenciais (o que está sob a governabilidade da EMDEC) */
+function asPrazos(c){
+  const r=asDataReg(c),k=asCtl(c),fim=new Date(r);fim.setHours(23,59,0,0);const log=asLogDatas(c),ult=log.length?log[log.length-1]:r;
+  const p=[
+    ["Acolhimento e orientação","Imediato",fim,!!k.acolhimento],
+    ["Solicitação de preservação das imagens","Imediato",fim,!!k.imagens],
+    ["Registro administrativo","No mesmo dia",fim,true],
+    ["Encaminhamento ao responsável","Até 1 dia útil",asUteis(r,1),!!c.responsavel],
+    ["Confirmação da preservação das imagens","Até 24 horas",new Date(r.getTime()+864e5),!!k.preservacao],
+    ["Manifestação preliminar da operadora","Até 2 dias úteis",asUteis(r,2),!!k.retorno],
+    ["Primeiro acompanhamento das pendências","Após 5 dias úteis",asUteis(r,5),log.length>0]];
+  if(c.situacao!=="Encerrado"){const n=new Date(ult.getTime()+15*864e5);p.push(["Acompanhamento das apurações pendentes","A cada 15 dias",n,false])}
+  p.push(["Análise administrativa conclusiva","Após obter os elementos",null,!!k.analise]);
+  return p;
+}
+const asVencidos=c=>c.situacao==="Encerrado"?0:asPrazos(c).filter(x=>!x[3]&&x[2]&&x[2]<new Date()).length;
+function htmlAsCaso(c){
+  const cls=c.situacao==="Encerrado"?"ok":c.situacao==="Aberto"?"err":"alt",k=asCtl(c),venc=asVencidos(c),agora=new Date(),enc=c.situacao==="Encerrado";
+  const pz=asPrazos(c).map(([n,ref,d,ok])=>{const st=ok?`<span class="inf-est ok">Feito</span>`:!d?`<span class="inf-est">Pendente</span>`:enc?`<span class="inf-est">–</span>`:d<agora?`<span class="inf-est err">Vencido ${asDM(d)}</span>`:`<span class="inf-est alt">Até ${asDM(d)}</span>`;return`<tr><td>${esc(n)}</td><td>${esc(ref)}</td><td>${st}</td></tr>`}).join("");
+  return`<article class="rec as-caso"><div class="rec-h"><strong>${esc(c.protocolo)} · ${esc(fmtData(c.data))}${c.hora?" "+esc(c.hora):""}</strong><span>${venc?`<span class="inf-est err">${venc} prazo${venc>1?"s":""} vencido${venc>1?"s":""}</span> `:""}<span class="inf-est ${cls}">${esc(c.situacao)}</span></span></div>
+   <dl class="as-dl">${asCampos(c).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+   <p class="as-relato">${esc(c.relato)}</p>
+   <form class="as-acomp" data-id="${esc(c.id)}">
+    <h3 class="q-tit">Acompanhamento</h3>
+    <div class="grid">
+     <label class="f"><span class="req">Responsável pelo acompanhamento</span><input name="responsavel" maxlength="80" value="${esc(c.responsavel||"")}" placeholder="${esc(sessao.nome||"")}"></label>
+     <label class="f">Órgão ou empresa acionada<input name="orgao" maxlength="120" value="${esc(c.orgao||"")}" placeholder="Ex.: VB3, GM, Conselho Tutelar"></label>
+     <label class="f">Imagens solicitadas em<input type="date" name="imagensEm" value="${esc(c.imagensEm||"")}"></label>
+     <label class="f">Prazo de retorno<input type="date" name="prazoRetorno" value="${esc(c.prazoRetorno||"")}"></label>
+    </div>
+    <p class="f" style="margin:14px 0 6px"><b>Controle das providências</b></p>
+    <div class="as-ctl">${AS_CTL.map(([kk,n])=>`<label><input type="checkbox" name="ctl" value="${kk}"${k[kk]?" checked":""}><span>${esc(n)}${k[kk]?`<small>${esc(k[kk].em)} · ${esc(k[kk].por)}</small>`:""}</span></label>`).join("")}</div>
+    <details class="as-prazos"><summary>Prazos referenciais${venc?` · <b style="color:var(--err)">${venc} vencido${venc>1?"s":""}</b>`:""}</summary>
+     <div class="q-wrap"><table class="q"><thead><tr><th>Providência</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>${pz}</tbody></table></div></details>
+    ${c.acompanhamento?`<div class="as-log"><b>Providências e retornos recebidos</b>${c.acompanhamento.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div>`:""}
+    <label class="f" style="margin-top:10px">Nova anotação<textarea name="nota" rows="2" maxlength="500" placeholder="O que foi feito ou recebido: contato com a vítima, resposta da operadora, retorno da GM…"></textarea></label>
+    <label class="f" style="margin-top:10px">Situação<select name="situacao" class="as-situ">${AS_SITU.map(s=>`<option${s===c.situacao?" selected":""}>${s}</option>`).join("")}</select></label>
+    <div class="as-concl" ${enc||c.resultado?"":"hidden"}><p class="f" style="margin:14px 0 6px"><b>Conclusão administrativa</b> <span class="opc">(obrigatória para encerrar)</span></p><div class="grid">
+     <label class="f full"><span class="req">Resultado das apurações</span><textarea name="resultado" rows="2" maxlength="1500">${esc(c.resultado||"")}</textarea></label>
+     <label class="f full">Enquadramento administrativo, se houver<input name="enquadramento" maxlength="300" value="${esc(c.enquadramento||"")}"></label>
+     <label class="f full">Medidas adotadas<textarea name="medidas" rows="2" maxlength="800">${esc(c.medidas||"")}</textarea></label>
+     <label class="f full"><span class="req">Fundamentação do encerramento</span><textarea name="fundamentacao" rows="2" maxlength="1500">${esc(c.fundamentacao||"")}</textarea></label></div></div>
+    <div class="actions" style="margin-top:8px"><button type="submit" class="btn sec">Salvar acompanhamento</button><button type="button" class="lnk as-pdf1" data-id="${esc(c.id)}">Ficha do caso (PDF)</button><span class="status"></span></div></form></article>`;
+}
+/* Dados do acompanhamento para PDF e planilha */
+function asCamposAcomp(c){const k=asCtl(c);
+  return[["Responsável",c.responsavel],["Órgão ou empresa acionada",c.orgao],["Imagens solicitadas em",c.imagensEm&&fmtData(c.imagensEm)],["Prazo de retorno",c.prazoRetorno&&fmtData(c.prazoRetorno)],
+    ["Controle das providências",AS_CTL.map(([kk,n])=>(k[kk]?"[x] ":"[ ] ")+n+(k[kk]?" ("+k[kk].em+")":"")).join("\n")],
+    ["Resultado das apurações",c.resultado],["Enquadramento administrativo",c.enquadramento],["Medidas adotadas",c.medidas],["Fundamentação do encerramento",c.fundamentacao],["Encerrado em",c.encerradoEm]].filter(x=>x[1])}
+function planilhaAss(){
+  const lista=asFiltrados(),base=lista[0]?asCampos(lista[0]).map(x=>x[0]):[];
+  const cab=["Protocolo","Data","Hora","Terminal","Onde","Tipo","Como soube","Vítima","Acompanhante","Contato da vítima","Testemunhas","Botão Bela","Acionamentos","Suspeito","Dados do suspeito","Descrição do suspeito","Providências","BO / ocorrência","Relato","Situação","Responsável","Órgão ou empresa acionada","Imagens solicitadas em","Prazo de retorno","Controle das providências","Providências e retornos recebidos","Resultado das apurações","Enquadramento administrativo","Medidas adotadas","Fundamentação do encerramento","Encerrado em","Registrado por"];
+  const L=[],M=[];
+  L.push([{v:"CASOS DE ASSÉDIO NOS TERMINAIS · RESTRITO",s:"titulo"}]);M.push("A1:AF1");
+  L.push([{v:"DEPTO. DE FISCALIZAÇÃO E OPERAÇÃO DE TERMINAIS - DOFR · gerado em "+new Date().toLocaleString("pt-BR"),s:"cab"}]);M.push("A2:AF2");
+  L.push(cab.map(v=>({v,s:"faixa"})));
+  for(const c of lista){const m=Object.fromEntries(asCampos(c));
+    const ma=Object.fromEntries(asCamposAcomp(c));
+    L.push([c.protocolo,fmtData(c.data),c.hora,...cab.slice(3,18).map(k=>m[k]||""),c.relato,{v:c.situacao,s:c.situacao==="Aberto"?"esp":"normal"},
+      ma["Responsável"]||"",ma["Órgão ou empresa acionada"]||"",ma["Imagens solicitadas em"]||"",ma["Prazo de retorno"]||"",ma["Controle das providências"]||"",c.acompanhamento,
+      c.resultado||"",c.enquadramento||"",c.medidas||"",c.fundamentacao||"",c.encerradoEm||"",m["Registrado por"]])}
+  baixarBlob(xlsxBlob([{nome:"Assédio",linhas:L,mesclar:M,larguras:[12,11,7,22,30,30,22,22,28,24,30,12,34,18,30,30,34,14,50,16,22,24,14,12,46,50,40,26,34,40,16,28]}]),`assedio-${hoje()}.xlsx`);
+}
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#ass"))return;
+  if(t.closest("#as-form")){const s=$("#as-st");if(s&&s.classList.contains("err"))s.textContent=""}
+  const F=$("#as-form"),val=n=>{const x=F&&F.querySelector(`input[name="${n}"]:checked`);return x?x.value:""};
+  if(t.classList.contains("as-situ")){const cc=t.closest("form").querySelector(".as-concl");if(t.value==="Encerrado")cc.hidden=false}
+  if(t.id==="as-terminal")$("#as-linhas").innerHTML=[...new Set((LINHAS[t.value]||Object.values(LINHAS).flat()).flatMap(g=>g[1]))].map(l=>`<option value="${esc(l)}">`).join("");
+  if(t.name==="origem")$("#as-terc").hidden=t.value!=="Denúncia de terceiro";
+  if(t.name==="vitimaPerfil")$("#as-menor").hidden=t.value!=="Criança ou adolescente";
+  if(t.name==="acompanhante")$("#as-acomp-dados").hidden=t.value!=="Sim";
+  if(t.name==="acompParentesco")$("#as-paren-outro").hidden=t.value!=="Outro";
+  if(t.name==="vitimaAutoriza")$("#as-contato").hidden=t.value!=="Sim";
+  if(t.name==="temTestemunha")$("#as-tests").hidden=t.value!=="Sim";
+  if(t.name==="suspeitoDados")$("#as-susp-dados").hidden=t.value!=="Sim";
+  if(t.name==="acion"){
+    if(t.value==="Ninguém"&&t.checked)F.querySelectorAll('input[name="acion"]').forEach(x=>{if(x.value!=="Ninguém")x.checked=false});
+    else if(t.checked)F.querySelector('input[name="acion"][value="Ninguém"]').checked=false;
+    const ms=[...F.querySelectorAll('input[name="acion"]:checked')].map(x=>x.value);
+    F.querySelectorAll(".as-acion").forEach(d=>d.hidden=!ms.includes(d.dataset.o))}
+  if(t.id==="as-fil"){asFiltro=t.value;renderAss()}
+  if(t.id==="as-term"){asTerm=t.value;renderAss()}
+});
+function abrirGuiaAss(){const g=$("#as-guia");if(g.parentNode!==document.body)document.body.appendChild(g);g.hidden=false;document.body.style.overflow="hidden";$("#as-guia-ok").focus()}
+function fecharGuiaAss(){$("#as-guia").hidden=true;document.body.style.overflow="";const a=$("#ass");if(a&&!a.hidden)setTimeout(()=>window.scrollTo({top:a.offsetTop-80}),0)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#as-guia-ok,#as-guia-ver");if(!b)return;if(b.id==="as-guia-ok"){asGuiaOk=true;fecharGuiaAss();renderAss()}else abrirGuiaAss()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-asaba],#as-xls,#as-atual,#as-pdf,.as-pdf1,#as-test-mais");if(!b)return;
+  if(b.id==="as-test-mais"){if(asTest>=6)return;$("#as-test-lista").insertAdjacentHTML("beforeend",asTestHTML(asTest++));return}
+  if(b.id==="as-pdf"){pdfAss(asFiltrados(),`assedio-casos-${hoje()}.pdf`);return}
+  if(b.classList.contains("as-pdf1")){const c=asCasos.find(x=>x.id===b.dataset.id);if(c)pdfAss([c],`assedio-${c.protocolo}.pdf`);return}
+  if(b.dataset.asaba){asAba=b.dataset.asaba;asMsg="";if(asAba==="casos")asCasos=null;renderAss();return}
+  if(b.id==="as-xls"){planilhaAss();return}
+  if(b.id==="as-atual"){asCasos=null;asMsg="";renderAss()}
+});
+document.addEventListener("submit",async e=>{
+  const F=e.target;
+  if(F.classList&&F.classList.contains("as-acomp")){e.preventDefault();const st=F.querySelector(".status");st.className="status";st.textContent="Salvando…";
+    const campos={};for(const k of ["responsavel","orgao","imagensEm","prazoRetorno","resultado","enquadramento","medidas","fundamentacao"])campos[k]=F[k].value.trim();
+    const controle={};F.querySelectorAll('input[name="ctl"]').forEach(x=>controle[x.value]=x.checked);
+    if(campos.imagensEm)controle.imagens=true;
+    if(!campos.responsavel){st.className="status err";st.textContent="Informe o responsável pelo acompanhamento.";return}
+    if(F.situacao.value==="Encerrado"&&(!campos.resultado||!campos.fundamentacao)){st.className="status err";st.textContent="Para encerrar, preencha o resultado das apurações e a fundamentação.";return}
+    try{const r=await api("assedioAcomp",{tk:sessao.token,id:F.dataset.id,situacao:F.situacao.value,nota:F.nota.value.trim(),campos,controle});
+      asCasos=asCasos.map(c=>c.id===r.caso.id?r.caso:c);asMsg=`Acompanhamento do ${r.caso.protocolo} salvo.`;renderAss()}
+    catch(er){st.className="status err";st.textContent=tokenRecusado(er)?"Confirme sua senha no aviso do topo.":msgErro(er)}return}
+  if(F.id!=="as-form")return;e.preventDefault();
+  const st=$("#as-st"),err=t=>{st.className="status err";st.textContent=t;return false};st.className="status";
+  const val=n=>{const x=F.querySelector(`input[name="${n}"]:checked`);return x?x.value:""},vals=n=>[...F.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value),tx=n=>(F[n]?F[n].value.trim():"");
+  const d={origem:val("origem"),data:tx("data"),hora:tx("hora"),local:tx("local"),linha:tx("linha"),sentido:tx("sentido"),prefixo:tx("prefixo"),empresa:tx("empresa"),tipos:vals("tipos").join("; "),relato:tx("relato"),
+    vitimaPerfil:val("vitimaPerfil"),vitimaIdade:tx("vitimaIdade"),acompanhante:"",acompNome:"",acompTelefone:"",acompParentesco:"",
+    vitimaAutoriza:val("vitimaAutoriza"),vitimaNome:tx("vitimaNome"),vitimaTelefone:tx("vitimaTelefone"),testemunhas:"",acionamentos:"",
+    suspeitoSituacao:val("suspeitoSituacao"),suspeitoDados:val("suspeitoDados"),suspeitoNome:tx("suspeitoNome"),suspeitoDocumento:tx("suspeitoDocumento"),suspeitoOutros:tx("suspeitoOutros"),
+    suspeitoDescricao:tx("suspeitoDescricao"),botaoBela:val("botaoBela"),providencias:vals("providencias").join("; "),bo:tx("bo")};
+  const pl=plantaoAberto?lerPlantao():{},termo=pl.terminal||tx("terminal");
+  if(!d.origem)return err("Diga como o caso chegou.");
+  if(d.origem==="Denúncia de terceiro"){const q=val("terceiro");if(!q)return err("Diga quem denunciou.");d.origem+=" ("+q+")"}
+  if(!d.data||d.data>hoje())return err("Informe a data do fato.");
+  if(!d.hora)return err("Informe o horário do fato (aproximado).");
+  if(!termo)return err("Escolha o terminal.");
+  if(!d.local)return err("Diga onde aconteceu.");
+  if(d.prefixo&&!/^\d+$/.test(d.prefixo))return err("Prefixo: só números.");
+  if(!d.tipos)return err("Marque o tipo de assédio.");
+  if(d.relato.length<10)return err("Escreva o relato.");
+  if(!d.vitimaPerfil)return err("Informe o perfil da vítima.");
+  if(d.vitimaPerfil==="Criança ou adolescente"){
+    d.acompanhante=val("acompanhante");if(!d.acompanhante)return err("Diga se a criança ou adolescente estava com acompanhante.");
+    if(d.acompanhante==="Sim"){d.acompNome=tx("acompNome");d.acompTelefone=tx("acompTelefone");let pa=val("acompParentesco");
+      if(!d.acompNome)return err("Informe o nome do acompanhante.");if(!pa)return err("Informe o grau de parentesco do acompanhante.");
+      if(pa==="Outro"&&tx("acompParentescoOutro"))pa="Outro: "+tx("acompParentescoOutro");d.acompParentesco=pa}}
+  if(!d.vitimaAutoriza)return err("Pergunte se a vítima autoriza registrar o contato.");
+  if(d.vitimaAutoriza==="Sim"&&!d.vitimaNome&&!d.vitimaTelefone)return err("Ela autorizou: anote o nome ou o telefone.");
+  if(d.vitimaAutoriza!=="Sim"){d.vitimaNome="";d.vitimaTelefone=""}
+  const tem=val("temTestemunha");if(!tem)return err("Diga se houve testemunhas.");
+  if(tem==="Sim"){const ts=[...F.querySelectorAll(".as-test")].map(g=>{const i=g.dataset.i;return[tx("testNome"+i),tx("testTel"+i)]}).filter(x=>x[0]||x[1]);
+    if(!ts.length)return err("Anote o nome ou o telefone da testemunha.");d.testemunhas=ts.map(x=>x.filter(Boolean).join(" · ")).join("; ")}
+  if(!d.botaoBela)return err("Responda se acionou o Botão Bela.");
+  const ac=vals("acion");if(!ac.length)return err("Marque quem foi acionado (ou “Ninguém”).");
+  const acs=[];for(const o of ac.filter(x=>x!=="Ninguém")){const i=AS_ACION.indexOf(o),v=tx("acViat"+i),r=tx("acResp"+i);
+    if(!v||!r)return err(`${o}: informe o número da viatura e o responsável.`);acs.push(`${o} · viatura ${v} · ${r}`)}
+  d.acionamentos=acs.join("; ");
+  if(!d.suspeitoSituacao)return err("Informe a situação do suspeito.");
+  if(!d.suspeitoDados)return err("Diga se possui dados do suspeito.");
+  if(d.suspeitoDados==="Sim"&&!d.suspeitoNome&&!d.suspeitoDocumento&&!d.suspeitoOutros)return err("Anote os dados do suspeito.");
+  if(d.suspeitoDados!=="Sim"){d.suspeitoNome=d.suspeitoDocumento=d.suspeitoOutros=""}
+  if(!confirm("Enviar o caso de assédio?"))return;
+  const agora=new Date();
+  fila.push({id:novoId(),tipo:"assedio",tipoNome:"Assédio",criadoEm:agora.getTime(),ts:agora.getTime(),enviadoEm:agora.toLocaleString("pt-BR"),
+    matricula:pl.matricula||sessao.matricula,terminal:termo,tempo:pl.tempo||"",data:d.data,diaSemana:DIAS[new Date(d.data+"T12:00:00").getDay()],plantaoAbertoEm,dados:d});
+  await banco.set("fila",fila);
+  asMsg="Caso enviado."+(navigator.onLine?"":" Sem internet agora: ele sai sozinho quando a conexão voltar.");
+  renderAss();window.scrollTo({top:$("#ass").offsetTop-80});sincronizar();
+});
+
+/* ---------- PDF simples (texto), gerado no próprio aparelho, sem internet ---------- */
+const PDF_W=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const PDF_CP={"–":150,"—":151,"“":147,"”":148,"‘":145,"’":146,"•":149,"…":133,"€":128};
+function pdfByte(ch){const c=ch.charCodeAt(0);if(c<128)return c;if(PDF_CP[ch])return PDF_CP[ch];if(c>=160&&c<=255)return c;return 63}
+function pdfLarg(s,tam,neg){s=String(s).replace(/[→←]/g,"->");let w=0;for(const ch of s){const base=ch.normalize("NFD")[0]||ch,c=base.charCodeAt(0);w+=c>=32&&c<=126?PDF_W[c-32]:556}return w*tam/1000*(neg?1.13:1)}
+function pdfQuebra(s,tam,neg,max){const out=[];for(const par of String(s||"").split("\n")){let l="";for(const w of par.split(/\s+/).filter(Boolean)){const t=l?l+" "+w:w;if(pdfLarg(t,tam,neg)<=max){l=t;continue}if(l)out.push(l);l=w;while(pdfLarg(l,tam,neg)>max){let k=l.length;while(k>1&&pdfLarg(l.slice(0,k),tam,neg)>max)k--;out.push(l.slice(0,k));l=l.slice(k)}}out.push(l)}return out}
+/* blocos: {t:"titulo"|"sub"|"cab"|"campo"|"par"|"sep"|"quebra", txt, rot} */
+function gerarPDF(blocos,rodape){
+  const W=595,H=842,ML=48,MR=48,MT=56,MB=56,LW=W-ML-MR,pags=[];let ops=[],y=H-MT;
+  const novaPag=()=>{if(ops.length)pags.push(ops);ops=[];y=H-MT};
+  const esc=s=>{let r="";for(const ch of s){const b=pdfByte(ch);r+=b===40||b===41||b===92?"\\"+String.fromCharCode(b):b<32||b>126?"\\"+b.toString(8).padStart(3,"0"):String.fromCharCode(b)}return r};
+  const txt=(x,s,tam,neg,cor)=>{s=String(s).replace(/→/g,"->").replace(/←/g,"<-");ops.push(`BT /${neg?"F2":"F1"} ${tam} Tf ${cor||"0 0 0"} rg ${x.toFixed(1)} ${y.toFixed(1)} Td (${esc(s)}) Tj ET`)};
+  const precisa=h=>{if(y-h<MB)novaPag()};
+  for(const b of blocos){
+    if(b.t==="quebra"){novaPag();continue}
+    if(b.t==="sep"){precisa(14);y-=6;ops.push(`0.75 0.78 0.82 RG 0.8 w ${ML} ${y.toFixed(1)} m ${W-MR} ${y.toFixed(1)} l S`);y-=12;continue}
+    if(b.t==="titulo"){for(const l of pdfQuebra(b.txt,16,1,LW)){precisa(22);y-=16;txt(ML,l,16,1,"0.04 0.16 0.32");y-=6}continue}
+    if(b.t==="sub"){for(const l of pdfQuebra(b.txt,9.5,0,LW)){precisa(13);y-=10;txt(ML,l,9.5,0,"0.35 0.38 0.42");y-=3}y-=4;continue}
+    if(b.t==="cab"){precisa(40);y-=6;for(const l of pdfQuebra(b.txt,12.5,1,LW)){precisa(17);y-=12.5;txt(ML,l,12.5,1);y-=4}continue}
+    if(b.t==="campo"){const rot=b.rot+": ",rw=Math.min(pdfLarg(rot,10,1),170),ls=pdfQuebra(b.txt||"–",10,0,LW-rw);precisa(14);
+      ls.forEach((l,i)=>{precisa(14);y-=10;if(i===0)txt(ML,rot,10,1,"0.25 0.28 0.32");txt(ML+rw,l,10,0);y-=3.5});continue}
+    if(b.t==="par"){if(b.rot){precisa(16);y-=12;txt(ML,b.rot,10,1,"0.25 0.28 0.32");y-=2}for(const l of pdfQuebra(b.txt||"–",10.5,0,LW-10)){precisa(15);y-=10.5;txt(ML+10,l,10.5,0);y-=4}y-=2;continue}
+  }
+  novaPag();
+  const objs=[],add=s=>{objs.push(s);return objs.length};
+  const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const pagesId=objs.length+1;objs.push(null);const kids=[];
+  pags.forEach((o,i)=>{const rod=`BT /F1 8 Tf 0.45 0.48 0.52 rg ${ML} 30 Td (${esc((rodape?rodape+"   ·   ":"")+"Página "+(i+1)+" de "+pags.length)}) Tj ET`;
+    const cont=[...o,rod].join("\n"),cId=add(`<< /Length ${cont.length} >>\nstream\n${cont}\nendstream`);
+    kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cId} 0 R >>`))});
+  objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+  const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+  let out="%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";const offs=[];
+  objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+  return new Blob([bytes],{type:"application/pdf"});
+}
+function pdfAss(lista,nome){
+  const bl=[{t:"titulo",txt:"Casos de assédio nos terminais"},{t:"sub",txt:"RESTRITO · Depto. de Fiscalização e Operação de Terminais – DOFR · gerado em "+new Date().toLocaleString("pt-BR")+" por "+(sessao.nome||sessao.matricula)+" · "+lista.length+(lista.length===1?" caso":" casos")}];
+  for(const c of lista){bl.push({t:"sep"},{t:"cab",txt:`${c.protocolo} · ${fmtData(c.data)}${c.hora?" "+c.hora:""} · ${c.situacao}`});
+    for(const [r,v] of asCampos(c))bl.push({t:"campo",rot:r,txt:v});
+    bl.push({t:"par",rot:"Relato",txt:c.relato});
+    const ac=asCamposAcomp(c);if(ac.length){bl.push({t:"cab",txt:"Acompanhamento"});for(const [r,v] of ac)bl.push(r==="Controle das providências"?{t:"par",rot:r,txt:v}:{t:"campo",rot:r,txt:v})}
+    if(c.acompanhamento)bl.push({t:"par",rot:"Providências e retornos recebidos",txt:c.acompanhamento})}
+  baixarBlob(gerarPDF(bl,"Casos de assédio · RESTRITO"),nome);
+}
 function rota(){
   const fora=!sessao;
   $("#view-login").hidden=!fora;document.querySelector(".tabs").hidden=fora;$("#sync").hidden=fora;$("#btn-sair").hidden=fora;
