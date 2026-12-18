@@ -201,7 +201,10 @@ table.q tr.em-fer td{background:rgba(255,194,26,.18)}
 .cont-mais{min-height:64px;border-radius:10px;border:0;background:var(--navy);color:#fff;font:700 28px/1 "Barlow Condensed",sans-serif;cursor:pointer}
 .cont-mais:active{transform:scale(.97)}
 .cont-l{display:flex;gap:6px}.cont-l button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px "Barlow",sans-serif;cursor:pointer}
-.inf-tot{margin:12px 0 0;font-size:16px}.inf-tot b{font:700 26px "Barlow Condensed",sans-serif}
+.inf-tot{margin:12px 0 0;font-size:16px}
+.inf-falta{border:2px solid #F1B5AE;background:#FFF5F4;border-radius:10px;padding:10px 14px;margin:12px 0}.inf-falta h3{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif;color:#B42318}.inf-falta h3 span{background:#B42318;color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;font-size:15px}
+.inf-falta ul,.inf-dias{margin:4px 0 0;padding-left:20px}.inf-falta li,.inf-dias li{margin:3px 0;font-size:14.5px}.inf-falta p{margin:0}
+table.inf-rk tr.top td{background:rgba(255,212,0,.16)}.inf-tot b{font:700 26px "Barlow Condensed",sans-serif}
 /* Corujão */
 .coru-l{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface);overflow:hidden}
 .coru-l.falta{border-color:#F1B5AE}
@@ -280,7 +283,10 @@ button.btn.perigo{background:var(--err);border-color:var(--err)}
 .as-guia-box h2{margin:0 0 8px;font:700 21px/1.15 "Barlow Condensed",sans-serif;color:#B81E66}
 .as-guia-box ol{margin:0;padding-left:22px}.as-guia-box li{margin:0 0 5px;font-size:14.5px;line-height:1.3}
 .as-guia-ok{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:13px;border-radius:10px;text-align:center;background:#E8418C;color:#fff;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
-.as-guia-ok:focus-visible{outline:3px solid #0A2A52;outline-offset:2px}
+.as-guia-ok:focus-visible,.as-guia-volta:focus-visible,.as-guia-casos:focus-visible{outline:3px solid #0A2A52;outline-offset:2px}
+.as-guia-acoes{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}.as-guia-acoes .as-guia-ok{margin-top:0}
+.as-guia-volta,.as-guia-casos{all:unset;box-sizing:border-box;display:block;padding:13px;border-radius:10px;text-align:center;border:2px solid #B81E66;color:#B81E66;background:#fff;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
+.as-guia-casos{width:100%;margin-top:10px;border-color:#0A2A52;color:#0A2A52}
 @media (max-height:700px){.as-guia-box li{font-size:13.5px;margin-bottom:3px}.as-guia-box h2{font-size:19px}}
 .letreiro .let-doc{grid-column:span 1}.sem-plantao #letreiro{grid-template-columns:repeat(2,1fr)}.letreiro .let-doc:not(.let-man):has(+ .let-man[hidden]){grid-column:1/-1}
 ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:8px}.cam-t{margin-top:3px;color:var(--ink);font-style:italic}
@@ -422,7 +428,8 @@ ol.cam{margin:0 0 12px;padding-left:20px;font-size:14px}ol.cam li{margin-bottom:
    <li><b>Não exponha a vítima:</b> sem fotos e sem comentários.</li>
    <li><b>Apoio:</b> Ligue 180 (mulher) e Disque 100 (direitos humanos).</li>
   </ol>
-  <button type="button" class="as-guia-ok" id="as-guia-ok">Entendi, registrar o caso</button>
+  <div class="as-guia-acoes"><button type="button" class="as-guia-ok" id="as-guia-ok">Registrar um caso</button><button type="button" class="as-guia-volta" id="as-guia-volta">Voltar</button></div>
+  <button type="button" class="as-guia-casos" id="as-guia-casos" hidden>Ver casos e acompanhamento</button>
  </div></div>
     <section class="panel" aria-labelledby="h-ass" id="ass" hidden>
       <h2 id="h-ass">Assédio</h2>
@@ -804,9 +811,9 @@ $("#btn-sair").addEventListener("click",async()=>{
 });
 
 /* ---------- Letreiro ---------- */
-let tipoAtual=store.get("tipo");if(!ORDEM.includes(tipoAtual)&&!["vistoria","relatorio","manutencao","informacoes","corujao","assedio"].includes(tipoAtual))tipoAtual="troca";
+let tipoAtual=store.get("tipo");if(!ORDEM.includes(tipoAtual)&&!["vistoria","relatorio","manutencao","informacoes","corujao"].includes(tipoAtual))tipoAtual="troca";
 $("#letreiro").innerHTML='<button type="button" data-k="assedio" class="let-doc let-ass" aria-pressed="false">Assédio</button>'+ORDEM.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TIPOS[k].nome)}</button>`).join("")+'<button type="button" data-k="informacoes" class="let-info" aria-pressed="false">Informações</button><button type="button" data-k="corujao" class="let-cor" aria-pressed="false">Corujão</button><button type="button" data-k="vistoria" class="let-vist" aria-pressed="false">Vistoria</button><button type="button" data-k="relatorio" class="let-doc" aria-pressed="false">Relatório</button><button type="button" data-k="manutencao" class="let-doc let-man" aria-pressed="false">Manutenção</button>';
-$("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);if(tipoAtual==="assedio")asGuiaOk=false;renderForm()});
+$("#letreiro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k==="assedio"){abrirGuiaAss();return}tipoAtual=b.dataset.k;store.set("tipo",tipoAtual);asGuiaOk=false;renderForm()});
 
 /* ---------- Formulário ---------- */
 
@@ -2826,7 +2833,7 @@ function planilhaEM(t){
    ===================================================================== */
 const INF_TIPOS=[["horarios","Horários"],["itinerarios","Itinerários"],["logradouros","Logradouros"],["diversas","Diversas"]];
 const INF_PERS=["1º","2º","3º","Corujão"];
-let infoPer="",infoAba="lancar",infoDia="",infoTerm="",infoMes="",infoMsg="";
+let infoPer="",infoAba="lancar",infoDia="",infoTerm,infoMes="",infoMsg="";
 const perAgora=()=>{const h=new Date().getHours();return h<5?"Corujão":h<11?"1º":h<17?"2º":h<23?"3º":"Corujão"};
 const ehGestorSess=()=>!!(sessao&&["Líder","Coordenador"].includes(sessao.perfil));
 const perTxt=p=>p==="Corujão"?"Corujão":p+" período";
@@ -2843,9 +2850,9 @@ function infoAbertos(){if(!sessao)return[];const out=[];
 function renderInfo(){
   const B=$("#info-corpo");if(!B)return;
   const gest=ehGestorSess(),sp=semPlantao(),abas=[["lancar","Meu lançamento"]];
-  if(gest||sp)abas.push(["pend","Lançamentos do dia"],["mes","Resumo do mês"]);
+  if(gest||sp)abas.push(["pend","Lançamentos do dia"],["agente","Consultar agente"],["rank","Ranking"],["mes","Resumo do mês"]);
   if(sp&&infoAba==="lancar")infoAba="pend";if(!abas.some(a=>a[0]===infoAba))infoAba="lancar";
-  const f={lancar:htmlInfoLancar,pend:htmlInfoPend,mes:htmlInfoMes}[infoAba];
+  const f={lancar:htmlInfoLancar,pend:htmlInfoPend,agente:htmlInfoAgente,rank:htmlInfoRank,mes:htmlInfoMes}[infoAba];
   B.innerHTML=(abas.length>1?docTabs("infaba",abas,infoAba):"")+(infoMsg?`<p class="status ok" style="margin:0 0 10px">${esc(infoMsg)}</p>`:"")+f();
 }
 function htmlInfoLancar(){
@@ -2859,9 +2866,9 @@ function htmlInfoLancar(){
     <div class="cont">${INF_TIPOS.map(([k,n])=>`<div class="cont-t"><span class="cont-n">${n}</span><b class="cont-v">${Number(v[k])||0}</b><button type="button" class="cont-mais" data-k="${k}" aria-label="Mais uma informação de ${n}">+1</button><div class="cont-l"><button type="button" class="cont-menos" data-k="${k}" aria-label="Tirar uma de ${n}">−1</button><button type="button" class="cont-dig" data-k="${k}">Digitar</button></div></div>`).join("")}</div>
     <div class="inf-tot">Meu total no ${perTxt(infoPer)}: <b>${tot}</b></div>
     <div class="actions"><button type="button" class="btn" id="inf-fechar"${!infoMudou(v)?" disabled":""}>Fechar meu lançamento do período</button><span class="status" id="inf-st"></span></div>
-    <h3 class="q-tit">Soma do terminal hoje <span>${s.total}</span></h3>
-    <div class="kpis">${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>
-    <p class="hint">A soma aumenta a cada lançamento fechado no terminal${meu.length?` · seus lançamentos de hoje: ${meu.map(r=>`${(r.dados||{}).periodo} = ${(r.dados||{}).total}`).join(", ")}`:""}.</p>`;
+    ${ehGestorSess()?`<h3 class="q-tit">Soma do terminal hoje <span>${s.total}</span></h3>
+    <div class="kpis">${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>`:""}
+    ${meu.length?`<h3 class="q-tit">Meus lançamentos de hoje <span>${infoSoma(meu).total}</span></h3><div class="kpis">${INF_TIPOS.map(([k,n])=>kpi(n,infoSoma(meu)[k])).join("")}</div><p class="hint">${meu.map(r=>`${perTxt((r.dados||{}).periodo)}: ${(r.dados||{}).total}`).join(" · ")}</p>`:`<p class="hint">Seus lançamentos fechados hoje aparecem aqui.</p>`}`;
 }
 /* Quem deveria lançar: escala mensal do terminal naquele dia (fim de semana: a escala de fim de semana, se houver) */
 function infoEsperados(D,dia,t){
@@ -2873,22 +2880,92 @@ function infoEsperados(D,dia,t){
 }
 const PER_FIM={"Corujão":"05:15","1º":"11:00","2º":"17:00","3º":"23:00"};
 const selTerm=()=>`<label class="f">Terminal<select id="inf-term">${TERMINAIS.map(t=>`<option${t===infoTerm?" selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+/* ---------- Pendências, consulta por agente e ranking (líder e coordenador) ---------- */
+let infoBusca="",infoRkTerm="";
+/* Quem deveria anotar no dia: só quem ABRIU PLANTÃO naquele dia (quem não abriu pode estar de folga).
+   Período e horário vêm da escala mensal; sem escala, pelo horário em que abriu o plantão. Líderes e coordenador não entram. */
+function infoEsperadosDia(D,dia){
+  const vist=new Set(),out=[];
+  for(const r of plantaoRegs.filter(r=>r.tipo==="abertura"&&r.data===dia).sort((a,b)=>(a.criadoEm||0)-(b.criadoEm||0))){
+    const m=String(r.matricula);if(vist.has(m))continue;vist.add(m);
+    const ag=D&&D.agentes?D.agentes.find(a=>a.matricula===m):null;if(ag&&(ag.perfil==="Líder"||ag.perfil==="Coordenador"))continue;
+    const ln=D?emLinhas(D,dia.slice(0,7)).find(x=>x.matricula===m&&x.funcao!=="Líder"&&x.ini<=dia&&x.fim>=dia&&INF_PERS.includes(x.periodo)):null;
+    const t0=Number(r.plantaoAbertoEm)||Number(r.ts)||r.criadoEm||Date.now(),h=new Date(t0).getHours(),per=ln?ln.periodo:(h<4?"Corujão":h<10?"1º":h<16?"2º":h<22?"3º":"Corujão");
+    out.push({matricula:m,nome:(ag&&ag.nome)||(r.dados&&r.dados.agente)||m,terminal:codigo(r.terminal),periodo:per,horario:ln&&emHor(ln)?emHor(ln):(PER_FDS[per]||[]).join("–"),
+      abriu:new Date(t0).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
+  }
+  return out;
+}
+const infoLancou=(m,dia)=>infoRegs.some(r=>String(r.matricula)===String(m)&&r.data===dia);
+const infoPassou=(dia,p)=>{const hj=hoje();if(dia<hj)return true;if(dia>hj)return false;const a=new Date(),hm=String(a.getHours()).padStart(2,"0")+":"+String(a.getMinutes()).padStart(2,"0");return p!=="Corujão"&&hm>=PER_FIM[p]};
+/* Quem não anotou no dia (o período já terminou, não está de férias nem afastado) */
+function infoFaltas(D,dia,tc){return infoEsperadosDia(D,dia).filter(x=>(!tc||x.terminal===tc)&&infoPassou(dia,x.periodo)&&!infoLancou(x.matricula,dia))}
+function nomeAg(m){for(const k in EMC){const a=(EMC[k].agentes||[]).find(a=>a.matricula===String(m));if(a)return a.nome}const r=infoRegs.find(r=>String(r.matricula)===String(m));return(r&&r.dados&&r.dados.agente)||String(m)}
+const linhaFalta=x=>`<li><b>${esc(x.nome)}</b> · ${esc(x.matricula)} · não anotou · ${esc(emNomeT(x.terminal))} · ${esc(perTxt(x.periodo))}${x.horario?" "+esc(x.horario):""} <small>(plantão aberto às ${esc(x.abriu)})</small></li>`;
 function htmlInfoPend(){
-  if(!infoDia)infoDia=hoje();if(!infoTerm)infoTerm=lerPlantao().terminal||TERMINAIS[0];
-  const D=EMC[infoDia.slice(0,7)];if(!D)carregarEM(infoDia.slice(0,7));
-  const vs=infoValidos(r=>r.data===infoDia&&r.terminal===infoTerm),s=infoSoma(vs);
-  let h=`<div class="filters"><label class="f">Dia<input type="date" id="inf-dia" value="${infoDia}"></label>${selTerm()}</div><div class="kpis">${kpi("Total do dia",s.total)}${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>`;
-  if(!D)return h+`<p class="empty">${emErro?esc(emErro):"Carregando a escala do mês…"}</p>`;
-  const esp=infoEsperados(D,infoDia,infoTerm),agora=new Date(),hj=hoje(),hm=String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0"),lin=[];
+  if(!infoDia)infoDia=hoje();if(infoTerm===undefined)infoTerm="";
+  const D=EMC[infoDia.slice(0,7)];if(!D)carregarEM(infoDia.slice(0,7));if(!ESC)carregarEsc();
+  const tc=infoTerm?codigo(infoTerm):"",vs=infoValidos(r=>r.data===infoDia&&(!infoTerm||r.terminal===infoTerm)),s=infoSoma(vs);
+  const kp=`<div class="kpis">${kpi("Total do dia",s.total)}${INF_TIPOS.map(([k,n])=>kpi(n,s[k])).join("")}</div>`;
+  let h=`<div class="filters"><label class="f">Dia<input type="date" id="inf-dia" value="${infoDia}" max="${hoje()}"></label><label class="f">Terminal<select id="inf-term"><option value="">Todos os terminais</option>${TERMINAIS.map(t=>`<option${t===infoTerm?" selected":""}>${esc(t)}</option>`).join("")}</select></label></div>`;
+  h+=`<p class="hint inf-aviso">Esta lista só aparece para o líder e o coordenador. Ela mostra apenas os agentes que <b>abriram plantão</b> no dia: quem não abriu pode estar de folga.</p>`;
+  const fl=infoFaltas(D,infoDia,tc).sort((a,b)=>a.terminal.localeCompare(b.terminal)||PER_ORD.indexOf(a.periodo)-PER_ORD.indexOf(b.periodo)||a.nome.localeCompare(b.nome,"pt-BR"));
+  h+=`<div class="inf-falta"><h3>Não anotaram em ${esc(fmtData(infoDia))} <span>${fl.length}</span></h3>${fl.length?`<ul>${fl.map(linhaFalta).join("")}</ul>`:`<p>Ninguém pendente${infoDia===hoje()?" até agora (os períodos ainda em andamento não contam)":""}.</p>`}</div>`;
+  h+=kp;
+  if(!infoTerm)return h+`<p class="hint">Escolha um terminal para ver o lançamento de cada agente. Para outros dias, use “Consultar agente”.</p>`;
+  const esp=infoEsperadosDia(D,infoDia).filter(x=>x.terminal===tc),lin=[];
   for(const p of INF_PERS){const ge=esp.filter(x=>x.periodo===p),gl=vs.filter(r=>(r.dados||{}).periodo===p);if(!ge.length&&!gl.length)continue;
-    const passou=infoDia<hj||(infoDia===hj&&p!=="Corujão"&&hm>=PER_FIM[p]);
     const mats=[...new Set([...ge.map(x=>x.matricula),...gl.map(r=>String(r.matricula))])];
     lin.push(`<h3 class="q-tit">${perTxt(p)} <span>${infoSoma(gl).total}</span></h3><div class="q-wrap"><table class="q"><thead><tr><th>Agente</th><th>Situação</th>${INF_TIPOS.map(([,n])=>`<th>${n.slice(0,4)}.</th>`).join("")}<th>Total</th></tr></thead><tbody>`+
-      mats.map(m=>{const e=ge.find(x=>x.matricula===m),r=gl.find(x=>String(x.matricula)===m),nome=e?e.nome:((D.agentes.find(a=>a.matricula===m)||{}).nome||(r&&r.dados&&r.dados.agente)||m);
-        const sit=r?`<span class="inf-est ok">LANÇOU</span>`:e&&e.ferias?`<span class="inf-est fer">FÉRIAS</span>`:e&&e.afast?`<span class="inf-est fer">AFASTADO/FALTOU</span>`:passou?`<span class="inf-est err">NÃO LANÇOU</span>`:`<span class="inf-est">AGUARDANDO</span>`;
-        return`<tr${!r&&passou&&!(e&&(e.ferias||e.afast))?' class="pend"':""}><td><b>${esc(nome)}</b> · ${esc(m)}${!e?" <small>(fora da escala)</small>":""}</td><td>${sit}</td>${INF_TIPOS.map(([k])=>`<td>${r?esc((r.dados||{})[k]||0):"–"}</td>`).join("")}<td><b>${r?esc((r.dados||{}).total||0):"–"}</b></td></tr>`}).join("")+`</tbody></table></div>`)}
-  return h+(lin.length?lin.join(""):`<p class="empty">Ninguém escalado nem lançado neste dia e terminal.</p>`)+`<p class="hint">Só o líder e o coordenador veem esta tela. Quem está de férias não conta como pendente.</p>`;
+      mats.map(m=>{const e=ge.find(x=>x.matricula===m),r=gl.find(x=>String(x.matricula)===m),nome=e?e.nome:nomeAg(m);
+        const sit=r?`<span class="inf-est ok">LANÇOU</span>`:infoLancou(m,infoDia)?`<span class="inf-est ok">LANÇOU (outro período)</span>`:infoPassou(infoDia,p)?`<span class="inf-est err">NÃO LANÇOU</span>`:`<span class="inf-est">AGUARDANDO</span>`;
+        return`<tr><td><b>${esc(nome)}</b> · ${esc(m)}${!e?" <small>(sem plantão aberto aqui)</small>":""}</td><td>${sit}</td>${INF_TIPOS.map(([k])=>`<td>${r?esc((r.dados||{})[k]||0):"–"}</td>`).join("")}<td><b>${r?esc((r.dados||{}).total||0):"–"}</b></td></tr>`}).join("")+`</tbody></table></div>`)}
+  return h+(lin.length?lin.join(""):`<p class="empty">Ninguém abriu plantão nem lançou neste dia e terminal.</p>`);
 }
+/* Consulta por nome ou matrícula: dias do mês em que o agente estava escalado e não anotou */
+function htmlInfoAgente(){
+  if(!infoMes)infoMes=hoje().slice(0,7);
+  const D=EMC[infoMes];if(!D)carregarEM(infoMes);if(!ESC)carregarEsc();
+  const ags=D?D.agentes.filter(a=>a.perfil!=="Coordenador").sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")):[];
+  let h=`<div class="filters"><label class="f">Agente (nome ou matrícula)<input id="inf-busca" list="inf-ags" value="${esc(infoBusca)}" placeholder="Ex.: Paião ou 3080" autocomplete="off"></label><datalist id="inf-ags">${ags.map(a=>`<option value="${esc(a.nome+" · "+a.matricula)}">`).join("")}</datalist>
+    <label class="f">Mês<input type="month" id="inf-mes" value="${infoMes}" max="${hoje().slice(0,7)}"></label></div>`;
+  if(!D)return h+`<p class="empty">${emErro?esc(emErro):"Carregando a lista de agentes…"}</p>`;
+  const q=infoBusca.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s*·\s*\d+$/,"");if(!q)return h+`<p class="hint">Digite o nome ou a matrícula para ver os dias em que o agente abriu plantão e não anotou as informações.</p>`;
+  const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const mm=/·\s*(\d+)\s*$/.exec(infoBusca),achados=mm?ags.filter(a=>a.matricula===mm[1]):ags.filter(a=>nrm(a.nome).includes(q)||a.matricula.startsWith(q)).slice(0,10);
+  if(!achados.length)return h+`<p class="empty">Ninguém encontrado com “${esc(infoBusca)}”.</p>`;
+  const fm=fimMes(infoMes),lim=fm<hoje()?fm:hoje();
+  return h+achados.map(a=>{const faltas=[];let escalado=0,lancou=0;
+    for(let d=infoMes+"-01";d<=lim;d=somaD(d,1)){const e=infoEsperadosDia(D,d).filter(x=>x.matricula===a.matricula&&infoPassou(d,x.periodo));if(!e.length)continue;escalado++;
+      if(infoLancou(a.matricula,d))lancou++;else faltas.push({d,...e[0]})}
+    const tot=infoSoma(infoValidos(r=>String(r.matricula)===a.matricula&&r.data.slice(0,7)===infoMes));
+    return`<article class="rec"><div class="rec-h"><strong>${esc(a.nome)} · ${esc(a.matricula)}</strong><span class="inf-est ${faltas.length?"err":"ok"}">${faltas.length} ${faltas.length===1?"dia":"dias"} sem anotar</span></div>
+      <p style="margin:6px 0">${escalado} ${escalado===1?"dia":"dias"} com plantão aberto em ${esc(nomeMes(infoMes))} · anotou em ${lancou} · ${tot.total} informações lançadas no mês</p>
+      ${faltas.length?`<ul class="inf-dias">${faltas.map(x=>`<li><b>${esc(fmtData(x.d))}</b> ${esc(diaSemana(x.d).slice(0,3).toLowerCase())} · não anotou · ${esc(emNomeT(x.terminal))} · ${esc(perTxt(x.periodo))}${x.horario?" "+esc(x.horario):""} <small>(plantão aberto às ${esc(x.abriu)})</small></li>`).join("")}</ul>`:`<p class="hint" style="margin:0">Anotou em todos os dias em que abriu plantão.</p>`}</article>`}).join("");
+}
+/* Ranking: total de informações por agente no mês, do maior para o menor */
+function infoRanking(){
+  const vs=infoValidos(r=>r.data.slice(0,7)===infoMes&&(!infoRkTerm||r.terminal===infoRkTerm)),por={};
+  for(const r of vs){const m=String(r.matricula),o=por[m]=por[m]||{m,dias:new Set(),terms:new Set(),regs:[]};o.dias.add(r.data);o.terms.add(codigo(r.terminal));o.regs.push(r)}
+  return Object.values(por).map(o=>({...o,s:infoSoma(o.regs),nome:nomeAg(o.m)})).sort((a,b)=>b.s.total-a.s.total||a.nome.localeCompare(b.nome,"pt-BR"));
+}
+function htmlInfoRank(){
+  if(!infoMes)infoMes=hoje().slice(0,7);if(!EMC[infoMes])carregarEM(infoMes);
+  const rk=infoRanking();
+  return`<div class="filters"><label class="f">Mês<input type="month" id="inf-mes" value="${infoMes}"></label><label class="f">Terminal<select id="inf-rkterm"><option value="">Todos os terminais</option>${TERMINAIS.map(t=>`<option${t===infoRkTerm?" selected":""}>${esc(t)}</option>`).join("")}</select></label></div>
+   ${rk.length?`<div class="q-wrap"><table class="q inf-rk"><thead><tr><th>#</th><th>Agente</th><th>Terminal</th><th>Dias</th>${INF_TIPOS.map(([,n])=>`<th>${n.slice(0,4)}.</th>`).join("")}<th>Total</th></tr></thead><tbody>${rk.map((x,i)=>`<tr${i<3?' class="top"':""}><td><b>${i+1}º</b></td><td><b>${esc(x.nome)}</b> · ${esc(x.m)}</td><td>${esc([...x.terms].join(", "))}</td><td>${x.dias.size}</td>${INF_TIPOS.map(([k])=>`<td>${x.s[k]}</td>`).join("")}<td><b>${x.s.total}</b></td></tr>`).join("")}</tbody></table></div>
+   <div class="actions"><button type="button" class="btn sec" id="inf-rkxls">Baixar o ranking (planilha)</button></div>`:`<p class="empty">Nenhum lançamento em ${esc(nomeMes(infoMes))}.</p>`}`;
+}
+function planilhaRank(){
+  const rk=infoRanking(),L=[],M=[];
+  L.push([{v:"RANKING DE INFORMAÇÕES POR AGENTE · "+nomeMes(infoMes).toUpperCase()+(infoRkTerm?" · "+infoRkTerm.toUpperCase():" · TODOS OS TERMINAIS"),s:"titulo"}]);M.push("A1:J1");
+  L.push(["Posição","Agente","Matrícula","Terminal","Dias",...INF_TIPOS.map(t=>t[1]),"Total"].map(v=>({v,s:"faixa"})));
+  rk.forEach((x,i)=>L.push([{v:i+1,s:"num"},x.nome,{v:Number(x.m)||x.m,s:"num"},[...x.terms].join(", "),{v:x.dias.size,s:"num"},...INF_TIPOS.map(([k])=>({v:x.s[k],s:"num"})),{v:x.s.total,s:"grupo"}]));
+  baixarBlob(xlsxBlob([{nome:"Ranking "+infoMes,linhas:L,mesclar:M,larguras:[9,26,11,14,7,11,11,12,10,10]}]),`ranking-informacoes-${infoMes}.xlsx`);
+}
+document.addEventListener("input",e=>{if(e.target.id==="inf-busca"){infoBusca=e.target.value;clearTimeout(window._ib);window._ib=setTimeout(()=>{const pos=e.target.selectionStart;renderInfo();const i=$("#inf-busca");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}}},350)}});
+document.addEventListener("change",e=>{if(e.target.id==="inf-rkterm"){infoRkTerm=e.target.value;renderInfo()}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#inf-rkxls"))planilhaRank()});
 function infoMesDados(mes,t){const dias=[],fm=fimMes(mes);for(let d=mes+"-01";d<=fm;d=somaD(d,1)){const vs=infoValidos(r=>r.data===d&&r.terminal===t),por={};for(const p of INF_PERS)por[p]=infoSoma(vs.filter(r=>(r.dados||{}).periodo===p));dias.push({d,por,tot:infoSoma(vs)})}return dias}
 function htmlInfoMes(){
   if(!infoMes)infoMes=hoje().slice(0,7);if(!infoTerm)infoTerm=lerPlantao().terminal||TERMINAIS[0];
@@ -3153,7 +3230,7 @@ function renderAss(){
   if(!abas.some(a=>a[0]===asAba))asAba="novo";
   if(asAba==="novo"&&sessao&&sessao.perfil==="Administrativo"){B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+`<p class="notice">Casos de assédio são registrados pelos agentes, líderes e pelo coordenador.</p>`;return}
   const guia=asAba==="novo"&&!asGuiaOk;
-  if(guia){B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+`<p class="notice">Leia o guia de acolhimento para abrir o formulário.</p><button type="button" class="btn" id="as-guia-ver">Abrir o guia</button>`;abrirGuiaAss();return}
+  if(guia){B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+`<button type="button" class="btn" id="as-guia-ver">Registrar um caso</button>`;return}
   B.innerHTML=(abas.length>1?docTabs("asaba",abas,asAba):"")+(asMsg?`<p class="status ok" style="margin:0 0 10px">${esc(asMsg)}</p>`:"")+(asAba==="novo"?htmlAsNovo():htmlAsCasos());
   if(asAba==="casos"&&!asCasos&&!asCarr)carregarAss();
 }
@@ -3345,9 +3422,12 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.id==="as-fil"){asFiltro=t.value;renderAss()}
   if(t.id==="as-term"){asTerm=t.value;renderAss()}
 });
-function abrirGuiaAss(){const g=$("#as-guia");if(g.parentNode!==document.body)document.body.appendChild(g);g.hidden=false;document.body.style.overflow="hidden";$("#as-guia-ok").focus()}
+function abrirGuiaAss(){const g=$("#as-guia");if(g.parentNode!==document.body)document.body.appendChild(g);$("#as-guia-casos").hidden=!(ehGestorSess()||semPlantao());g.hidden=false;document.body.style.overflow="hidden";$("#as-guia-ok").focus()}
+/* O guia só abre ao tocar em ASSÉDIO. Daqui o usuário escolhe: registrar, ver casos (líder/coordenador) ou voltar. */
+function entrarAss(aba){asAba=aba;asGuiaOk=true;tipoAtual="assedio";store.set("tipo","troca");fecharGuiaAss();renderForm()}
 function fecharGuiaAss(){$("#as-guia").hidden=true;document.body.style.overflow="";const a=$("#ass");if(a&&!a.hidden)setTimeout(()=>window.scrollTo({top:a.offsetTop-80}),0)}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#as-guia-ok,#as-guia-ver");if(!b)return;if(b.id==="as-guia-ok"){asGuiaOk=true;fecharGuiaAss();renderAss()}else abrirGuiaAss()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#as-guia-ok,#as-guia-ver,#as-guia-volta,#as-guia-casos");if(!b)return;
+  if(b.id==="as-guia-ok")entrarAss("novo");else if(b.id==="as-guia-casos"){asCasos=null;entrarAss("casos")}else if(b.id==="as-guia-volta")fecharGuiaAss();else abrirGuiaAss()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-asaba],#as-xls,#as-atual,#as-pdf,.as-pdf1,#as-test-mais");if(!b)return;
   if(b.id==="as-test-mais"){if(asTest>=6)return;$("#as-test-lista").insertAdjacentHTML("beforeend",asTestHTML(asTest++));return}
   if(b.id==="as-pdf"){pdfAss(asFiltrados(),`assedio-casos-${hoje()}.pdf`);return}
